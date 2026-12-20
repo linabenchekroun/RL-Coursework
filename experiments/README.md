@@ -1,4 +1,6 @@
-# PQN reproduction batch
+# Original PQN reproduction batch
+
+[Current main-paper coverage](coverage.md) · [Additional job scripts](extension/) · [Combined tracker](../analysis/tables/all_jobs.csv)
 
 The [paper](https://arxiv.org/pdf/2407.04811) defines the tasks. Code is pinned to [47af6d7](https://github.com/mttga/purejaxql/tree/47af6d7b35c89ddfe633aaf7341bdb8964cb7cce). Match row numbers in plan.tsv to PBS receipts in ../analysis/tables/reproduction_jobs.csv. Only a row with a job ID indicates submission. PBS acceptance does not prove a completed run.
 
@@ -14,17 +16,9 @@ Numbered seeds 0–2 and 0–9 follow the paper's counts. Exact original seed nu
 
 Remote outputs go under ~/RL_coursework/PQN/paper_full_v1/run_<row>/ with train.log, Hydra configuration, W&B data and models. The online W&B projects use pqn_repro_ followed by the family code. The source tree and prior experiments remain separate.
 
-## Experiments not covered by this batch
+## Additional work
 
-The paper's results are broader than what can be launched with the verified configuration files. Exclusions follow the requirement to use only established paper experiments and budgets.
-
-- Figure 5a. The references provide Baird's example, but the modified neural experiment, optimiser settings and full regularisation conditions have not been verified.
-- Figure 4d. The authors estimate DQN runtime. A matching timing protocol is unverified. The batch only supplies PQN data.
-- Figures 5b, 16. No new PPO Craftax runs. The released PQN MLP defaults differ from the RNN recipe, including one rollout step and four hidden layers. Appendix C describes matched architectures apart from recurrence. The MLP comparison needs reconciliation.
-- Figures 5c–e, 17 and 19. SMAX covers PQN-VDN only. The SMAX network uses a dense encoder and GRU, so simply changing its environment would not supply the Overcooked CNN or the Hanabi test protocol. Dedicated multi-agent comparator configurations are missing.
-- Figure 6a, d, e. CrossQ requires extra algorithmic changes. The Craftax replay-buffer variant and the exact MinAtar minibatch, epoch and learning-rate schedules per environment count were not found in the pinned source.
-
-The pinned tree is listed at https://github.com/mttga/purejaxql/tree/47af6d7b35c89ddfe633aaf7341bdb8964cb7cce/purejaxql/config/alg . Use original saved settings when interpreting W&B data. No claim of identical hardware, per-seed values or successful completion follows from PBS acceptance.
+The [coverage notes](coverage.md) document the local tests, the second round of submissions, and where reconstruction assumptions were necessary. The historical record below concerns the original 530 entries.
 
 ## CX3 submission record · 20 December 2026
 

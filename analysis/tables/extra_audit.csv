@@ -1,4 +1,11 @@
 row,family,run_id,seed,task,condition,metric,evaluations,final_x,value
+370,sm,ymc12mc9,5,10m_vs_11m,sm,test/returned_won_episode,20,9830400.0,0.9644970893859863
+369,sm,ql97h0rd,5,5m_vs_6m,sm,test/returned_won_episode,20,9830400.0,0.24871793389320374
+368,sm,uutqvtr1,5,3s5z_vs_3s6z,sm,test/returned_won_episode,20,9830400.0,0.9500000476837158
+367,sm,xbl9qplq,5,3s_vs_5z,sm,test/returned_won_episode,20,9830400.0,0.9453125
+366,sm,w59nnr8r,5,2s3z,sm,test/returned_won_episode,20,9830400.0,0.9442231059074402
+359,sm,sindbz9y,4,smacv2_10_units,sm,test/returned_won_episode,20,9830400.0,0.6596490740776062
+358,sm,1vl970hu,4,6h_vs_8z,sm,test/returned_won_episode,20,9830400.0,0.8195876479148865
 357,sm,zed3sk2p,4,smacv2_5_units,sm,test/returned_won_episode,20,9830400.0,0.822857141494751
 356,sm,r43qx3i5,4,3s5z,sm,test/returned_won_episode,20,9830400.0,0.6953125
 355,sm,hl2k3hiw,4,10m_vs_11m,sm,test/returned_won_episode,20,9830400.0,0.7235386967658997

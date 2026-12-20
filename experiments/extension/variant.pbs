@@ -1,0 +1,30 @@
+#!/bin/bash
+#PBS -j oe
+set -eo pipefail
+umask 077
+cd "$PBS_O_WORKDIR"
+base=$PWD
+read -r tag family task seed steps hours gate < <(sed -n "${ROW}p" variants.tsv)
+test "$tag" = "$TAG"
+test -n "$PBS_JOBID"
+mkdir "results/$tag"
+cd "results/$tag"
+exec > train.log 2>&1
+date -u
+echo "$PBS_JOBID $tag $steps"
+module load Miniforge3/24.11.3-0
+eval "$(conda shell.bash hook)"
+export PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=1 JAX_PLATFORMS=cuda,cpu
+repo=$HOME/RL_coursework/PQN
+test "$(git -C "$repo" rev-parse HEAD)" = 47af6d7b35c89ddfe633aaf7341bdb8964cb7cce
+export PYTHONPATH="$repo:${PYTHONPATH:-}"
+if [[ $family == replay ]]; then
+    conda activate pqn_gpu
+    export PYTHONPATH="$base/marl_lib:$PYTHONPATH" XLA_PYTHON_CLIENT_MEM_FRACTION=.92
+else
+    conda activate pqn_atari
+fi
+nvidia-smi --query-gpu=name,driver_version,memory.total --format=csv
+python -c 'import jax; assert jax.default_backend()=="gpu"; print(jax.devices())'
+time python -u "$base/variants.py" "$family" "$task" "$seed"
+date -u

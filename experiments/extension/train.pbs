@@ -1,0 +1,22 @@
+#!/bin/bash
+#PBS -j oe
+set -eo pipefail
+umask 077
+cd "$PBS_O_WORKDIR"
+test -n "$PBS_JOBID"
+read -r name family task seed seeds steps envs hours gate < <(sed -n "${ROW}p" extra.tsv)
+test "$name" = "$TAG"
+out="$PWD/results/$name"
+mkdir "$out"
+exec > "$out/train.log" 2>&1
+date -u
+echo "$PBS_JOBID $name $family $task $seed $seeds $steps $envs"
+module load Miniforge3/24.11.3-0
+eval "$(conda shell.bash hook)"
+if [[ $family = epsilon ]]; then conda activate pqn_atari; else conda activate pqn_gpu; fi
+export PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=1 JAX_PLATFORMS=cuda,cpu
+export PYTHONPATH="$HOME/RL_coursework/PQN:${PYTHONPATH:-}"
+test "$(git -C "$HOME/RL_coursework/PQN" rev-parse HEAD)" = 47af6d7b35c89ddfe633aaf7341bdb8964cb7cce
+nvidia-smi --query-gpu=name,driver_version,memory.total --format=csv
+python -u run.py "$ROW" "$out"
+date -u

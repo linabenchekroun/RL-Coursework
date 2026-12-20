@@ -28,8 +28,8 @@ def refresh(user):
         result=subprocess.run(['ssh','-o','StrictHostKeyChecking=yes',user+'@login.cx3.hpc.imperial.ac.uk',
                               '/opt/pbs/bin/qstat -x -u "$USER"'],capture_output=True,text=True,check=True)
         seen=parse_pbs(result.stdout)
-        plan=pd.read_csv('tables/tracker.csv')
-        ids=set(plan.retry_pbs_id.fillna(plan.pbs_id).dropna())
+        plan=pd.read_csv('tables/all_jobs.csv')
+        ids=set(plan.job.dropna())
         records=[(k,v) for k,v in seen.items() if k in ids]
         if not records:raise ValueError('No matching PBS IDs')
         df=pd.DataFrame(records,columns=['job','pbs'])

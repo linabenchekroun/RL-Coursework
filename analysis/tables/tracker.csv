@@ -356,22 +356,22 @@ row,family,task,seed,steps,norm,input_norm,lambda,pbs_id,state,evidence,retry_pb
 355,sm,10m_vs_11m,4,10000000,default,default,default,204017.pbs-8,finished,checkpoint + W&B family count,,,SMAX,hl2k3hiw
 356,sm,3s5z,4,10000000,default,default,default,204018.pbs-8,finished,checkpoint + W&B family count,,,SMAX,r43qx3i5
 357,sm,smacv2_5_units,4,10000000,default,default,default,204019.pbs-8,finished,checkpoint + W&B family count,,,SMAX,zed3sk2p
-358,sm,6h_vs_8z,4,10000000,default,default,default,204020.pbs-8,queued,PBS,,,SMAX,
-359,sm,smacv2_10_units,4,10000000,default,default,default,204021.pbs-8,queued,PBS,,,SMAX,
+358,sm,6h_vs_8z,4,10000000,default,default,default,204020.pbs-8,finished,PBS,,,SMAX,1vl970hu
+359,sm,smacv2_10_units,4,10000000,default,default,default,204021.pbs-8,finished,PBS,,,SMAX,sindbz9y
 360,cr,Craftax,4,1000000000,batch_norm,True,default,204022.pbs-8,queued,PBS,,,Craftax,
 361,cr,Craftax,4,1000000000,batch_norm,False,default,204023.pbs-8,queued,PBS,,,Craftax,
 362,cr,Craftax,4,1000000000,layer_norm,True,default,204024.pbs-8,queued,PBS,,,Craftax,
 363,cr,Craftax,4,1000000000,layer_norm,False,default,204025.pbs-8,queued,PBS,,,Craftax,
 364,cr,Craftax,4,1000000000,none,True,default,204026.pbs-8,queued,PBS,,,Craftax,
 365,cr,Craftax,4,1000000000,none,False,default,204027.pbs-8,queued,PBS,,,Craftax,
-366,sm,2s3z,5,10000000,default,default,default,204028.pbs-8,queued,PBS,,,SMAX,
-367,sm,3s_vs_5z,5,10000000,default,default,default,204030.pbs-8,queued,PBS,,,SMAX,
-368,sm,3s5z_vs_3s6z,5,10000000,default,default,default,204032.pbs-8,queued,PBS,,,SMAX,
-369,sm,5m_vs_6m,5,10000000,default,default,default,204035.pbs-8,queued,PBS,,,SMAX,
-370,sm,10m_vs_11m,5,10000000,default,default,default,204036.pbs-8,queued,PBS,,,SMAX,
-371,sm,3s5z,5,10000000,default,default,default,204037.pbs-8,queued,PBS,,,SMAX,
-372,sm,smacv2_5_units,5,10000000,default,default,default,204038.pbs-8,queued,PBS,,,SMAX,
-373,sm,6h_vs_8z,5,10000000,default,default,default,204039.pbs-8,queued,PBS,,,SMAX,
+366,sm,2s3z,5,10000000,default,default,default,204028.pbs-8,finished,PBS,,,SMAX,w59nnr8r
+367,sm,3s_vs_5z,5,10000000,default,default,default,204030.pbs-8,finished,PBS,,,SMAX,xbl9qplq
+368,sm,3s5z_vs_3s6z,5,10000000,default,default,default,204032.pbs-8,finished,PBS,,,SMAX,uutqvtr1
+369,sm,5m_vs_6m,5,10000000,default,default,default,204035.pbs-8,finished,PBS,,,SMAX,ql97h0rd
+370,sm,10m_vs_11m,5,10000000,default,default,default,204036.pbs-8,finished,PBS,,,SMAX,ymc12mc9
+371,sm,3s5z,5,10000000,default,default,default,204037.pbs-8,running,PBS,,,SMAX,8x40iw77
+372,sm,smacv2_5_units,5,10000000,default,default,default,204038.pbs-8,running,PBS,,,SMAX,1owdyseh
+373,sm,6h_vs_8z,5,10000000,default,default,default,204039.pbs-8,running,PBS,,,SMAX,
 374,sm,smacv2_10_units,5,10000000,default,default,default,204040.pbs-8,queued,PBS,,,SMAX,
 375,cr,Craftax,5,1000000000,batch_norm,True,default,204041.pbs-8,queued,PBS,,,Craftax,
 376,cr,Craftax,5,1000000000,batch_norm,False,default,204042.pbs-8,queued,PBS,,,Craftax,

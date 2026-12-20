@@ -1,0 +1,24 @@
+#!/bin/bash
+#PBS -j oe
+set -eo pipefail
+umask 077
+cd "$PBS_O_WORKDIR"
+read -r tag family task seed seeds steps hours gate < <(sed -n "${ROW}p" main.tsv)
+test "$tag" = "$TAG"
+test -n "$PBS_JOBID"
+mkdir "results/$tag"
+exec > "results/$tag/train.log" 2>&1
+date -u
+echo "$PBS_JOBID $tag"
+module load Miniforge3/24.11.3-0
+eval "$(conda shell.bash hook)"
+export PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=1 JAX_PLATFORMS=cuda,cpu
+if [[ $family == craft_ppo ]]; then
+    conda activate pqn_gpu
+else
+    conda activate pqn_marl
+    export PYTHONPATH="$PWD/marl_lib:${PYTHONPATH:-}"
+fi
+nvidia-smi --query-gpu=name,driver_version,memory.total --format=csv
+python -u main_run.py "$ROW"
+date -u

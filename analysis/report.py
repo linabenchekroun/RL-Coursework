@@ -43,8 +43,10 @@ def inventory():
             if r.state=='finished' or not plan.loc[which,'logged_run'].iat[0]:
                 plan.loc[which,['state','logged_run']]=[r.state,r.run_id]
     plan['row']=plan.row.astype('Int64')
-    if (tables/'pbs_latest.csv').exists():
-        latest=pd.read_csv(tables/'pbs_latest.csv').set_index('job')
+    source=tables/'pbs_latest.csv'
+    if not source.exists():source=Path('data/cx3_live.csv')
+    if source.exists():
+        latest=pd.read_csv(source).set_index('job')
         pbs=plan.retry_pbs_id.fillna(plan.pbs_id).map(latest.pbs)
         pending=~plan.state.isin(['finished','failed','crashed'])
         translated=pbs.map({'F':'ended, check logs','Q':'queued','R':'running','H':'held','E':'exiting','X':'ended, check logs'}).fillna('unconfirmed')
@@ -192,14 +194,31 @@ def smax(extra,audit):
     fig.supxlabel('Training steps (millions)')
     fig.supylabel('Greedy win rate')
     paths=[export(fig,'figure17_smax')]
-    if len(all_maps)==9 and len(t)==90:
-        x=pd.concat(all_maps,axis=1)
-        iqm=trim_mean(x,.25,axis=1)
-        save(pd.DataFrame(dict(step=x.index,iqm=iqm)),tables/'smax_iqm.csv')
-        fig,ax=plt.subplots(layout='constrained')
-        ax.plot(x.index,iqm)
-        ax.set(xlabel='Training steps',ylabel='Win rate IQM',title='SMAX · 90 map and seed combinations')
-        paths.append(export(fig,'figure5c_smax'))
+    # Balance the panel over the same seed indices on all maps.
+    shared=sorted(set.intersection(*(set(v.columns) for v in all_maps))) if len(all_maps)==9 else []
+    if len(shared)>=2:
+        matrix=np.stack([v[shared].to_numpy() for v in all_maps],axis=1)
+        x=all_maps[0].index.to_numpy()
+        verify_grid=all(np.array_equal(x,v.index) for v in all_maps)
+        if not verify_grid:raise ValueError('SMAX grid mismatch')
+        iqm=trim_mean(matrix.reshape(len(x),-1),.25,axis=1)
+        # Stratify by map, resampling seed trajectories and preserving time dependence.
+        rng=np.random.default_rng(20261220)
+        n=len(shared)
+        samples=rng.integers(n,size=(2000,9,n))
+        bt=matrix[:,np.arange(9)[None,:,None],samples]
+        ci=np.percentile(trim_mean(bt.reshape(len(x),2000,-1),.25,axis=2),[2.5,97.5],axis=1)
+        final=n==10 and shared==list(range(10))
+        suffix='' if final else '_partial'
+        save(pd.DataFrame(dict(step=x,iqm=iqm,low=ci[0],high=ci[1],maps=9,seeds_per_map=n,
+                              seeds=' '.join(map(str,shared)))),tables/('smax_iqm'+suffix+'.csv'))
+        fig,ax=plt.subplots(figsize=(7.3,4.4),layout='constrained')
+        ax.fill_between(x/1e6,*ci,color=palette[0],alpha=.18,label='95% bootstrap interval')
+        ax.plot(x/1e6,iqm,color=palette[0],marker='.',lw=2,label='PQN-VDN')
+        ax.set(xlabel='Training steps (millions)',ylabel='Win rate IQM',ylim=(0,1.03),xlim=(0,10))
+        style(ax,('SMAX' if final else 'SMAX · preliminary')+f'  /  9 maps × {n} seeds')
+        ax.legend(loc='lower right',frameon=False)
+        paths.append(export(fig,'figure5c_smax'+suffix))
     return paths,t.groupby('task').value.agg(['count','mean','std'])
 
 def full_atari(curves,extra,audit):

@@ -1,0 +1,39 @@
+#!/bin/bash
+#PBS -j oe
+set -eo pipefail
+umask 077
+cd "$PBS_O_WORKDIR"
+base=$PWD
+read -r tag algo task seed steps hours gate < <(sed -n "${ROW}p" timing.tsv)
+test "$tag" = "$TAG"
+test -n "$PBS_JOBID"
+mkdir "results/$tag"
+cd "results/$tag"
+exec > train.log 2>&1
+date -u
+echo "$PBS_JOBID $tag $seed $steps"
+module load Miniforge3/24.11.3-0
+eval "$(conda shell.bash hook)"
+export PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=1 JAX_PLATFORMS=cuda,cpu
+nvidia-smi --query-gpu=name,driver_version,memory.total --format=csv
+if [[ $algo = dqn ]]; then
+    module load CUDA/12.1.1 cuDNN/8.9.2.26-CUDA-12.1.1
+    conda activate ppo_atari
+    repo=$HOME/RL_coursework/PPO
+    test "$(git -C "$repo" rev-parse HEAD)" = fe8d8a03c41a7ef5b523e2e354bd01c363e786bb
+    export PYTHONPATH="$base/dqn_lib:$repo:${PYTHONPATH:-}"
+    export ALE_PY_ROM_DIR="$CONDA_PREFIX/lib/python3.10/site-packages/envpool/atari/roms"
+    file=dqn_jax
+    if [[ $task = PongNoFrameskip-v4 ]]; then file=dqn_atari_jax; fi
+    python -c 'import jax; assert jax.default_backend()=="gpu"; print(jax.devices())'
+    time python -u "$repo/cleanrl/$file.py" --seed "$seed" --env-id "$task" --total-timesteps "$steps"
+    grep -q 'episodic_return=' train.log
+else
+    conda activate pqn_atari
+    repo=$HOME/RL_coursework/PQN
+    test "$(git -C "$repo" rev-parse HEAD)" = 47af6d7b35c89ddfe633aaf7341bdb8964cb7cce
+    export PYTHONPATH="$repo:${PYTHONPATH:-}"
+    time python -u "$base/pong.py" "$seed" "$steps"
+fi
+date -u
+touch complete

@@ -2,7 +2,19 @@
 
 [Notebook](../Atari10_Results_Analysis.ipynb) · [Experiment status](../../README.md) · [Results tables](../tables/)
 
-The first five plots cover the main comparison and the experiments in progress. The final four show individual PQN seeds and their averages. All nine plots have a full-resolution PDF.
+The main paper’s comparisons are the priority. See the [coverage notes](../../experiments/coverage.md) for assumptions and missing controls. Every plot has a full-resolution PDF.
+
+## Figure 5a · Baird’s counterexample
+
+**Reconstructed experiment.** Five conditions, ten keys per condition. Squared TD error and drift from the known zero value are shown in 100-transition blocks. The loss scale differs from the paper. [PDF](figure7a_baird.pdf)
+
+![Baird stability diagnostics](figure7a_baird.png)
+
+## Figure 5c · SMAX
+
+**Preliminary.** The same five seed indices on each of nine maps give a balanced PQN-VDN estimate. The band resamples seeds within each map. The other algorithms are still pending. [PDF](figure5c_smax_partial.pdf)
+
+![SMAX preliminary win rate](figure5c_smax_partial.png)
 
 ## 1. Atari-10 · PQN and PPO
 
@@ -12,7 +24,7 @@ The first five plots cover the main comparison and the experiments in progress. 
 
 ## 2. Atari-10 · per-game returns
 
-**Partial · Figure 14.** All ten games have PQN and PPO results. BatchNorm appears for seven games. CrossQ is outside this study. Each game uses its own vertical scale. [PDF](figure14.pdf)
+**Partial · Figure 14.** All ten games have PQN and PPO results. BatchNorm appears for seven games. The reconstructed joint BatchNorm condition is pending. Each game uses its own vertical scale. [PDF](figure14.pdf)
 
 ![Episode returns by game](figure14.png)
 
@@ -57,3 +69,15 @@ The first five plots cover the main comparison and the experiments in progress. 
 **Partial.** The three Amidar returns end at 1,856.63, 1,697.50 and 1,256.13. Bowling has a single result in [Table 9](../tables/table9.csv), so it is excluded from this three-seed panel. [PDF](100M_steps_seeds.pdf)
 
 ![Amidar seeds at 100M steps](100M_steps_seeds.png)
+
+## Supporting evidence · classic control
+
+CPU runs measure learning. Separate GPU measurements are required for timing. [PDF](figure8_pqn.pdf)
+
+![PQN on CartPole and Acrobot](figure8_pqn.png)
+
+## Supporting evidence · published Atari data
+
+Figure 13 rebuilt from published Table 9. The vertical scale gives the proportional change from Rainbow after human normalisation. [PDF](figure13_reference.pdf)
+
+![Published score ratios](figure13_reference.png)

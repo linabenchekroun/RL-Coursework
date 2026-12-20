@@ -1,0 +1,80 @@
+{
+  "cook_ippo": {
+    "adapted_sha256": "54ad48e07d545f86013383a36867ccb9c76434db6bc5988172d1653625119918",
+    "config": "baselines/IPPO/config/ippo_cnn_overcooked.yaml",
+    "config_sha256": "6cdb984ba6800ec59517091216db67cc59f59e644f3b819bf369787a10793a39",
+    "metric": "training_return",
+    "source": "baselines/IPPO/ippo_cnn_overcooked.py",
+    "source_sha256": "76c1d6cf392250b13174440f0599e17c2f3ce0036ef478f56fa57b6495c9dcbc"
+  },
+  "cook_iql": {
+    "adapted_sha256": "08338419bb3c7472c8b88f6ad4d467aaca674179e3b276bc778599a5191b6809",
+    "config": "baselines/QLearning/config/alg/ql_cnn_overcooked.yaml",
+    "config_sha256": "ebc2396815ab6e6e72c95d95bc712753108955c41bd493c93534d04a9aabf8f0",
+    "metric": "test_returned_episode_returns",
+    "source": "baselines/QLearning/iql_cnn_overcooked.py",
+    "source_sha256": "bef77e940023400bbff28c9cfb064ea277d6f9aeaac01ddfc4b9c69a11a63182"
+  },
+  "cook_pqn_vdn": {
+    "adapted_sha256": "58de2782eb353a77cf0063e242464d1860be71c07f8c33f9fce78d81b33a72f5",
+    "config": "baselines/QLearning/config/alg/pqn_vdn_cnn_overcooked.yaml",
+    "config_sha256": "f8db419dfa79f805ed29e7cf2d3c5b47d40dea020726b5499497fb922a706941",
+    "metric": "test_returned_episode_returns",
+    "source": "baselines/QLearning/pqn_vdn_cnn_overcooked.py",
+    "source_sha256": "2250b5e4f34c5765ab2ae2a4f9062ce729563aaa66a860bb137c226b57b9f0dd"
+  },
+  "cook_vdn": {
+    "adapted_sha256": "c3aebd0d487a92768d1205ec3d8cb81811caa52e7108256032589ef35d70b05e",
+    "config": "baselines/QLearning/config/alg/ql_cnn_overcooked.yaml",
+    "config_sha256": "ebc2396815ab6e6e72c95d95bc712753108955c41bd493c93534d04a9aabf8f0",
+    "metric": "test_returned_episode_returns",
+    "source": "baselines/QLearning/vdn_cnn_overcooked.py",
+    "source_sha256": "1377e6cc531022194a42d70cf9572c16e8f23697677ce27cc852cd10c450959a"
+  },
+  "craft_ppo": {
+    "adapted_sha256": "e16b6b97536a7ab0542fb39b357c7442f290c68fca83193871694f785e76fffc",
+    "metric": "training_return",
+    "source": "ppo_rnn.py",
+    "source_sha256": "592f78abe2b6fe10a72ceffdfe7c67a9c5c5fe17c5297b15a551858e625ea674"
+  },
+  "hanabi_mappo": {
+    "adapted_sha256": "4971faffdce1fbf7b73b250dc1b874a5bbc2980b1866ac90ea44b7af45d09489",
+    "config": "baselines/MAPPO/config/mappo_homogenous_ff_hanabi.yaml",
+    "config_sha256": "86426bcee448acb4b399b2c1c887fe15586cd733971e47029c89a2d3fbbe7102",
+    "metric": "training_return",
+    "source": "baselines/MAPPO/mappo_ff_hanabi.py",
+    "source_sha256": "c3b53d169805a12ef54590c442590e7464709d7faa08483caaa0f92b39a23e99"
+  },
+  "hanabi_pqn": {
+    "adapted_sha256": "e0d54b389575d393f59c0a3a4d1655add4ac0fd3f6c4941c001da9daa6db6eef",
+    "config": "baselines/QLearning/config/alg/pqn_vdn_ff_hanabi.yaml",
+    "config_sha256": "896bd0fe3d334849ed5f2cd16c8bf5897e9c21dace9d4c20201677428adcbb6c",
+    "metric": "test_returned_episode_returns",
+    "source": "baselines/QLearning/pqn_vdn_ff.py",
+    "source_sha256": "499674ab29e10782b2ee4c098fe792e2f09b2e516417983de6c460437ef69b05"
+  },
+  "smax_mappo": {
+    "adapted_sha256": "ea8dd08d966fb21d55ccdee52d1e181993f79e0d3aee7e76a233e786631700cd",
+    "config": "baselines/MAPPO/config/mappo_homogenous_rnn_smax.yaml",
+    "config_sha256": "df3b5ec84fdc9aa15414c83a1b56c4174bdd3744a9e3647c38a19cd87b542720",
+    "metric": "training_win_rate",
+    "source": "baselines/MAPPO/mappo_rnn_smax.py",
+    "source_sha256": "25cf084c0d15cedcd7118e2e234e6d8f85d2b6cdc2165ce65ca401e4e0bc525d"
+  },
+  "smax_qmix": {
+    "adapted_sha256": "ae3a0e213b0ca5f42356200e59ceb25cbba76bca5cb0eb9a2acfb07152d67629",
+    "config": "baselines/QLearning/config/alg/ql_rnn_smax.yaml",
+    "config_sha256": "3fa27089ebd9a80f447829ce92a001799ccc9af5782c00023a59d6d6ad09a81c",
+    "metric": "test_returned_won_episode",
+    "source": "baselines/QLearning/qmix_rnn.py",
+    "source_sha256": "0abc35fad0c35422109ff9618e46405baf70cf61110d75a9c524a60b1d7cfcef"
+  },
+  "smax_vdn": {
+    "adapted_sha256": "a22d1c93e27125c5bf0fd8c9f0b36519e85a6d808250478dea78434c33d22c72",
+    "config": "baselines/QLearning/config/alg/ql_rnn_smax.yaml",
+    "config_sha256": "3fa27089ebd9a80f447829ce92a001799ccc9af5782c00023a59d6d6ad09a81c",
+    "metric": "test_returned_won_episode",
+    "source": "baselines/QLearning/vdn_rnn.py",
+    "source_sha256": "da8f09f8cf71541f7233173f6f3ffd0ca7a7cddaea425442018a463f84a7d3dc"
+  }
+}
