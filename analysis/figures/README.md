@@ -24,13 +24,13 @@ The main paper’s comparisons are the priority. See the [coverage notes](../../
 
 ## 2. Atari-10 · per-game returns
 
-**Partial · Figure 14.** All ten games have PQN and PPO results. BatchNorm appears for seven games. The reconstructed joint BatchNorm condition is pending. Each game uses its own vertical scale. [PDF](figure14.pdf)
+**Partial · Figure 14.** All ten games have PQN and PPO results. BatchNorm appears for seven games. The [CrossQ-style adaptation](../../experiments/extension/CROSSQ.md) appears only after three validated seeds per game. Each game uses its own vertical scale. [PDF](figure14.pdf)
 
 ![Episode returns by game](figure14.png)
 
 ## 3. Atari normalisation
 
-**Partial · Figure 6a.** PQN denotes LayerNorm. Each game has one additional condition. The missing third line means that its run group is incomplete. A comparison of all three settings must wait. [PDF](figure6a_partial.pdf)
+**Partial · Figure 6a.** PQN denotes LayerNorm. Each game has one additional condition. A missing line means that its run group is incomplete. The full comparison requires all four settings. [PDF](figure6a_partial.pdf)
 
 ![Normalisation by game](figure6a_partial.png)
 

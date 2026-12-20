@@ -34,11 +34,8 @@ def adapt(path,kind):
         memory=replay.init(sample)
         runner_state = (train_state, expl_state, test_metrics, _rng, memory)''')
     elif kind=='joint':
-        # Mirror the released Craftax one-step update in the Atari BatchNorm network.
-        change('                            minibatch.obs,','                            jnp.concatenate((minibatch.obs,minibatch.next_obs)),')
-        change('                        chosen_action_qvals = jnp.take_along_axis(','''                        q_vals, future = jnp.split(q_vals,2)
-                        target = minibatch.reward + config["GAMMA"]*(1-minibatch.done)*jax.lax.stop_gradient(future.max(axis=-1))
-                        chosen_action_qvals = jnp.take_along_axis(''')
+        from crossq_atari import adapt_atari
+        return adapt_atari(path)
     else:raise ValueError(kind)
     ast.parse(src)
     return src
@@ -57,7 +54,10 @@ if __name__=='__main__':
     exec(compile(text,str(source),'exec'),m.__dict__)
     cfg=OmegaConf.to_container(OmegaConf.load(p/'config/alg'/(name+'.yaml')))
     cfg.update(ENV_NAME=task,SEED=int(seed),NUM_SEEDS=1,WANDB_MODE='disabled',SAVE_PATH=None)
-    if kind=='joint':cfg.update(NORM_TYPE='batch_norm',LAMBDA=0.)
+    if kind=='joint':
+        from crossq_atari import settings
+        cfg.update(settings())
+        print('Atari adaptation',cfg['METHOD'],cfg['MODULE_HASHES'],flush=True)
     key=jax.random.PRNGKey(int(seed))
     if kind=='replay':key=jax.random.split(key,1)[0]
     trainer=m.make_train(cfg)
@@ -73,6 +73,11 @@ if __name__=='__main__':
     np.testing.assert_array_equal(data['env_step'],np.arange(1,int(cfg['TOTAL_TIMESTEPS'])//block+1)*block)
     metric='test/returned_episode_returns' if kind=='joint' else 'returned_episode_returns'
     if not np.isfinite(np.asarray(data[metric])[-100:]).any():raise ValueError('No valid returns')
+    if kind=='joint':
+        for field in [metric,'returned_episode_returns','td_loss','qvals']:
+            if not np.isfinite(np.asarray(data[field])).all():
+                raise ValueError('Nonfinite '+field)
+        np.testing.assert_array_equal(data['grad_steps'],np.arange(1,len(data['env_step'])+1)*64)
     np.savez_compressed('history.npz',**data)
     info=dict(tag=os.environ['TAG'],config=cfg,kind=kind,seconds_including_jit=elapsed,
               pbs_id=os.environ['PBS_JOBID'],device=jax.devices()[0].device_kind,

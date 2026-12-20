@@ -753,36 +753,36 @@ row,family,task,seed,steps,norm,input_norm,lambda,pbs_id,state,evidence,retry_pb
 ,craft_ppo,Craftax-Symbolic-v1,7,1000000000,,,,,held,,,264943.pbs-8,5b · PPO-RNN,,264950.pbs-8,1,craft_ppo_Craftax-Symbolic-v1_7,,12.0,craft_ppo_Craftax-Symbolic-v1_0,H,2026-12-20T19:24:23Z
 ,craft_ppo,Craftax-Symbolic-v1,8,1000000000,,,,,held,,,264943.pbs-8,5b · PPO-RNN,,264951.pbs-8,1,craft_ppo_Craftax-Symbolic-v1_8,,12.0,craft_ppo_Craftax-Symbolic-v1_0,H,2026-12-20T19:24:23Z
 ,craft_ppo,Craftax-Symbolic-v1,9,1000000000,,,,,held,,,264943.pbs-8,5b · PPO-RNN,,264952.pbs-8,1,craft_ppo_Craftax-Symbolic-v1_9,,12.0,craft_ppo_Craftax-Symbolic-v1_0,H,2026-12-20T19:24:23Z
-,joint,Amidar-v5,0,50000000,,,,,queued,,,,6a · joint BatchNorm,,265210.pbs-8,1,joint_Amidar-v5_0,,6.0,-,Q,2026-12-20T19:24:23Z
-,joint,Amidar-v5,1,50000000,,,,,held,,,265210.pbs-8,6a · joint BatchNorm,,265211.pbs-8,1,joint_Amidar-v5_1,,6.0,joint_Amidar-v5_0,H,2026-12-20T19:24:23Z
-,joint,Amidar-v5,2,50000000,,,,,held,,,265210.pbs-8,6a · joint BatchNorm,,265212.pbs-8,1,joint_Amidar-v5_2,,6.0,joint_Amidar-v5_0,H,2026-12-20T19:24:23Z
-,joint,Bowling-v5,0,50000000,,,,,held,,,265210.pbs-8,6a · joint BatchNorm,,265213.pbs-8,1,joint_Bowling-v5_0,,6.0,joint_Amidar-v5_0,H,2026-12-20T19:24:23Z
-,joint,Bowling-v5,1,50000000,,,,,held,,,265210.pbs-8,6a · joint BatchNorm,,265214.pbs-8,1,joint_Bowling-v5_1,,6.0,joint_Amidar-v5_0,H,2026-12-20T19:24:23Z
-,joint,Bowling-v5,2,50000000,,,,,held,,,265210.pbs-8,6a · joint BatchNorm,,265215.pbs-8,1,joint_Bowling-v5_2,,6.0,joint_Amidar-v5_0,H,2026-12-20T19:24:23Z
-,joint,Frostbite-v5,0,50000000,,,,,held,,,265210.pbs-8,6a · joint BatchNorm,,265216.pbs-8,1,joint_Frostbite-v5_0,,6.0,joint_Amidar-v5_0,H,2026-12-20T19:24:23Z
-,joint,Frostbite-v5,1,50000000,,,,,held,,,265210.pbs-8,6a · joint BatchNorm,,265217.pbs-8,1,joint_Frostbite-v5_1,,6.0,joint_Amidar-v5_0,H,2026-12-20T19:24:23Z
-,joint,Frostbite-v5,2,50000000,,,,,held,,,265210.pbs-8,6a · joint BatchNorm,,265218.pbs-8,1,joint_Frostbite-v5_2,,6.0,joint_Amidar-v5_0,H,2026-12-20T19:24:23Z
-,joint,KungFuMaster-v5,0,50000000,,,,,held,,,265210.pbs-8,6a · joint BatchNorm,,265219.pbs-8,1,joint_KungFuMaster-v5_0,,6.0,joint_Amidar-v5_0,H,2026-12-20T19:24:23Z
-,joint,KungFuMaster-v5,1,50000000,,,,,held,,,265210.pbs-8,6a · joint BatchNorm,,265220.pbs-8,1,joint_KungFuMaster-v5_1,,6.0,joint_Amidar-v5_0,H,2026-12-20T19:24:23Z
-,joint,KungFuMaster-v5,2,50000000,,,,,held,,,265210.pbs-8,6a · joint BatchNorm,,265221.pbs-8,1,joint_KungFuMaster-v5_2,,6.0,joint_Amidar-v5_0,H,2026-12-20T19:24:23Z
-,joint,Riverraid-v5,0,50000000,,,,,held,,,265210.pbs-8,6a · joint BatchNorm,,265222.pbs-8,1,joint_Riverraid-v5_0,,6.0,joint_Amidar-v5_0,H,2026-12-20T19:24:23Z
-,joint,Riverraid-v5,1,50000000,,,,,held,,,265210.pbs-8,6a · joint BatchNorm,,265223.pbs-8,1,joint_Riverraid-v5_1,,6.0,joint_Amidar-v5_0,H,2026-12-20T19:24:23Z
-,joint,Riverraid-v5,2,50000000,,,,,held,,,265210.pbs-8,6a · joint BatchNorm,,265224.pbs-8,1,joint_Riverraid-v5_2,,6.0,joint_Amidar-v5_0,H,2026-12-20T19:24:23Z
-,joint,BattleZone-v5,0,50000000,,,,,held,,,265210.pbs-8,6a · joint BatchNorm,,265225.pbs-8,1,joint_BattleZone-v5_0,,6.0,joint_Amidar-v5_0,H,2026-12-20T19:24:23Z
-,joint,BattleZone-v5,1,50000000,,,,,held,,,265210.pbs-8,6a · joint BatchNorm,,265226.pbs-8,1,joint_BattleZone-v5_1,,6.0,joint_Amidar-v5_0,H,2026-12-20T19:24:23Z
-,joint,BattleZone-v5,2,50000000,,,,,held,,,265210.pbs-8,6a · joint BatchNorm,,265227.pbs-8,1,joint_BattleZone-v5_2,,6.0,joint_Amidar-v5_0,H,2026-12-20T19:24:23Z
-,joint,DoubleDunk-v5,0,50000000,,,,,held,,,265210.pbs-8,6a · joint BatchNorm,,265228.pbs-8,1,joint_DoubleDunk-v5_0,,6.0,joint_Amidar-v5_0,H,2026-12-20T19:24:23Z
-,joint,DoubleDunk-v5,1,50000000,,,,,held,,,265210.pbs-8,6a · joint BatchNorm,,265229.pbs-8,1,joint_DoubleDunk-v5_1,,6.0,joint_Amidar-v5_0,H,2026-12-20T19:24:23Z
-,joint,DoubleDunk-v5,2,50000000,,,,,held,,,265210.pbs-8,6a · joint BatchNorm,,265230.pbs-8,1,joint_DoubleDunk-v5_2,,6.0,joint_Amidar-v5_0,H,2026-12-20T19:24:23Z
-,joint,NameThisGame-v5,0,50000000,,,,,held,,,265210.pbs-8,6a · joint BatchNorm,,265231.pbs-8,1,joint_NameThisGame-v5_0,,6.0,joint_Amidar-v5_0,H,2026-12-20T19:24:23Z
-,joint,NameThisGame-v5,1,50000000,,,,,held,,,265210.pbs-8,6a · joint BatchNorm,,265232.pbs-8,1,joint_NameThisGame-v5_1,,6.0,joint_Amidar-v5_0,H,2026-12-20T19:24:23Z
-,joint,NameThisGame-v5,2,50000000,,,,,held,,,265210.pbs-8,6a · joint BatchNorm,,265233.pbs-8,1,joint_NameThisGame-v5_2,,6.0,joint_Amidar-v5_0,H,2026-12-20T19:24:23Z
-,joint,Phoenix-v5,0,50000000,,,,,held,,,265210.pbs-8,6a · joint BatchNorm,,265234.pbs-8,1,joint_Phoenix-v5_0,,6.0,joint_Amidar-v5_0,H,2026-12-20T19:24:23Z
-,joint,Phoenix-v5,1,50000000,,,,,held,,,265210.pbs-8,6a · joint BatchNorm,,265235.pbs-8,1,joint_Phoenix-v5_1,,6.0,joint_Amidar-v5_0,H,2026-12-20T19:24:23Z
-,joint,Phoenix-v5,2,50000000,,,,,held,,,265210.pbs-8,6a · joint BatchNorm,,265236.pbs-8,1,joint_Phoenix-v5_2,,6.0,joint_Amidar-v5_0,H,2026-12-20T19:24:23Z
-,joint,Qbert-v5,0,50000000,,,,,held,,,265210.pbs-8,6a · joint BatchNorm,,265237.pbs-8,1,joint_Qbert-v5_0,,6.0,joint_Amidar-v5_0,H,2026-12-20T19:24:23Z
-,joint,Qbert-v5,1,50000000,,,,,held,,,265210.pbs-8,6a · joint BatchNorm,,265238.pbs-8,1,joint_Qbert-v5_1,,6.0,joint_Amidar-v5_0,H,2026-12-20T19:24:23Z
-,joint,Qbert-v5,2,50000000,,,,,held,,,265210.pbs-8,6a · joint BatchNorm,,265239.pbs-8,1,joint_Qbert-v5_2,,6.0,joint_Amidar-v5_0,H,2026-12-20T19:24:23Z
+,joint,Amidar-v5,0,50000000,,,,,queued,,,,6a · CrossQ-style,,265210.pbs-8,1,joint_Amidar-v5_0,,6.0,-,Q,2026-12-20T19:24:23Z
+,joint,Amidar-v5,1,50000000,,,,,held,,,265210.pbs-8,6a · CrossQ-style,,265211.pbs-8,1,joint_Amidar-v5_1,,6.0,joint_Amidar-v5_0,H,2026-12-20T19:24:23Z
+,joint,Amidar-v5,2,50000000,,,,,held,,,265210.pbs-8,6a · CrossQ-style,,265212.pbs-8,1,joint_Amidar-v5_2,,6.0,joint_Amidar-v5_0,H,2026-12-20T19:24:23Z
+,joint,Bowling-v5,0,50000000,,,,,held,,,265210.pbs-8,6a · CrossQ-style,,265213.pbs-8,1,joint_Bowling-v5_0,,6.0,joint_Amidar-v5_0,H,2026-12-20T19:24:23Z
+,joint,Bowling-v5,1,50000000,,,,,held,,,265210.pbs-8,6a · CrossQ-style,,265214.pbs-8,1,joint_Bowling-v5_1,,6.0,joint_Amidar-v5_0,H,2026-12-20T19:24:23Z
+,joint,Bowling-v5,2,50000000,,,,,held,,,265210.pbs-8,6a · CrossQ-style,,265215.pbs-8,1,joint_Bowling-v5_2,,6.0,joint_Amidar-v5_0,H,2026-12-20T19:24:23Z
+,joint,Frostbite-v5,0,50000000,,,,,held,,,265210.pbs-8,6a · CrossQ-style,,265216.pbs-8,1,joint_Frostbite-v5_0,,6.0,joint_Amidar-v5_0,H,2026-12-20T19:24:23Z
+,joint,Frostbite-v5,1,50000000,,,,,held,,,265210.pbs-8,6a · CrossQ-style,,265217.pbs-8,1,joint_Frostbite-v5_1,,6.0,joint_Amidar-v5_0,H,2026-12-20T19:24:23Z
+,joint,Frostbite-v5,2,50000000,,,,,held,,,265210.pbs-8,6a · CrossQ-style,,265218.pbs-8,1,joint_Frostbite-v5_2,,6.0,joint_Amidar-v5_0,H,2026-12-20T19:24:23Z
+,joint,KungFuMaster-v5,0,50000000,,,,,held,,,265210.pbs-8,6a · CrossQ-style,,265219.pbs-8,1,joint_KungFuMaster-v5_0,,6.0,joint_Amidar-v5_0,H,2026-12-20T19:24:23Z
+,joint,KungFuMaster-v5,1,50000000,,,,,held,,,265210.pbs-8,6a · CrossQ-style,,265220.pbs-8,1,joint_KungFuMaster-v5_1,,6.0,joint_Amidar-v5_0,H,2026-12-20T19:24:23Z
+,joint,KungFuMaster-v5,2,50000000,,,,,held,,,265210.pbs-8,6a · CrossQ-style,,265221.pbs-8,1,joint_KungFuMaster-v5_2,,6.0,joint_Amidar-v5_0,H,2026-12-20T19:24:23Z
+,joint,Riverraid-v5,0,50000000,,,,,held,,,265210.pbs-8,6a · CrossQ-style,,265222.pbs-8,1,joint_Riverraid-v5_0,,6.0,joint_Amidar-v5_0,H,2026-12-20T19:24:23Z
+,joint,Riverraid-v5,1,50000000,,,,,held,,,265210.pbs-8,6a · CrossQ-style,,265223.pbs-8,1,joint_Riverraid-v5_1,,6.0,joint_Amidar-v5_0,H,2026-12-20T19:24:23Z
+,joint,Riverraid-v5,2,50000000,,,,,held,,,265210.pbs-8,6a · CrossQ-style,,265224.pbs-8,1,joint_Riverraid-v5_2,,6.0,joint_Amidar-v5_0,H,2026-12-20T19:24:23Z
+,joint,BattleZone-v5,0,50000000,,,,,held,,,265210.pbs-8,6a · CrossQ-style,,265225.pbs-8,1,joint_BattleZone-v5_0,,6.0,joint_Amidar-v5_0,H,2026-12-20T19:24:23Z
+,joint,BattleZone-v5,1,50000000,,,,,held,,,265210.pbs-8,6a · CrossQ-style,,265226.pbs-8,1,joint_BattleZone-v5_1,,6.0,joint_Amidar-v5_0,H,2026-12-20T19:24:23Z
+,joint,BattleZone-v5,2,50000000,,,,,held,,,265210.pbs-8,6a · CrossQ-style,,265227.pbs-8,1,joint_BattleZone-v5_2,,6.0,joint_Amidar-v5_0,H,2026-12-20T19:24:23Z
+,joint,DoubleDunk-v5,0,50000000,,,,,held,,,265210.pbs-8,6a · CrossQ-style,,265228.pbs-8,1,joint_DoubleDunk-v5_0,,6.0,joint_Amidar-v5_0,H,2026-12-20T19:24:23Z
+,joint,DoubleDunk-v5,1,50000000,,,,,held,,,265210.pbs-8,6a · CrossQ-style,,265229.pbs-8,1,joint_DoubleDunk-v5_1,,6.0,joint_Amidar-v5_0,H,2026-12-20T19:24:23Z
+,joint,DoubleDunk-v5,2,50000000,,,,,held,,,265210.pbs-8,6a · CrossQ-style,,265230.pbs-8,1,joint_DoubleDunk-v5_2,,6.0,joint_Amidar-v5_0,H,2026-12-20T19:24:23Z
+,joint,NameThisGame-v5,0,50000000,,,,,held,,,265210.pbs-8,6a · CrossQ-style,,265231.pbs-8,1,joint_NameThisGame-v5_0,,6.0,joint_Amidar-v5_0,H,2026-12-20T19:24:23Z
+,joint,NameThisGame-v5,1,50000000,,,,,held,,,265210.pbs-8,6a · CrossQ-style,,265232.pbs-8,1,joint_NameThisGame-v5_1,,6.0,joint_Amidar-v5_0,H,2026-12-20T19:24:23Z
+,joint,NameThisGame-v5,2,50000000,,,,,held,,,265210.pbs-8,6a · CrossQ-style,,265233.pbs-8,1,joint_NameThisGame-v5_2,,6.0,joint_Amidar-v5_0,H,2026-12-20T19:24:23Z
+,joint,Phoenix-v5,0,50000000,,,,,held,,,265210.pbs-8,6a · CrossQ-style,,265234.pbs-8,1,joint_Phoenix-v5_0,,6.0,joint_Amidar-v5_0,H,2026-12-20T19:24:23Z
+,joint,Phoenix-v5,1,50000000,,,,,held,,,265210.pbs-8,6a · CrossQ-style,,265235.pbs-8,1,joint_Phoenix-v5_1,,6.0,joint_Amidar-v5_0,H,2026-12-20T19:24:23Z
+,joint,Phoenix-v5,2,50000000,,,,,held,,,265210.pbs-8,6a · CrossQ-style,,265236.pbs-8,1,joint_Phoenix-v5_2,,6.0,joint_Amidar-v5_0,H,2026-12-20T19:24:23Z
+,joint,Qbert-v5,0,50000000,,,,,held,,,265210.pbs-8,6a · CrossQ-style,,265237.pbs-8,1,joint_Qbert-v5_0,,6.0,joint_Amidar-v5_0,H,2026-12-20T19:24:23Z
+,joint,Qbert-v5,1,50000000,,,,,held,,,265210.pbs-8,6a · CrossQ-style,,265238.pbs-8,1,joint_Qbert-v5_1,,6.0,joint_Amidar-v5_0,H,2026-12-20T19:24:23Z
+,joint,Qbert-v5,2,50000000,,,,,held,,,265210.pbs-8,6a · CrossQ-style,,265239.pbs-8,1,joint_Qbert-v5_2,,6.0,joint_Amidar-v5_0,H,2026-12-20T19:24:23Z
 ,replay,Craftax-Symbolic-v1,0,1000000000,,,,,queued,,,,6d · replay,,265240.pbs-8,1,replay_Craftax-Symbolic-v1_0,,64.0,-,Q,2026-12-20T19:24:23Z
 ,replay,Craftax-Symbolic-v1,1,1000000000,,,,,held,,,265240.pbs-8,6d · replay,,265241.pbs-8,1,replay_Craftax-Symbolic-v1_1,,64.0,replay_Craftax-Symbolic-v1_0,H,2026-12-20T19:24:23Z
 ,replay,Craftax-Symbolic-v1,2,1000000000,,,,,held,,,265240.pbs-8,6d · replay,,265242.pbs-8,1,replay_Craftax-Symbolic-v1_2,,64.0,replay_Craftax-Symbolic-v1_0,H,2026-12-20T19:24:23Z

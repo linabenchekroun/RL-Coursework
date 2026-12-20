@@ -1,0 +1,59 @@
+{
+  "utc": "2026-12-20T20:03:36.516145+00:00",
+  "files": {
+    "variants.py": "8dd4c81b148bfa06106616142a7b7fc0eb272ae2804e142cafc79fc467532fb8",
+    "crossq_atari.py": "6562c9604bf316e2d8b9d4acfb8b9e7b4eb7f442437f0d140ac9bb3a26beda77",
+    "crossq_renorm.py": "f661b4d87317547de9bd0ffce6e10ba1348d38cd99e57f1429e6ea6b4f2240c3",
+    "CROSSQ_LICENSE": "c335190466d393ff09ef2c9df4fafa442895de2edbde9b498c7322a990b18e00"
+  },
+  "previous": "8a6c388e189e637f49f642766e669d2696efa2dcfbb2ce76227a3bdade04492b",
+  "preflight": {
+    "265210.pbs-8": "Q",
+    "265211.pbs-8": "H",
+    "265212.pbs-8": "H",
+    "265213.pbs-8": "H",
+    "265214.pbs-8": "H",
+    "265215.pbs-8": "H",
+    "265216.pbs-8": "H",
+    "265217.pbs-8": "H",
+    "265218.pbs-8": "H",
+    "265219.pbs-8": "H",
+    "265220.pbs-8": "H",
+    "265221.pbs-8": "H",
+    "265222.pbs-8": "H",
+    "265223.pbs-8": "H",
+    "265224.pbs-8": "H",
+    "265225.pbs-8": "H",
+    "265226.pbs-8": "H",
+    "265227.pbs-8": "H",
+    "265228.pbs-8": "H",
+    "265229.pbs-8": "H",
+    "265230.pbs-8": "H",
+    "265231.pbs-8": "H",
+    "265232.pbs-8": "H",
+    "265233.pbs-8": "H",
+    "265234.pbs-8": "H",
+    "265235.pbs-8": "H",
+    "265236.pbs-8": "H",
+    "265237.pbs-8": "H",
+    "265238.pbs-8": "H",
+    "265239.pbs-8": "H"
+  },
+  "expected_settings": {
+    "NORM_TYPE": "batch_renorm",
+    "LAMBDA": 0.0,
+    "METHOD": "crossq_atari_twin_brn_v1",
+    "CRITICS": 2,
+    "BRN_WARMUP": 100000,
+    "BRN_MOMENTUM": 0.99,
+    "BRN_EPSILON": 0.001,
+    "CROSSQ_REVISION": "a318a266679bec3f9d93c44e029860a6da077c89",
+    "ACTION_RULE": "argmax_min",
+    "JOINT_BATCH": true,
+    "MODULE_HASHES": {
+      "crossq_atari.py": "6562c9604bf316e2d8b9d4acfb8b9e7b4eb7f442437f0d140ac9bb3a26beda77",
+      "crossq_renorm.py": "f661b4d87317547de9bd0ffce6e10ba1348d38cd99e57f1429e6ea6b4f2240c3"
+    }
+  },
+  "expected_trainer_sha256": "af639f8a3e59a414e38daa77f37fc380a3740b3fc95cfaf638b0a8e1b68183db"
+}

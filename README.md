@@ -30,7 +30,7 @@ Each method ran on ten games with three seeds per game. One Atari environment st
 | 4 · Atari | [Atari-10](analysis/figures/50M_steps_estimate.png) has all 60 runs. [Atari-57](analysis/tables/table9.csv) has 4 of 171 runs. GPU timing comparisons await the DQN controls. |
 | 5a · Stability | [Baird’s counterexample](analysis/figures/figure7a_baird.png) has all 50 local runs. The unnormalised values drifted further. We did not recover the paper’s loss magnitude. |
 | 5b–e · Craftax and multi-agent tasks | [Preliminary SMAX IQM](analysis/figures/figure5c_smax_partial.png) is 88.92% using five common seeds across nine maps. There are 50 valid PQN map–seed pairs including the archived 2s3z run. Craftax, SMAX comparators, Overcooked and Hanabi have submitted jobs. |
-| 6 · Ablations | [Normalisation](analysis/figures/figure6a_partial.png) has 30 of 60 original alternatives. [λ](analysis/figures/figure6c_partial.png) has 27 of 90. Joint BatchNorm, Craftax input normalisation and replay, and MinAtar parallelism have submitted jobs. |
+| 6 · Ablations | [Normalisation](analysis/figures/figure6a_partial.png) has 30 of 60 original alternatives. [λ](analysis/figures/figure6c_partial.png) has 27 of 90. The [CrossQ-style Atari adaptation](experiments/extension/CROSSQ.md), Craftax input normalisation and replay, and MinAtar parallelism have submitted jobs. |
 
 **How much does evaluation matter?** The [independent recalculation](analysis/tables/atari10_sensitivity.csv) matches all 12,207 shared frames per seed. Switching PQN from greedy evaluation to its recorded training returns changes its score from 174.28 to 155.82, compared with 152.97 for PPO. Aggregation differs, and only three seeds are available.
 

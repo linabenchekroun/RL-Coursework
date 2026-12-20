@@ -50,7 +50,7 @@ def scheduler(plan):
     all_jobs.loc[pending,'state']=pbs.map({'R':'running','Q':'queued','H':'held','E':'exiting','F':'ended, check logs','X':'ended, check logs'}).fillna('unconfirmed')[pending]
     names={'classic':'8 · PQN timing','minatar':'6e · MinAtar PQN','ppo':'9 · MinAtar PPO',
            'epsilon':'15 · high exploration','mlp':'6d · PQN MLP','sweep':'6e · parallelism',
-           'joint':'6a · joint BatchNorm','replay':'6d · replay','craft_ppo':'5b · PPO-RNN',
+           'joint':'6a · CrossQ-style','replay':'6d · replay','craft_ppo':'5b · PPO-RNN',
            'dqn':'4d, 8, 11 · DQN','pqn':'11 · PQN Pong'}
     from collect import audit as audit_extension
     for idx,row in all_jobs.dropna(subset=['tag']).iterrows():

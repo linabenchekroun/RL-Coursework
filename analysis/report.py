@@ -124,6 +124,9 @@ def suites(curves,extra,audit):
         if set(v.seed)=={0,1,2} and len(v)==3:
             label={'none':'No norm','batch_norm':'BatchNorm'}.get(group,'λ '+str(group))
             groups.setdefault(label,{})[g[:-3]]=pd.DataFrame({r.seed:extra[r.row] for r in v.itertuples()})
+    import crossq_results
+    joint=crossq_results.curves(refs)
+    if joint:groups[crossq_results.LABEL]=joint
     return groups
 def panels(groups,conditions,name,title,only_complete=False):
     games=[g for g in refs if not only_complete or all(g in groups.get(c,{}) for c in conditions)]
@@ -155,9 +158,9 @@ def ablations(groups):
             rows.append(dict(condition=c,game=g,mean=v.mean(),sd=v.std(),seed0=v[0],seed1=v[1],seed2=v[2]))
     summary=pd.DataFrame(rows)
     save(summary,tables/'atari_endpoints.csv')
-    keys=['PQN','BatchNorm','No norm','λ 0.0','λ 0.3','λ 0.9']
+    keys=['PQN','BatchNorm','No norm','CrossQ-style','λ 0.0','λ 0.3','λ 0.9']
     complete={k:suite_score(groups[k]) for k in keys if len(groups.get(k,{}))==10}
-    for tag,conds in [('6a',keys[:3]),('6c',[keys[0],*keys[3:]])]:
+    for tag,conds in [('6a',keys[:4]),('6c',[keys[0],*keys[4:]])]:
         if all(k in complete for k in conds):
             fig,ax=plt.subplots(figsize=(8,4),layout='constrained')
             for k,col in zip(conds,palette):
