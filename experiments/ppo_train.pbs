@@ -1,0 +1,30 @@
+#!/bin/bash
+#PBS -l select=1:ncpus=8:mem=32gb:ngpus=1:gpu_type=RTX6000
+#PBS -l walltime=08:00:00
+#PBS -j oe
+set -eo pipefail
+cd "$PBS_O_WORKDIR"
+mkdir "${GAME}_s${SEED}"
+cd "${GAME}_s${SEED}"
+exec > train.log 2>&1
+date -u
+echo "$PBS_JOBID $GAME $SEED"
+module load Miniforge3/24.11.3-0 CUDA/12.1.1 cuDNN/8.9.2.26-CUDA-12.1.1
+eval "$(conda shell.bash hook)"
+conda activate ppo_atari
+export JAX_PLATFORMS=cuda,cpu OMP_NUM_THREADS=1
+nvidia-smi --query-gpu=name,driver_version --format=csv
+python - <<'PY'
+import os,envpool,jax,jax.numpy as jnp
+assert jax.default_backend()=='gpu'
+e=envpool.make(os.environ['GAME'],env_type='gym',num_envs=8,episodic_life=True,reward_clip=True,seed=int(os.environ['SEED']))
+handle,_,_,step=e.xla()
+e.reset()
+handle,(obs,reward,done,info)=jax.jit(step)(handle,jnp.zeros(8,dtype=jnp.int32))
+obs.block_until_ready()
+assert obs.shape[0]==8
+print('EnvPool XLA OK',obs.shape)
+e.close()
+PY
+time python -u ../ppo_atari_envpool_xla_jax.py --env-id "$GAME" --seed "$SEED" --total-timesteps 50000000 --num-envs 8 --num-steps 128 --num-minibatches 4 --update-epochs 4
+date -u

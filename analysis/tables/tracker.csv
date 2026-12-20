@@ -1,0 +1,531 @@
+row,family,task,seed,steps,norm,input_norm,lambda,pbs_id,state,evidence,retry_pbs_id,depends_on,group,logged_run
+1,sm,3s_vs_5z,0,10000000,default,default,default,203546.pbs-8,finished,checkpoint + W&B family count,,,SMAX,0moh63ov
+2,sm,3s5z_vs_3s6z,0,10000000,default,default,default,203547.pbs-8,finished,checkpoint + W&B family count,,,SMAX,4w1rbtqv
+3,sm,5m_vs_6m,0,10000000,default,default,default,203548.pbs-8,finished,checkpoint + W&B family count,,,SMAX,r4b5xrxr
+4,sm,10m_vs_11m,0,10000000,default,default,default,203549.pbs-8,finished,checkpoint + W&B family count,,,SMAX,p54gy6nt
+5,sm,3s5z,0,10000000,default,default,default,203550.pbs-8,finished,checkpoint + W&B family count,,,SMAX,wzzt4wj7
+6,sm,smacv2_5_units,0,10000000,default,default,default,203551.pbs-8,finished,checkpoint + W&B family count,,,SMAX,y84wbn1g
+7,sm,6h_vs_8z,0,10000000,default,default,default,203552.pbs-8,finished,checkpoint + W&B family count,,,SMAX,qsj9xudn
+8,sm,smacv2_10_units,0,10000000,default,default,default,203553.pbs-8,finished,checkpoint + W&B family count,,,SMAX,gpal8p6i
+9,cr,Craftax,0,1000000000,batch_norm,True,default,203554.pbs-8,queued,PBS,,,Craftax,
+10,cr,Craftax,0,1000000000,batch_norm,False,default,203555.pbs-8,queued,PBS,,,Craftax,
+11,cr,Craftax,0,1000000000,layer_norm,True,default,203556.pbs-8,queued,PBS,,,Craftax,
+12,cr,Craftax,0,1000000000,layer_norm,False,default,203557.pbs-8,queued,PBS,,,Craftax,
+13,cr,Craftax,0,1000000000,none,True,default,203558.pbs-8,queued,PBS,,,Craftax,
+14,cr,Craftax,0,1000000000,none,False,default,203559.pbs-8,queued,PBS,,,Craftax,
+15,al,Amidar-v5,0,50000000,layer_norm,default,0.0,203560.pbs-8,queued,Original CUDNN_STATUS_INTERNAL_ERROR; L40S retry queued 16:34 UTC,264244.pbs-8,,Atari · λ,
+16,al,Amidar-v5,0,50000000,layer_norm,default,0.3,203561.pbs-8,held,CUDNN_STATUS_INTERNAL_ERROR,264343.pbs-8,264244.pbs-8,Atari · λ,
+17,al,Amidar-v5,0,50000000,layer_norm,default,0.9,203562.pbs-8,held,CUDNN_STATUS_INTERNAL_ERROR,264344.pbs-8,264244.pbs-8,Atari · λ,
+18,an,Amidar-v5,0,50000000,batch_norm,default,0.65,203563.pbs-8,finished,checkpoint + W&B family count,,,Atari · norm,r4sn4j46
+19,an,Amidar-v5,0,50000000,none,default,0.65,203564.pbs-8,held,CUDNN_STATUS_INTERNAL_ERROR,264340.pbs-8,264244.pbs-8,Atari · norm,
+20,al,BattleZone-v5,0,50000000,layer_norm,default,0.0,203565.pbs-8,held,CUDNN_STATUS_INTERNAL_ERROR,264345.pbs-8,264244.pbs-8,Atari · λ,
+21,al,BattleZone-v5,0,50000000,layer_norm,default,0.3,203566.pbs-8,held,CUDNN_STATUS_INTERNAL_ERROR,264346.pbs-8,264244.pbs-8,Atari · λ,
+22,al,BattleZone-v5,0,50000000,layer_norm,default,0.9,203567.pbs-8,held,CUDNN_STATUS_INTERNAL_ERROR,264347.pbs-8,264244.pbs-8,Atari · λ,
+23,an,BattleZone-v5,0,50000000,batch_norm,default,0.65,203568.pbs-8,finished,checkpoint + W&B family count,,,Atari · norm,qbxx80pn
+24,an,BattleZone-v5,0,50000000,none,default,0.65,203569.pbs-8,held,CUDNN_STATUS_INTERNAL_ERROR,264348.pbs-8,264340.pbs-8,Atari · norm,
+25,al,Bowling-v5,0,50000000,layer_norm,default,0.0,203570.pbs-8,finished,checkpoint + W&B family count,,,Atari · λ,w02mh1m7
+26,al,Bowling-v5,0,50000000,layer_norm,default,0.3,203571.pbs-8,finished,checkpoint + W&B family count,,,Atari · λ,ov2joj6t
+27,al,Bowling-v5,0,50000000,layer_norm,default,0.9,203572.pbs-8,finished,checkpoint + W&B family count,,,Atari · λ,sn2lid7y
+28,an,Bowling-v5,0,50000000,batch_norm,default,0.65,203573.pbs-8,held,CUDNN_STATUS_INTERNAL_ERROR,264341.pbs-8,264244.pbs-8,Atari · norm,
+29,an,Bowling-v5,0,50000000,none,default,0.65,203574.pbs-8,finished,checkpoint + W&B family count,,,Atari · norm,tzz15ues
+30,al,DoubleDunk-v5,0,50000000,layer_norm,default,0.0,203575.pbs-8,held,CUDNN_STATUS_INTERNAL_ERROR,264349.pbs-8,264244.pbs-8,Atari · λ,
+31,al,DoubleDunk-v5,0,50000000,layer_norm,default,0.3,203576.pbs-8,held,CUDNN_STATUS_INTERNAL_ERROR,264350.pbs-8,264244.pbs-8,Atari · λ,
+32,al,DoubleDunk-v5,0,50000000,layer_norm,default,0.9,203577.pbs-8,held,CUDNN_STATUS_INTERNAL_ERROR,264351.pbs-8,264244.pbs-8,Atari · λ,
+33,an,DoubleDunk-v5,0,50000000,batch_norm,default,0.65,203578.pbs-8,finished,checkpoint + W&B family count,,,Atari · norm,90d91nep
+34,an,DoubleDunk-v5,0,50000000,none,default,0.65,203579.pbs-8,held,CUDNN_STATUS_INTERNAL_ERROR,264353.pbs-8,264340.pbs-8,Atari · norm,
+35,al,Frostbite-v5,0,50000000,layer_norm,default,0.0,203580.pbs-8,held,CUDNN_STATUS_INTERNAL_ERROR,264354.pbs-8,264244.pbs-8,Atari · λ,
+36,al,Frostbite-v5,0,50000000,layer_norm,default,0.3,203581.pbs-8,held,CUDNN_STATUS_INTERNAL_ERROR,264355.pbs-8,264244.pbs-8,Atari · λ,
+37,al,Frostbite-v5,0,50000000,layer_norm,default,0.9,203582.pbs-8,held,CUDNN_STATUS_INTERNAL_ERROR,264356.pbs-8,264244.pbs-8,Atari · λ,
+38,an,Frostbite-v5,0,50000000,batch_norm,default,0.65,203583.pbs-8,finished,checkpoint + W&B family count,,,Atari · norm,5ipooo2k
+39,an,Frostbite-v5,0,50000000,none,default,0.65,203584.pbs-8,held,CUDNN_STATUS_INTERNAL_ERROR,264357.pbs-8,264340.pbs-8,Atari · norm,
+40,al,KungFuMaster-v5,0,50000000,layer_norm,default,0.0,203585.pbs-8,held,CUDNN_STATUS_INTERNAL_ERROR,264358.pbs-8,264244.pbs-8,Atari · λ,
+41,al,KungFuMaster-v5,0,50000000,layer_norm,default,0.3,203586.pbs-8,held,CUDNN_STATUS_INTERNAL_ERROR,264359.pbs-8,264244.pbs-8,Atari · λ,
+42,al,KungFuMaster-v5,0,50000000,layer_norm,default,0.9,203588.pbs-8,held,CUDNN_STATUS_INTERNAL_ERROR,264360.pbs-8,264244.pbs-8,Atari · λ,
+43,an,KungFuMaster-v5,0,50000000,batch_norm,default,0.65,203589.pbs-8,finished,checkpoint + W&B family count,,,Atari · norm,9jg1q32y
+44,an,KungFuMaster-v5,0,50000000,none,default,0.65,203590.pbs-8,held,CUDNN_STATUS_INTERNAL_ERROR,264361.pbs-8,264340.pbs-8,Atari · norm,
+45,al,NameThisGame-v5,0,50000000,layer_norm,default,0.0,203591.pbs-8,finished,checkpoint + W&B family count,,,Atari · λ,uamfv5q4
+46,al,NameThisGame-v5,0,50000000,layer_norm,default,0.3,203592.pbs-8,finished,checkpoint + W&B family count,,,Atari · λ,bgrjjozo
+47,al,NameThisGame-v5,0,50000000,layer_norm,default,0.9,203593.pbs-8,finished,checkpoint + W&B family count,,,Atari · λ,6lodot05
+48,an,NameThisGame-v5,0,50000000,batch_norm,default,0.65,203594.pbs-8,held,CUDNN_STATUS_INTERNAL_ERROR,264362.pbs-8,264341.pbs-8,Atari · norm,
+49,an,NameThisGame-v5,0,50000000,none,default,0.65,203595.pbs-8,finished,checkpoint + W&B family count,,,Atari · norm,45jyasbd
+50,al,Phoenix-v5,0,50000000,layer_norm,default,0.0,203596.pbs-8,held,CUDNN_STATUS_INTERNAL_ERROR,264363.pbs-8,264244.pbs-8,Atari · λ,
+51,al,Phoenix-v5,0,50000000,layer_norm,default,0.3,203597.pbs-8,held,CUDNN_STATUS_INTERNAL_ERROR,264364.pbs-8,264244.pbs-8,Atari · λ,
+52,al,Phoenix-v5,0,50000000,layer_norm,default,0.9,203598.pbs-8,held,CUDNN_STATUS_INTERNAL_ERROR,264365.pbs-8,264244.pbs-8,Atari · λ,
+53,an,Phoenix-v5,0,50000000,batch_norm,default,0.65,203599.pbs-8,finished,checkpoint + W&B family count,,,Atari · norm,wlmskyf7
+54,an,Phoenix-v5,0,50000000,none,default,0.65,203600.pbs-8,held,CUDNN_STATUS_INTERNAL_ERROR,264366.pbs-8,264340.pbs-8,Atari · norm,
+55,al,Qbert-v5,0,50000000,layer_norm,default,0.0,203601.pbs-8,finished,checkpoint + W&B family count,,,Atari · λ,svmucgw5
+56,al,Qbert-v5,0,50000000,layer_norm,default,0.3,203602.pbs-8,finished,checkpoint + W&B family count,,,Atari · λ,ovbhdlyc
+57,al,Qbert-v5,0,50000000,layer_norm,default,0.9,203603.pbs-8,finished,checkpoint + W&B family count,,,Atari · λ,gd6tfj93
+58,an,Qbert-v5,0,50000000,batch_norm,default,0.65,203604.pbs-8,held,CUDNN_STATUS_INTERNAL_ERROR,264367.pbs-8,264341.pbs-8,Atari · norm,
+59,an,Qbert-v5,0,50000000,none,default,0.65,203605.pbs-8,finished,checkpoint + W&B family count,,,Atari · norm,hivahjj2
+60,al,Riverraid-v5,0,50000000,layer_norm,default,0.0,203606.pbs-8,held,CUDNN_STATUS_INTERNAL_ERROR,264368.pbs-8,264244.pbs-8,Atari · λ,
+61,al,Riverraid-v5,0,50000000,layer_norm,default,0.3,203607.pbs-8,held,CUDNN_STATUS_INTERNAL_ERROR,264369.pbs-8,264244.pbs-8,Atari · λ,
+62,al,Riverraid-v5,0,50000000,layer_norm,default,0.9,203608.pbs-8,held,CUDNN_STATUS_INTERNAL_ERROR,264370.pbs-8,264244.pbs-8,Atari · λ,
+63,an,Riverraid-v5,0,50000000,batch_norm,default,0.65,203609.pbs-8,finished,checkpoint + W&B family count,,,Atari · norm,alkvbpzq
+64,an,Riverraid-v5,0,50000000,none,default,0.65,203610.pbs-8,held,CUDNN_STATUS_INTERNAL_ERROR,264371.pbs-8,264340.pbs-8,Atari · norm,
+65,a57,Alien-v5,0,100000000,layer_norm,default,0.65,203611.pbs-8,queued,PBS,,,Atari · other 47,
+66,a57,Assault-v5,0,100000000,layer_norm,default,0.65,203612.pbs-8,queued,PBS,,,Atari · other 47,
+67,a57,Asterix-v5,0,100000000,layer_norm,default,0.65,203613.pbs-8,queued,PBS,,,Atari · other 47,
+68,a57,Asteroids-v5,0,100000000,layer_norm,default,0.65,203614.pbs-8,queued,PBS,,,Atari · other 47,
+69,a57,Atlantis-v5,0,100000000,layer_norm,default,0.65,203615.pbs-8,queued,PBS,,,Atari · other 47,
+70,a57,BankHeist-v5,0,100000000,layer_norm,default,0.65,203616.pbs-8,queued,PBS,,,Atari · other 47,
+71,a57,BeamRider-v5,0,100000000,layer_norm,default,0.65,203617.pbs-8,queued,PBS,,,Atari · other 47,
+72,a57,Berzerk-v5,0,100000000,layer_norm,default,0.65,203618.pbs-8,queued,PBS,,,Atari · other 47,
+73,a57,Boxing-v5,0,100000000,layer_norm,default,0.65,203620.pbs-8,queued,PBS,,,Atari · other 47,
+74,a57,Breakout-v5,0,100000000,layer_norm,default,0.65,203622.pbs-8,queued,PBS,,,Atari · other 47,
+75,a57,Centipede-v5,0,100000000,layer_norm,default,0.65,203624.pbs-8,queued,PBS,,,Atari · other 47,
+76,a57,ChopperCommand-v5,0,100000000,layer_norm,default,0.65,203627.pbs-8,queued,PBS,,,Atari · other 47,
+77,a57,CrazyClimber-v5,0,100000000,layer_norm,default,0.65,203630.pbs-8,queued,PBS,,,Atari · other 47,
+78,a57,Defender-v5,0,100000000,layer_norm,default,0.65,203633.pbs-8,queued,PBS,,,Atari · other 47,
+79,a57,DemonAttack-v5,0,100000000,layer_norm,default,0.65,203636.pbs-8,queued,PBS,,,Atari · other 47,
+80,a57,Enduro-v5,0,100000000,layer_norm,default,0.65,203639.pbs-8,queued,PBS,,,Atari · other 47,
+81,a57,FishingDerby-v5,0,100000000,layer_norm,default,0.65,203643.pbs-8,queued,PBS,,,Atari · other 47,
+82,a57,Freeway-v5,0,100000000,layer_norm,default,0.65,203646.pbs-8,queued,PBS,,,Atari · other 47,
+83,a57,Gopher-v5,0,100000000,layer_norm,default,0.65,203649.pbs-8,queued,PBS,,,Atari · other 47,
+84,a57,Gravitar-v5,0,100000000,layer_norm,default,0.65,203652.pbs-8,queued,PBS,,,Atari · other 47,
+85,a57,Hero-v5,0,100000000,layer_norm,default,0.65,203655.pbs-8,queued,PBS,,,Atari · other 47,
+86,a57,IceHockey-v5,0,100000000,layer_norm,default,0.65,203658.pbs-8,queued,PBS,,,Atari · other 47,
+87,a57,Jamesbond-v5,0,100000000,layer_norm,default,0.65,203661.pbs-8,queued,PBS,,,Atari · other 47,
+88,a57,Kangaroo-v5,0,100000000,layer_norm,default,0.65,203663.pbs-8,queued,PBS,,,Atari · other 47,
+89,a57,Krull-v5,0,100000000,layer_norm,default,0.65,203665.pbs-8,queued,PBS,,,Atari · other 47,
+90,a57,MontezumaRevenge-v5,0,100000000,layer_norm,default,0.65,203668.pbs-8,queued,PBS,,,Atari · other 47,
+91,a57,MsPacman-v5,0,100000000,layer_norm,default,0.65,203670.pbs-8,queued,PBS,,,Atari · other 47,
+92,a57,Pitfall-v5,0,100000000,layer_norm,default,0.65,203673.pbs-8,queued,PBS,,,Atari · other 47,
+93,a57,Pong-v5,0,100000000,layer_norm,default,0.65,203676.pbs-8,queued,PBS,,,Atari · other 47,
+94,a57,PrivateEye-v5,0,100000000,layer_norm,default,0.65,203679.pbs-8,queued,PBS,,,Atari · other 47,
+95,a57,RoadRunner-v5,0,100000000,layer_norm,default,0.65,203682.pbs-8,queued,PBS,,,Atari · other 47,
+96,a57,Robotank-v5,0,100000000,layer_norm,default,0.65,203685.pbs-8,queued,PBS,,,Atari · other 47,
+97,a57,Seaquest-v5,0,100000000,layer_norm,default,0.65,203688.pbs-8,queued,PBS,,,Atari · other 47,
+98,a57,Skiing-v5,0,100000000,layer_norm,default,0.65,203689.pbs-8,queued,PBS,,,Atari · other 47,
+99,a57,Solaris-v5,0,100000000,layer_norm,default,0.65,203690.pbs-8,queued,PBS,,,Atari · other 47,
+100,a57,SpaceInvaders-v5,0,100000000,layer_norm,default,0.65,203691.pbs-8,queued,PBS,,,Atari · other 47,
+101,a57,StarGunner-v5,0,100000000,layer_norm,default,0.65,203692.pbs-8,queued,PBS,,,Atari · other 47,
+102,a57,Surround-v5,0,100000000,layer_norm,default,0.65,203693.pbs-8,queued,PBS,,,Atari · other 47,
+103,a57,Tennis-v5,0,100000000,layer_norm,default,0.65,203694.pbs-8,queued,PBS,,,Atari · other 47,
+104,a57,TimePilot-v5,0,100000000,layer_norm,default,0.65,203695.pbs-8,queued,PBS,,,Atari · other 47,
+105,a57,Tutankham-v5,0,100000000,layer_norm,default,0.65,203696.pbs-8,queued,PBS,,,Atari · other 47,
+106,a57,UpNDown-v5,0,100000000,layer_norm,default,0.65,203697.pbs-8,queued,PBS,,,Atari · other 47,
+107,a57,Venture-v5,0,100000000,layer_norm,default,0.65,203698.pbs-8,queued,PBS,,,Atari · other 47,
+108,a57,VideoPinball-v5,0,100000000,layer_norm,default,0.65,203699.pbs-8,queued,PBS,,,Atari · other 47,
+109,a57,WizardOfWor-v5,0,100000000,layer_norm,default,0.65,203700.pbs-8,queued,PBS,,,Atari · other 47,
+110,a57,YarsRevenge-v5,0,100000000,layer_norm,default,0.65,203701.pbs-8,queued,PBS,,,Atari · other 47,
+111,a57,Zaxxon-v5,0,100000000,layer_norm,default,0.65,203702.pbs-8,queued,PBS,,,Atari · other 47,
+112,sm,2s3z,1,10000000,default,default,default,203704.pbs-8,finished,checkpoint + W&B family count,,,SMAX,07n8oy3c
+113,sm,3s_vs_5z,1,10000000,default,default,default,203705.pbs-8,finished,checkpoint + W&B family count,,,SMAX,hqb1kns2
+114,sm,3s5z_vs_3s6z,1,10000000,default,default,default,203706.pbs-8,finished,checkpoint + W&B family count,,,SMAX,8bnbucul
+115,sm,5m_vs_6m,1,10000000,default,default,default,203707.pbs-8,finished,checkpoint + W&B family count,,,SMAX,iqufo8b7
+116,sm,10m_vs_11m,1,10000000,default,default,default,203708.pbs-8,finished,checkpoint + W&B family count,,,SMAX,d1rewwlg
+117,sm,3s5z,1,10000000,default,default,default,203709.pbs-8,finished,checkpoint + W&B family count,,,SMAX,r3j87o1t
+118,sm,smacv2_5_units,1,10000000,default,default,default,203710.pbs-8,finished,checkpoint + W&B family count,,,SMAX,ixlqk6b7
+119,sm,6h_vs_8z,1,10000000,default,default,default,203711.pbs-8,finished,checkpoint + W&B family count,,,SMAX,qrbecfxg
+120,sm,smacv2_10_units,1,10000000,default,default,default,203712.pbs-8,finished,checkpoint + W&B family count,,,SMAX,i3x8bkdy
+121,cr,Craftax,1,1000000000,batch_norm,True,default,203713.pbs-8,queued,PBS,,,Craftax,
+122,cr,Craftax,1,1000000000,batch_norm,False,default,203714.pbs-8,queued,PBS,,,Craftax,
+123,cr,Craftax,1,1000000000,layer_norm,True,default,203715.pbs-8,queued,PBS,,,Craftax,
+124,cr,Craftax,1,1000000000,layer_norm,False,default,203716.pbs-8,queued,PBS,,,Craftax,
+125,cr,Craftax,1,1000000000,none,True,default,203717.pbs-8,queued,PBS,,,Craftax,
+126,cr,Craftax,1,1000000000,none,False,default,203718.pbs-8,queued,PBS,,,Craftax,
+127,al,Amidar-v5,1,50000000,layer_norm,default,0.0,203719.pbs-8,held,CUDNN_STATUS_INTERNAL_ERROR,264372.pbs-8,264244.pbs-8,Atari · λ,
+128,al,Amidar-v5,1,50000000,layer_norm,default,0.3,203720.pbs-8,held,CUDNN_STATUS_INTERNAL_ERROR,264373.pbs-8,264244.pbs-8,Atari · λ,
+129,al,Amidar-v5,1,50000000,layer_norm,default,0.9,203721.pbs-8,held,CUDNN_STATUS_INTERNAL_ERROR,264375.pbs-8,264244.pbs-8,Atari · λ,
+130,an,Amidar-v5,1,50000000,batch_norm,default,0.65,203722.pbs-8,finished,checkpoint + W&B family count,,,Atari · norm,lij4p44i
+131,an,Amidar-v5,1,50000000,none,default,0.65,203723.pbs-8,held,CUDNN_STATUS_INTERNAL_ERROR,264376.pbs-8,264340.pbs-8,Atari · norm,
+132,al,BattleZone-v5,1,50000000,layer_norm,default,0.0,203724.pbs-8,held,CUDNN_STATUS_INTERNAL_ERROR,264377.pbs-8,264244.pbs-8,Atari · λ,
+133,al,BattleZone-v5,1,50000000,layer_norm,default,0.3,203725.pbs-8,held,CUDNN_STATUS_INTERNAL_ERROR,264378.pbs-8,264244.pbs-8,Atari · λ,
+134,al,BattleZone-v5,1,50000000,layer_norm,default,0.9,203726.pbs-8,held,CUDNN_STATUS_INTERNAL_ERROR,264379.pbs-8,264244.pbs-8,Atari · λ,
+135,an,BattleZone-v5,1,50000000,batch_norm,default,0.65,203727.pbs-8,finished,checkpoint + W&B family count,,,Atari · norm,vf2xscuu
+136,an,BattleZone-v5,1,50000000,none,default,0.65,203728.pbs-8,held,CUDNN_STATUS_INTERNAL_ERROR,264380.pbs-8,264340.pbs-8,Atari · norm,
+137,al,Bowling-v5,1,50000000,layer_norm,default,0.0,203729.pbs-8,finished,checkpoint + W&B family count,,,Atari · λ,fe8janse
+138,al,Bowling-v5,1,50000000,layer_norm,default,0.3,203730.pbs-8,finished,checkpoint + W&B family count,,,Atari · λ,bc88lf81
+139,al,Bowling-v5,1,50000000,layer_norm,default,0.9,203731.pbs-8,finished,checkpoint + W&B family count,,,Atari · λ,cpc4uj2o
+140,an,Bowling-v5,1,50000000,batch_norm,default,0.65,203732.pbs-8,held,CUDNN_STATUS_INTERNAL_ERROR,264381.pbs-8,264341.pbs-8,Atari · norm,
+141,an,Bowling-v5,1,50000000,none,default,0.65,203733.pbs-8,finished,checkpoint + W&B family count,,,Atari · norm,exxklosw
+142,al,DoubleDunk-v5,1,50000000,layer_norm,default,0.0,203734.pbs-8,held,CUDNN_STATUS_INTERNAL_ERROR,264382.pbs-8,264244.pbs-8,Atari · λ,
+143,al,DoubleDunk-v5,1,50000000,layer_norm,default,0.3,203735.pbs-8,held,CUDNN_STATUS_INTERNAL_ERROR,264383.pbs-8,264244.pbs-8,Atari · λ,
+144,al,DoubleDunk-v5,1,50000000,layer_norm,default,0.9,203736.pbs-8,held,CUDNN_STATUS_INTERNAL_ERROR,264384.pbs-8,264244.pbs-8,Atari · λ,
+145,an,DoubleDunk-v5,1,50000000,batch_norm,default,0.65,203737.pbs-8,finished,checkpoint + W&B family count,,,Atari · norm,e2tou1bk
+146,an,DoubleDunk-v5,1,50000000,none,default,0.65,203738.pbs-8,held,CUDNN_STATUS_INTERNAL_ERROR,264385.pbs-8,264340.pbs-8,Atari · norm,
+147,al,Frostbite-v5,1,50000000,layer_norm,default,0.0,203739.pbs-8,held,CUDNN_STATUS_INTERNAL_ERROR,264386.pbs-8,264244.pbs-8,Atari · λ,
+148,al,Frostbite-v5,1,50000000,layer_norm,default,0.3,203740.pbs-8,held,CUDNN_STATUS_INTERNAL_ERROR,264387.pbs-8,264244.pbs-8,Atari · λ,
+149,al,Frostbite-v5,1,50000000,layer_norm,default,0.9,203741.pbs-8,held,CUDNN_STATUS_INTERNAL_ERROR,264388.pbs-8,264244.pbs-8,Atari · λ,
+150,an,Frostbite-v5,1,50000000,batch_norm,default,0.65,203742.pbs-8,finished,checkpoint + W&B family count,,,Atari · norm,5nvwzxks
+151,an,Frostbite-v5,1,50000000,none,default,0.65,203743.pbs-8,held,CUDNN_STATUS_INTERNAL_ERROR,264389.pbs-8,264340.pbs-8,Atari · norm,
+152,al,KungFuMaster-v5,1,50000000,layer_norm,default,0.0,203744.pbs-8,held,CUDNN_STATUS_INTERNAL_ERROR,264390.pbs-8,264244.pbs-8,Atari · λ,
+153,al,KungFuMaster-v5,1,50000000,layer_norm,default,0.3,203746.pbs-8,held,CUDNN_STATUS_INTERNAL_ERROR,264391.pbs-8,264244.pbs-8,Atari · λ,
+154,al,KungFuMaster-v5,1,50000000,layer_norm,default,0.9,203747.pbs-8,held,CUDNN_STATUS_INTERNAL_ERROR,264392.pbs-8,264244.pbs-8,Atari · λ,
+155,an,KungFuMaster-v5,1,50000000,batch_norm,default,0.65,203748.pbs-8,finished,checkpoint + W&B family count,,,Atari · norm,g31byrg7
+156,an,KungFuMaster-v5,1,50000000,none,default,0.65,203749.pbs-8,held,CUDNN_STATUS_INTERNAL_ERROR,264393.pbs-8,264340.pbs-8,Atari · norm,
+157,al,NameThisGame-v5,1,50000000,layer_norm,default,0.0,203750.pbs-8,finished,checkpoint + W&B family count,,,Atari · λ,0vp6oh3z
+158,al,NameThisGame-v5,1,50000000,layer_norm,default,0.3,203751.pbs-8,finished,checkpoint + W&B family count,,,Atari · λ,vb3zwkwg
+159,al,NameThisGame-v5,1,50000000,layer_norm,default,0.9,203752.pbs-8,finished,checkpoint + W&B family count,,,Atari · λ,nizvznz6
+160,an,NameThisGame-v5,1,50000000,batch_norm,default,0.65,203753.pbs-8,held,CUDNN_STATUS_INTERNAL_ERROR,264394.pbs-8,264341.pbs-8,Atari · norm,
+161,an,NameThisGame-v5,1,50000000,none,default,0.65,203754.pbs-8,finished,checkpoint + W&B family count,,,Atari · norm,je8gkufi
+162,al,Phoenix-v5,1,50000000,layer_norm,default,0.0,203755.pbs-8,held,CUDNN_STATUS_INTERNAL_ERROR,264395.pbs-8,264244.pbs-8,Atari · λ,
+163,al,Phoenix-v5,1,50000000,layer_norm,default,0.3,203756.pbs-8,held,CUDNN_STATUS_INTERNAL_ERROR,264396.pbs-8,264244.pbs-8,Atari · λ,
+164,al,Phoenix-v5,1,50000000,layer_norm,default,0.9,203759.pbs-8,held,CUDNN_STATUS_INTERNAL_ERROR,264397.pbs-8,264244.pbs-8,Atari · λ,
+165,an,Phoenix-v5,1,50000000,batch_norm,default,0.65,203761.pbs-8,finished,checkpoint + W&B family count,,,Atari · norm,wffho55h
+166,an,Phoenix-v5,1,50000000,none,default,0.65,203762.pbs-8,held,CUDNN_STATUS_INTERNAL_ERROR,264398.pbs-8,264340.pbs-8,Atari · norm,
+167,al,Qbert-v5,1,50000000,layer_norm,default,0.0,203763.pbs-8,finished,checkpoint + W&B family count,,,Atari · λ,igdvg597
+168,al,Qbert-v5,1,50000000,layer_norm,default,0.3,203764.pbs-8,finished,checkpoint + W&B family count,,,Atari · λ,mh2fqqh4
+169,al,Qbert-v5,1,50000000,layer_norm,default,0.9,203765.pbs-8,finished,checkpoint + W&B family count,,,Atari · λ,z08o7i48
+170,an,Qbert-v5,1,50000000,batch_norm,default,0.65,203766.pbs-8,held,CUDNN_STATUS_INTERNAL_ERROR,264399.pbs-8,264341.pbs-8,Atari · norm,
+171,an,Qbert-v5,1,50000000,none,default,0.65,203767.pbs-8,finished,checkpoint + W&B family count,,,Atari · norm,c5o09no9
+172,al,Riverraid-v5,1,50000000,layer_norm,default,0.0,203768.pbs-8,held,CUDNN_STATUS_INTERNAL_ERROR,264400.pbs-8,264244.pbs-8,Atari · λ,
+173,al,Riverraid-v5,1,50000000,layer_norm,default,0.3,203769.pbs-8,held,CUDNN_STATUS_INTERNAL_ERROR,264401.pbs-8,264244.pbs-8,Atari · λ,
+174,al,Riverraid-v5,1,50000000,layer_norm,default,0.9,203770.pbs-8,held,CUDNN_STATUS_INTERNAL_ERROR,264402.pbs-8,264244.pbs-8,Atari · λ,
+175,an,Riverraid-v5,1,50000000,batch_norm,default,0.65,203771.pbs-8,finished,checkpoint + W&B family count,,,Atari · norm,fjbusq1p
+176,an,Riverraid-v5,1,50000000,none,default,0.65,203772.pbs-8,held,CUDNN_STATUS_INTERNAL_ERROR,264403.pbs-8,264340.pbs-8,Atari · norm,
+177,a57,Alien-v5,1,100000000,layer_norm,default,0.65,203773.pbs-8,queued,PBS,,,Atari · other 47,
+178,a57,Assault-v5,1,100000000,layer_norm,default,0.65,203774.pbs-8,queued,PBS,,,Atari · other 47,
+179,a57,Asterix-v5,1,100000000,layer_norm,default,0.65,203775.pbs-8,queued,PBS,,,Atari · other 47,
+180,a57,Asteroids-v5,1,100000000,layer_norm,default,0.65,203776.pbs-8,queued,PBS,,,Atari · other 47,
+181,a57,Atlantis-v5,1,100000000,layer_norm,default,0.65,203779.pbs-8,queued,PBS,,,Atari · other 47,
+182,a57,BankHeist-v5,1,100000000,layer_norm,default,0.65,203780.pbs-8,queued,PBS,,,Atari · other 47,
+183,a57,BeamRider-v5,1,100000000,layer_norm,default,0.65,203781.pbs-8,queued,PBS,,,Atari · other 47,
+184,a57,Berzerk-v5,1,100000000,layer_norm,default,0.65,203782.pbs-8,queued,PBS,,,Atari · other 47,
+185,a57,Boxing-v5,1,100000000,layer_norm,default,0.65,203783.pbs-8,queued,PBS,,,Atari · other 47,
+186,a57,Breakout-v5,1,100000000,layer_norm,default,0.65,203784.pbs-8,queued,PBS,,,Atari · other 47,
+187,a57,Centipede-v5,1,100000000,layer_norm,default,0.65,203785.pbs-8,queued,PBS,,,Atari · other 47,
+188,a57,ChopperCommand-v5,1,100000000,layer_norm,default,0.65,203786.pbs-8,queued,PBS,,,Atari · other 47,
+189,a57,CrazyClimber-v5,1,100000000,layer_norm,default,0.65,203787.pbs-8,queued,PBS,,,Atari · other 47,
+190,a57,Defender-v5,1,100000000,layer_norm,default,0.65,203788.pbs-8,queued,PBS,,,Atari · other 47,
+191,a57,DemonAttack-v5,1,100000000,layer_norm,default,0.65,203789.pbs-8,queued,PBS,,,Atari · other 47,
+192,a57,Enduro-v5,1,100000000,layer_norm,default,0.65,203790.pbs-8,queued,PBS,,,Atari · other 47,
+193,a57,FishingDerby-v5,1,100000000,layer_norm,default,0.65,203791.pbs-8,queued,PBS,,,Atari · other 47,
+194,a57,Freeway-v5,1,100000000,layer_norm,default,0.65,203792.pbs-8,queued,PBS,,,Atari · other 47,
+195,a57,Gopher-v5,1,100000000,layer_norm,default,0.65,203793.pbs-8,queued,PBS,,,Atari · other 47,
+196,a57,Gravitar-v5,1,100000000,layer_norm,default,0.65,203795.pbs-8,queued,PBS,,,Atari · other 47,
+197,a57,Hero-v5,1,100000000,layer_norm,default,0.65,203796.pbs-8,queued,PBS,,,Atari · other 47,
+198,a57,IceHockey-v5,1,100000000,layer_norm,default,0.65,203797.pbs-8,queued,PBS,,,Atari · other 47,
+199,a57,Jamesbond-v5,1,100000000,layer_norm,default,0.65,203798.pbs-8,queued,PBS,,,Atari · other 47,
+200,a57,Kangaroo-v5,1,100000000,layer_norm,default,0.65,203799.pbs-8,queued,PBS,,,Atari · other 47,
+201,a57,Krull-v5,1,100000000,layer_norm,default,0.65,203800.pbs-8,queued,PBS,,,Atari · other 47,
+202,a57,MontezumaRevenge-v5,1,100000000,layer_norm,default,0.65,203801.pbs-8,queued,PBS,,,Atari · other 47,
+203,a57,MsPacman-v5,1,100000000,layer_norm,default,0.65,203802.pbs-8,queued,PBS,,,Atari · other 47,
+204,a57,Pitfall-v5,1,100000000,layer_norm,default,0.65,203803.pbs-8,queued,PBS,,,Atari · other 47,
+205,a57,Pong-v5,1,100000000,layer_norm,default,0.65,203804.pbs-8,queued,PBS,,,Atari · other 47,
+206,a57,PrivateEye-v5,1,100000000,layer_norm,default,0.65,203805.pbs-8,queued,PBS,,,Atari · other 47,
+207,a57,RoadRunner-v5,1,100000000,layer_norm,default,0.65,203806.pbs-8,queued,PBS,,,Atari · other 47,
+208,a57,Robotank-v5,1,100000000,layer_norm,default,0.65,203807.pbs-8,queued,PBS,,,Atari · other 47,
+209,a57,Seaquest-v5,1,100000000,layer_norm,default,0.65,203808.pbs-8,queued,PBS,,,Atari · other 47,
+210,a57,Skiing-v5,1,100000000,layer_norm,default,0.65,203809.pbs-8,queued,PBS,,,Atari · other 47,
+211,a57,Solaris-v5,1,100000000,layer_norm,default,0.65,203810.pbs-8,queued,PBS,,,Atari · other 47,
+212,a57,SpaceInvaders-v5,1,100000000,layer_norm,default,0.65,203813.pbs-8,queued,PBS,,,Atari · other 47,
+213,a57,StarGunner-v5,1,100000000,layer_norm,default,0.65,203815.pbs-8,queued,PBS,,,Atari · other 47,
+214,a57,Surround-v5,1,100000000,layer_norm,default,0.65,203816.pbs-8,queued,PBS,,,Atari · other 47,
+215,a57,Tennis-v5,1,100000000,layer_norm,default,0.65,203817.pbs-8,queued,PBS,,,Atari · other 47,
+216,a57,TimePilot-v5,1,100000000,layer_norm,default,0.65,203818.pbs-8,queued,PBS,,,Atari · other 47,
+217,a57,Tutankham-v5,1,100000000,layer_norm,default,0.65,203819.pbs-8,queued,PBS,,,Atari · other 47,
+218,a57,UpNDown-v5,1,100000000,layer_norm,default,0.65,203820.pbs-8,queued,PBS,,,Atari · other 47,
+219,a57,Venture-v5,1,100000000,layer_norm,default,0.65,203821.pbs-8,queued,PBS,,,Atari · other 47,
+220,a57,VideoPinball-v5,1,100000000,layer_norm,default,0.65,203822.pbs-8,queued,PBS,,,Atari · other 47,
+221,a57,WizardOfWor-v5,1,100000000,layer_norm,default,0.65,203823.pbs-8,queued,PBS,,,Atari · other 47,
+222,a57,YarsRevenge-v5,1,100000000,layer_norm,default,0.65,203824.pbs-8,queued,PBS,,,Atari · other 47,
+223,a57,Zaxxon-v5,1,100000000,layer_norm,default,0.65,203825.pbs-8,queued,PBS,,,Atari · other 47,
+224,sm,2s3z,2,10000000,default,default,default,203826.pbs-8,finished,checkpoint + W&B family count,,,SMAX,r2nnggur
+225,sm,3s_vs_5z,2,10000000,default,default,default,203827.pbs-8,finished,checkpoint + W&B family count,,,SMAX,fnt63rw1
+226,sm,3s5z_vs_3s6z,2,10000000,default,default,default,203828.pbs-8,finished,checkpoint + W&B family count,,,SMAX,bwigeq57
+227,sm,5m_vs_6m,2,10000000,default,default,default,203829.pbs-8,finished,checkpoint + W&B family count,,,SMAX,d198obvh
+228,sm,10m_vs_11m,2,10000000,default,default,default,203830.pbs-8,finished,checkpoint + W&B family count,,,SMAX,4qvgimm1
+229,sm,3s5z,2,10000000,default,default,default,203831.pbs-8,finished,checkpoint + W&B family count,,,SMAX,7k15w91u
+230,sm,smacv2_5_units,2,10000000,default,default,default,203832.pbs-8,finished,checkpoint + W&B family count,,,SMAX,y4zeur6j
+231,sm,6h_vs_8z,2,10000000,default,default,default,203833.pbs-8,finished,checkpoint + W&B family count,,,SMAX,9mavdra0
+232,sm,smacv2_10_units,2,10000000,default,default,default,203834.pbs-8,finished,checkpoint + W&B family count,,,SMAX,i9pxngt2
+233,cr,Craftax,2,1000000000,batch_norm,True,default,203835.pbs-8,queued,PBS,,,Craftax,
+234,cr,Craftax,2,1000000000,batch_norm,False,default,203836.pbs-8,queued,PBS,,,Craftax,
+235,cr,Craftax,2,1000000000,layer_norm,True,default,203837.pbs-8,queued,PBS,,,Craftax,
+236,cr,Craftax,2,1000000000,layer_norm,False,default,203838.pbs-8,queued,PBS,,,Craftax,
+237,cr,Craftax,2,1000000000,none,True,default,203839.pbs-8,queued,PBS,,,Craftax,
+238,cr,Craftax,2,1000000000,none,False,default,203840.pbs-8,queued,PBS,,,Craftax,
+239,al,Amidar-v5,2,50000000,layer_norm,default,0.0,203841.pbs-8,held,CUDNN_STATUS_INTERNAL_ERROR,264404.pbs-8,264244.pbs-8,Atari · λ,
+240,al,Amidar-v5,2,50000000,layer_norm,default,0.3,203842.pbs-8,held,CUDNN_STATUS_INTERNAL_ERROR,264405.pbs-8,264244.pbs-8,Atari · λ,
+241,al,Amidar-v5,2,50000000,layer_norm,default,0.9,203843.pbs-8,held,CUDNN_STATUS_INTERNAL_ERROR,264406.pbs-8,264244.pbs-8,Atari · λ,
+242,an,Amidar-v5,2,50000000,batch_norm,default,0.65,203844.pbs-8,finished,checkpoint + W&B family count,,,Atari · norm,mz7cpscm
+243,an,Amidar-v5,2,50000000,none,default,0.65,203846.pbs-8,held,CUDNN_STATUS_INTERNAL_ERROR,264407.pbs-8,264340.pbs-8,Atari · norm,
+244,al,BattleZone-v5,2,50000000,layer_norm,default,0.0,203850.pbs-8,held,CUDNN_STATUS_INTERNAL_ERROR,264408.pbs-8,264244.pbs-8,Atari · λ,
+245,al,BattleZone-v5,2,50000000,layer_norm,default,0.3,203851.pbs-8,held,CUDNN_STATUS_INTERNAL_ERROR,264409.pbs-8,264244.pbs-8,Atari · λ,
+246,al,BattleZone-v5,2,50000000,layer_norm,default,0.9,203852.pbs-8,held,CUDNN_STATUS_INTERNAL_ERROR,264410.pbs-8,264244.pbs-8,Atari · λ,
+247,an,BattleZone-v5,2,50000000,batch_norm,default,0.65,203853.pbs-8,finished,checkpoint + W&B family count,,,Atari · norm,wptxcamq
+248,an,BattleZone-v5,2,50000000,none,default,0.65,203854.pbs-8,held,CUDNN_STATUS_INTERNAL_ERROR,264411.pbs-8,264340.pbs-8,Atari · norm,
+249,al,Bowling-v5,2,50000000,layer_norm,default,0.0,203855.pbs-8,finished,checkpoint + W&B family count,,,Atari · λ,61kc0bl8
+250,al,Bowling-v5,2,50000000,layer_norm,default,0.3,203856.pbs-8,finished,checkpoint + W&B family count,,,Atari · λ,cbinjni8
+251,al,Bowling-v5,2,50000000,layer_norm,default,0.9,203857.pbs-8,finished,checkpoint + W&B family count,,,Atari · λ,qtladl2o
+252,an,Bowling-v5,2,50000000,batch_norm,default,0.65,203858.pbs-8,held,CUDNN_STATUS_INTERNAL_ERROR,264412.pbs-8,264341.pbs-8,Atari · norm,
+253,an,Bowling-v5,2,50000000,none,default,0.65,203859.pbs-8,finished,checkpoint + W&B family count,,,Atari · norm,oy4h4ff2
+254,al,DoubleDunk-v5,2,50000000,layer_norm,default,0.0,203860.pbs-8,held,CUDNN_STATUS_INTERNAL_ERROR,264413.pbs-8,264244.pbs-8,Atari · λ,
+255,al,DoubleDunk-v5,2,50000000,layer_norm,default,0.3,203861.pbs-8,held,CUDNN_STATUS_INTERNAL_ERROR,264414.pbs-8,264244.pbs-8,Atari · λ,
+256,al,DoubleDunk-v5,2,50000000,layer_norm,default,0.9,203862.pbs-8,held,CUDNN_STATUS_INTERNAL_ERROR,264415.pbs-8,264244.pbs-8,Atari · λ,
+257,an,DoubleDunk-v5,2,50000000,batch_norm,default,0.65,203863.pbs-8,finished,checkpoint + W&B family count,,,Atari · norm,v1kkqe3g
+258,an,DoubleDunk-v5,2,50000000,none,default,0.65,203866.pbs-8,held,CUDNN_STATUS_INTERNAL_ERROR,264416.pbs-8,264340.pbs-8,Atari · norm,
+259,al,Frostbite-v5,2,50000000,layer_norm,default,0.0,203868.pbs-8,held,CUDNN_STATUS_INTERNAL_ERROR,264417.pbs-8,264244.pbs-8,Atari · λ,
+260,al,Frostbite-v5,2,50000000,layer_norm,default,0.3,203870.pbs-8,held,CUDNN_STATUS_INTERNAL_ERROR,264418.pbs-8,264244.pbs-8,Atari · λ,
+261,al,Frostbite-v5,2,50000000,layer_norm,default,0.9,203874.pbs-8,held,CUDNN_STATUS_INTERNAL_ERROR,264419.pbs-8,264244.pbs-8,Atari · λ,
+262,an,Frostbite-v5,2,50000000,batch_norm,default,0.65,203895.pbs-8,finished,checkpoint + W&B family count,,,Atari · norm,l7xcsktr
+263,an,Frostbite-v5,2,50000000,none,default,0.65,203901.pbs-8,held,CUDNN_STATUS_INTERNAL_ERROR,264420.pbs-8,264340.pbs-8,Atari · norm,
+264,al,KungFuMaster-v5,2,50000000,layer_norm,default,0.0,203902.pbs-8,held,CUDNN_STATUS_INTERNAL_ERROR,264421.pbs-8,264244.pbs-8,Atari · λ,
+265,al,KungFuMaster-v5,2,50000000,layer_norm,default,0.3,203903.pbs-8,held,CUDNN_STATUS_INTERNAL_ERROR,264422.pbs-8,264244.pbs-8,Atari · λ,
+266,al,KungFuMaster-v5,2,50000000,layer_norm,default,0.9,203904.pbs-8,held,CUDNN_STATUS_INTERNAL_ERROR,264423.pbs-8,264244.pbs-8,Atari · λ,
+267,an,KungFuMaster-v5,2,50000000,batch_norm,default,0.65,203905.pbs-8,finished,checkpoint + W&B family count,,,Atari · norm,swp8x2yn
+268,an,KungFuMaster-v5,2,50000000,none,default,0.65,203906.pbs-8,held,CUDNN_STATUS_INTERNAL_ERROR,264424.pbs-8,264340.pbs-8,Atari · norm,
+269,al,NameThisGame-v5,2,50000000,layer_norm,default,0.0,203907.pbs-8,finished,checkpoint + W&B family count,,,Atari · λ,sbh65fp9
+270,al,NameThisGame-v5,2,50000000,layer_norm,default,0.3,203908.pbs-8,finished,checkpoint + W&B family count,,,Atari · λ,92zoigjl
+271,al,NameThisGame-v5,2,50000000,layer_norm,default,0.9,203909.pbs-8,finished,checkpoint + W&B family count,,,Atari · λ,i8wqu49h
+272,an,NameThisGame-v5,2,50000000,batch_norm,default,0.65,203910.pbs-8,held,CUDNN_STATUS_INTERNAL_ERROR,264425.pbs-8,264341.pbs-8,Atari · norm,
+273,an,NameThisGame-v5,2,50000000,none,default,0.65,203911.pbs-8,finished,checkpoint + W&B family count,,,Atari · norm,jb5z5h4m
+274,al,Phoenix-v5,2,50000000,layer_norm,default,0.0,203912.pbs-8,held,CUDNN_STATUS_INTERNAL_ERROR,264426.pbs-8,264244.pbs-8,Atari · λ,
+275,al,Phoenix-v5,2,50000000,layer_norm,default,0.3,203913.pbs-8,held,CUDNN_STATUS_INTERNAL_ERROR,264427.pbs-8,264244.pbs-8,Atari · λ,
+276,al,Phoenix-v5,2,50000000,layer_norm,default,0.9,203914.pbs-8,held,CUDNN_STATUS_INTERNAL_ERROR,264428.pbs-8,264244.pbs-8,Atari · λ,
+277,an,Phoenix-v5,2,50000000,batch_norm,default,0.65,203915.pbs-8,finished,checkpoint + W&B family count,,,Atari · norm,n9mv9ntw
+278,an,Phoenix-v5,2,50000000,none,default,0.65,203916.pbs-8,held,CUDNN_STATUS_INTERNAL_ERROR,264429.pbs-8,264340.pbs-8,Atari · norm,
+279,al,Qbert-v5,2,50000000,layer_norm,default,0.0,203917.pbs-8,finished,checkpoint + W&B family count,,,Atari · λ,qan1vg0u
+280,al,Qbert-v5,2,50000000,layer_norm,default,0.3,203918.pbs-8,finished,checkpoint + W&B family count,,,Atari · λ,vfugrjta
+281,al,Qbert-v5,2,50000000,layer_norm,default,0.9,203921.pbs-8,finished,checkpoint + W&B family count,,,Atari · λ,l9ivghix
+282,an,Qbert-v5,2,50000000,batch_norm,default,0.65,203922.pbs-8,held,CUDNN_STATUS_INTERNAL_ERROR,264430.pbs-8,264341.pbs-8,Atari · norm,
+283,an,Qbert-v5,2,50000000,none,default,0.65,203923.pbs-8,finished,checkpoint + W&B family count,,,Atari · norm,vw0s6uld
+284,al,Riverraid-v5,2,50000000,layer_norm,default,0.0,203924.pbs-8,held,CUDNN_STATUS_INTERNAL_ERROR,264431.pbs-8,264244.pbs-8,Atari · λ,
+285,al,Riverraid-v5,2,50000000,layer_norm,default,0.3,203925.pbs-8,held,CUDNN_STATUS_INTERNAL_ERROR,264432.pbs-8,264244.pbs-8,Atari · λ,
+286,al,Riverraid-v5,2,50000000,layer_norm,default,0.9,203926.pbs-8,held,CUDNN_STATUS_INTERNAL_ERROR,264433.pbs-8,264244.pbs-8,Atari · λ,
+287,an,Riverraid-v5,2,50000000,batch_norm,default,0.65,203927.pbs-8,finished,checkpoint + W&B family count,,,Atari · norm,3fczfgir
+288,an,Riverraid-v5,2,50000000,none,default,0.65,203928.pbs-8,held,CUDNN_STATUS_INTERNAL_ERROR,264434.pbs-8,264340.pbs-8,Atari · norm,
+289,a57,Alien-v5,2,100000000,layer_norm,default,0.65,203929.pbs-8,queued,PBS,,,Atari · other 47,
+290,a57,Assault-v5,2,100000000,layer_norm,default,0.65,203930.pbs-8,queued,PBS,,,Atari · other 47,
+291,a57,Asterix-v5,2,100000000,layer_norm,default,0.65,203931.pbs-8,queued,PBS,,,Atari · other 47,
+292,a57,Asteroids-v5,2,100000000,layer_norm,default,0.65,203932.pbs-8,queued,PBS,,,Atari · other 47,
+293,a57,Atlantis-v5,2,100000000,layer_norm,default,0.65,203934.pbs-8,queued,PBS,,,Atari · other 47,
+294,a57,BankHeist-v5,2,100000000,layer_norm,default,0.65,203936.pbs-8,queued,PBS,,,Atari · other 47,
+295,a57,BeamRider-v5,2,100000000,layer_norm,default,0.65,203939.pbs-8,queued,PBS,,,Atari · other 47,
+296,a57,Berzerk-v5,2,100000000,layer_norm,default,0.65,203941.pbs-8,queued,PBS,,,Atari · other 47,
+297,a57,Boxing-v5,2,100000000,layer_norm,default,0.65,203942.pbs-8,queued,PBS,,,Atari · other 47,
+298,a57,Breakout-v5,2,100000000,layer_norm,default,0.65,203943.pbs-8,queued,PBS,,,Atari · other 47,
+299,a57,Centipede-v5,2,100000000,layer_norm,default,0.65,203944.pbs-8,queued,PBS,,,Atari · other 47,
+300,a57,ChopperCommand-v5,2,100000000,layer_norm,default,0.65,203945.pbs-8,queued,PBS,,,Atari · other 47,
+301,a57,CrazyClimber-v5,2,100000000,layer_norm,default,0.65,203946.pbs-8,queued,PBS,,,Atari · other 47,
+302,a57,Defender-v5,2,100000000,layer_norm,default,0.65,203947.pbs-8,queued,PBS,,,Atari · other 47,
+303,a57,DemonAttack-v5,2,100000000,layer_norm,default,0.65,203948.pbs-8,queued,PBS,,,Atari · other 47,
+304,a57,Enduro-v5,2,100000000,layer_norm,default,0.65,203950.pbs-8,queued,PBS,,,Atari · other 47,
+305,a57,FishingDerby-v5,2,100000000,layer_norm,default,0.65,203951.pbs-8,queued,PBS,,,Atari · other 47,
+306,a57,Freeway-v5,2,100000000,layer_norm,default,0.65,203952.pbs-8,queued,PBS,,,Atari · other 47,
+307,a57,Gopher-v5,2,100000000,layer_norm,default,0.65,203953.pbs-8,queued,PBS,,,Atari · other 47,
+308,a57,Gravitar-v5,2,100000000,layer_norm,default,0.65,203954.pbs-8,queued,PBS,,,Atari · other 47,
+309,a57,Hero-v5,2,100000000,layer_norm,default,0.65,203957.pbs-8,queued,PBS,,,Atari · other 47,
+310,a57,IceHockey-v5,2,100000000,layer_norm,default,0.65,203958.pbs-8,queued,PBS,,,Atari · other 47,
+311,a57,Jamesbond-v5,2,100000000,layer_norm,default,0.65,203959.pbs-8,queued,PBS,,,Atari · other 47,
+312,a57,Kangaroo-v5,2,100000000,layer_norm,default,0.65,203960.pbs-8,queued,PBS,,,Atari · other 47,
+313,a57,Krull-v5,2,100000000,layer_norm,default,0.65,203961.pbs-8,queued,PBS,,,Atari · other 47,
+314,a57,MontezumaRevenge-v5,2,100000000,layer_norm,default,0.65,203962.pbs-8,queued,PBS,,,Atari · other 47,
+315,a57,MsPacman-v5,2,100000000,layer_norm,default,0.65,203963.pbs-8,queued,PBS,,,Atari · other 47,
+316,a57,Pitfall-v5,2,100000000,layer_norm,default,0.65,203964.pbs-8,queued,PBS,,,Atari · other 47,
+317,a57,Pong-v5,2,100000000,layer_norm,default,0.65,203965.pbs-8,queued,PBS,,,Atari · other 47,
+318,a57,PrivateEye-v5,2,100000000,layer_norm,default,0.65,203966.pbs-8,queued,PBS,,,Atari · other 47,
+319,a57,RoadRunner-v5,2,100000000,layer_norm,default,0.65,203967.pbs-8,queued,PBS,,,Atari · other 47,
+320,a57,Robotank-v5,2,100000000,layer_norm,default,0.65,203968.pbs-8,queued,PBS,,,Atari · other 47,
+321,a57,Seaquest-v5,2,100000000,layer_norm,default,0.65,203970.pbs-8,queued,PBS,,,Atari · other 47,
+322,a57,Skiing-v5,2,100000000,layer_norm,default,0.65,203971.pbs-8,queued,PBS,,,Atari · other 47,
+323,a57,Solaris-v5,2,100000000,layer_norm,default,0.65,203974.pbs-8,queued,PBS,,,Atari · other 47,
+324,a57,SpaceInvaders-v5,2,100000000,layer_norm,default,0.65,203975.pbs-8,queued,PBS,,,Atari · other 47,
+325,a57,StarGunner-v5,2,100000000,layer_norm,default,0.65,203976.pbs-8,queued,PBS,,,Atari · other 47,
+326,a57,Surround-v5,2,100000000,layer_norm,default,0.65,203977.pbs-8,queued,PBS,,,Atari · other 47,
+327,a57,Tennis-v5,2,100000000,layer_norm,default,0.65,203978.pbs-8,queued,PBS,,,Atari · other 47,
+328,a57,TimePilot-v5,2,100000000,layer_norm,default,0.65,203979.pbs-8,queued,PBS,,,Atari · other 47,
+329,a57,Tutankham-v5,2,100000000,layer_norm,default,0.65,203980.pbs-8,queued,PBS,,,Atari · other 47,
+330,a57,UpNDown-v5,2,100000000,layer_norm,default,0.65,203981.pbs-8,queued,PBS,,,Atari · other 47,
+331,a57,Venture-v5,2,100000000,layer_norm,default,0.65,203982.pbs-8,queued,PBS,,,Atari · other 47,
+332,a57,VideoPinball-v5,2,100000000,layer_norm,default,0.65,203983.pbs-8,queued,PBS,,,Atari · other 47,
+333,a57,WizardOfWor-v5,2,100000000,layer_norm,default,0.65,203984.pbs-8,queued,PBS,,,Atari · other 47,
+334,a57,YarsRevenge-v5,2,100000000,layer_norm,default,0.65,203985.pbs-8,queued,PBS,,,Atari · other 47,
+335,a57,Zaxxon-v5,2,100000000,layer_norm,default,0.65,203987.pbs-8,queued,PBS,,,Atari · other 47,
+336,sm,2s3z,3,10000000,default,default,default,203988.pbs-8,finished,checkpoint + W&B family count,,,SMAX,15e6eix6
+337,sm,3s_vs_5z,3,10000000,default,default,default,203990.pbs-8,finished,checkpoint + W&B family count,,,SMAX,dem14zw1
+338,sm,3s5z_vs_3s6z,3,10000000,default,default,default,203993.pbs-8,finished,checkpoint + W&B family count,,,SMAX,u7nae1e5
+339,sm,5m_vs_6m,3,10000000,default,default,default,203997.pbs-8,finished,checkpoint + W&B family count,,,SMAX,1oz22ugq
+340,sm,10m_vs_11m,3,10000000,default,default,default,203998.pbs-8,finished,checkpoint + W&B family count,,,SMAX,7z4tge65
+341,sm,3s5z,3,10000000,default,default,default,203999.pbs-8,finished,checkpoint + W&B family count,,,SMAX,u0lku7m0
+342,sm,smacv2_5_units,3,10000000,default,default,default,204000.pbs-8,finished,checkpoint + W&B family count,,,SMAX,hszbvrdm
+343,sm,6h_vs_8z,3,10000000,default,default,default,204001.pbs-8,finished,checkpoint + W&B family count,,,SMAX,iown7cld
+344,sm,smacv2_10_units,3,10000000,default,default,default,204002.pbs-8,finished,checkpoint + W&B family count,,,SMAX,kjb5cztb
+345,cr,Craftax,3,1000000000,batch_norm,True,default,204003.pbs-8,queued,PBS,,,Craftax,
+346,cr,Craftax,3,1000000000,batch_norm,False,default,204004.pbs-8,queued,PBS,,,Craftax,
+347,cr,Craftax,3,1000000000,layer_norm,True,default,204005.pbs-8,queued,PBS,,,Craftax,
+348,cr,Craftax,3,1000000000,layer_norm,False,default,204006.pbs-8,queued,PBS,,,Craftax,
+349,cr,Craftax,3,1000000000,none,True,default,204007.pbs-8,queued,PBS,,,Craftax,
+350,cr,Craftax,3,1000000000,none,False,default,204009.pbs-8,queued,PBS,,,Craftax,
+351,sm,2s3z,4,10000000,default,default,default,204012.pbs-8,finished,checkpoint + W&B family count,,,SMAX,0u1hwd7o
+352,sm,3s_vs_5z,4,10000000,default,default,default,204014.pbs-8,finished,checkpoint + W&B family count,,,SMAX,aeverwhs
+353,sm,3s5z_vs_3s6z,4,10000000,default,default,default,204015.pbs-8,finished,checkpoint + W&B family count,,,SMAX,ywxwe0n4
+354,sm,5m_vs_6m,4,10000000,default,default,default,204016.pbs-8,finished,checkpoint + W&B family count,,,SMAX,tmi50ay4
+355,sm,10m_vs_11m,4,10000000,default,default,default,204017.pbs-8,finished,checkpoint + W&B family count,,,SMAX,hl2k3hiw
+356,sm,3s5z,4,10000000,default,default,default,204018.pbs-8,finished,checkpoint + W&B family count,,,SMAX,r43qx3i5
+357,sm,smacv2_5_units,4,10000000,default,default,default,204019.pbs-8,finished,checkpoint + W&B family count,,,SMAX,zed3sk2p
+358,sm,6h_vs_8z,4,10000000,default,default,default,204020.pbs-8,queued,PBS,,,SMAX,
+359,sm,smacv2_10_units,4,10000000,default,default,default,204021.pbs-8,queued,PBS,,,SMAX,
+360,cr,Craftax,4,1000000000,batch_norm,True,default,204022.pbs-8,queued,PBS,,,Craftax,
+361,cr,Craftax,4,1000000000,batch_norm,False,default,204023.pbs-8,queued,PBS,,,Craftax,
+362,cr,Craftax,4,1000000000,layer_norm,True,default,204024.pbs-8,queued,PBS,,,Craftax,
+363,cr,Craftax,4,1000000000,layer_norm,False,default,204025.pbs-8,queued,PBS,,,Craftax,
+364,cr,Craftax,4,1000000000,none,True,default,204026.pbs-8,queued,PBS,,,Craftax,
+365,cr,Craftax,4,1000000000,none,False,default,204027.pbs-8,queued,PBS,,,Craftax,
+366,sm,2s3z,5,10000000,default,default,default,204028.pbs-8,queued,PBS,,,SMAX,
+367,sm,3s_vs_5z,5,10000000,default,default,default,204030.pbs-8,queued,PBS,,,SMAX,
+368,sm,3s5z_vs_3s6z,5,10000000,default,default,default,204032.pbs-8,queued,PBS,,,SMAX,
+369,sm,5m_vs_6m,5,10000000,default,default,default,204035.pbs-8,queued,PBS,,,SMAX,
+370,sm,10m_vs_11m,5,10000000,default,default,default,204036.pbs-8,queued,PBS,,,SMAX,
+371,sm,3s5z,5,10000000,default,default,default,204037.pbs-8,queued,PBS,,,SMAX,
+372,sm,smacv2_5_units,5,10000000,default,default,default,204038.pbs-8,queued,PBS,,,SMAX,
+373,sm,6h_vs_8z,5,10000000,default,default,default,204039.pbs-8,queued,PBS,,,SMAX,
+374,sm,smacv2_10_units,5,10000000,default,default,default,204040.pbs-8,queued,PBS,,,SMAX,
+375,cr,Craftax,5,1000000000,batch_norm,True,default,204041.pbs-8,queued,PBS,,,Craftax,
+376,cr,Craftax,5,1000000000,batch_norm,False,default,204042.pbs-8,queued,PBS,,,Craftax,
+377,cr,Craftax,5,1000000000,layer_norm,True,default,204043.pbs-8,queued,PBS,,,Craftax,
+378,cr,Craftax,5,1000000000,layer_norm,False,default,204044.pbs-8,queued,PBS,,,Craftax,
+379,cr,Craftax,5,1000000000,none,True,default,204045.pbs-8,queued,PBS,,,Craftax,
+380,cr,Craftax,5,1000000000,none,False,default,204047.pbs-8,queued,PBS,,,Craftax,
+381,sm,2s3z,6,10000000,default,default,default,204050.pbs-8,queued,PBS,,,SMAX,
+382,sm,3s_vs_5z,6,10000000,default,default,default,204051.pbs-8,queued,PBS,,,SMAX,
+383,sm,3s5z_vs_3s6z,6,10000000,default,default,default,204052.pbs-8,queued,PBS,,,SMAX,
+384,sm,5m_vs_6m,6,10000000,default,default,default,204053.pbs-8,queued,PBS,,,SMAX,
+385,sm,10m_vs_11m,6,10000000,default,default,default,204054.pbs-8,queued,PBS,,,SMAX,
+386,sm,3s5z,6,10000000,default,default,default,204056.pbs-8,queued,PBS,,,SMAX,
+387,sm,smacv2_5_units,6,10000000,default,default,default,204058.pbs-8,queued,PBS,,,SMAX,
+388,sm,6h_vs_8z,6,10000000,default,default,default,204059.pbs-8,queued,PBS,,,SMAX,
+389,sm,smacv2_10_units,6,10000000,default,default,default,204060.pbs-8,queued,PBS,,,SMAX,
+390,cr,Craftax,6,1000000000,batch_norm,True,default,204061.pbs-8,queued,PBS,,,Craftax,
+391,cr,Craftax,6,1000000000,batch_norm,False,default,204062.pbs-8,queued,PBS,,,Craftax,
+392,cr,Craftax,6,1000000000,layer_norm,True,default,204063.pbs-8,queued,PBS,,,Craftax,
+393,cr,Craftax,6,1000000000,layer_norm,False,default,204064.pbs-8,queued,PBS,,,Craftax,
+394,cr,Craftax,6,1000000000,none,True,default,204065.pbs-8,queued,PBS,,,Craftax,
+395,cr,Craftax,6,1000000000,none,False,default,204066.pbs-8,queued,PBS,,,Craftax,
+396,sm,2s3z,7,10000000,default,default,default,204067.pbs-8,queued,PBS,,,SMAX,
+397,sm,3s_vs_5z,7,10000000,default,default,default,204068.pbs-8,queued,PBS,,,SMAX,
+398,sm,3s5z_vs_3s6z,7,10000000,default,default,default,204069.pbs-8,queued,PBS,,,SMAX,
+399,sm,5m_vs_6m,7,10000000,default,default,default,204072.pbs-8,queued,PBS,,,SMAX,
+400,sm,10m_vs_11m,7,10000000,default,default,default,204074.pbs-8,queued,PBS,,,SMAX,
+401,sm,3s5z,7,10000000,default,default,default,204075.pbs-8,queued,PBS,,,SMAX,
+402,sm,smacv2_5_units,7,10000000,default,default,default,204076.pbs-8,queued,PBS,,,SMAX,
+403,sm,6h_vs_8z,7,10000000,default,default,default,204077.pbs-8,queued,PBS,,,SMAX,
+404,sm,smacv2_10_units,7,10000000,default,default,default,204078.pbs-8,queued,PBS,,,SMAX,
+405,cr,Craftax,7,1000000000,batch_norm,True,default,204079.pbs-8,queued,PBS,,,Craftax,
+406,cr,Craftax,7,1000000000,batch_norm,False,default,204080.pbs-8,queued,PBS,,,Craftax,
+407,cr,Craftax,7,1000000000,layer_norm,True,default,204081.pbs-8,queued,PBS,,,Craftax,
+408,cr,Craftax,7,1000000000,layer_norm,False,default,204082.pbs-8,queued,PBS,,,Craftax,
+409,cr,Craftax,7,1000000000,none,True,default,204083.pbs-8,queued,PBS,,,Craftax,
+410,cr,Craftax,7,1000000000,none,False,default,204086.pbs-8,queued,PBS,,,Craftax,
+411,sm,2s3z,8,10000000,default,default,default,204088.pbs-8,queued,PBS,,,SMAX,
+412,sm,3s_vs_5z,8,10000000,default,default,default,204089.pbs-8,queued,PBS,,,SMAX,
+413,sm,3s5z_vs_3s6z,8,10000000,default,default,default,204092.pbs-8,queued,PBS,,,SMAX,
+414,sm,5m_vs_6m,8,10000000,default,default,default,204093.pbs-8,queued,PBS,,,SMAX,
+415,sm,10m_vs_11m,8,10000000,default,default,default,204094.pbs-8,queued,PBS,,,SMAX,
+416,sm,3s5z,8,10000000,default,default,default,204095.pbs-8,queued,PBS,,,SMAX,
+417,sm,smacv2_5_units,8,10000000,default,default,default,204096.pbs-8,queued,PBS,,,SMAX,
+418,sm,6h_vs_8z,8,10000000,default,default,default,204097.pbs-8,queued,PBS,,,SMAX,
+419,sm,smacv2_10_units,8,10000000,default,default,default,204098.pbs-8,queued,PBS,,,SMAX,
+420,cr,Craftax,8,1000000000,batch_norm,True,default,204099.pbs-8,queued,PBS,,,Craftax,
+421,cr,Craftax,8,1000000000,batch_norm,False,default,204100.pbs-8,queued,PBS,,,Craftax,
+422,cr,Craftax,8,1000000000,layer_norm,True,default,204102.pbs-8,queued,PBS,,,Craftax,
+423,cr,Craftax,8,1000000000,layer_norm,False,default,204106.pbs-8,queued,PBS,,,Craftax,
+424,cr,Craftax,8,1000000000,none,True,default,204109.pbs-8,queued,PBS,,,Craftax,
+425,cr,Craftax,8,1000000000,none,False,default,204111.pbs-8,queued,PBS,,,Craftax,
+426,sm,2s3z,9,10000000,default,default,default,204112.pbs-8,queued,PBS,,,SMAX,
+427,sm,3s_vs_5z,9,10000000,default,default,default,204113.pbs-8,queued,PBS,,,SMAX,
+428,sm,3s5z_vs_3s6z,9,10000000,default,default,default,204114.pbs-8,queued,PBS,,,SMAX,
+429,sm,5m_vs_6m,9,10000000,default,default,default,204115.pbs-8,queued,PBS,,,SMAX,
+430,sm,10m_vs_11m,9,10000000,default,default,default,204116.pbs-8,queued,PBS,,,SMAX,
+431,sm,3s5z,9,10000000,default,default,default,204117.pbs-8,queued,PBS,,,SMAX,
+432,sm,smacv2_5_units,9,10000000,default,default,default,204118.pbs-8,queued,PBS,,,SMAX,
+433,sm,6h_vs_8z,9,10000000,default,default,default,204119.pbs-8,queued,PBS,,,SMAX,
+434,sm,smacv2_10_units,9,10000000,default,default,default,204120.pbs-8,queued,PBS,,,SMAX,
+435,cr,Craftax,9,1000000000,batch_norm,True,default,204121.pbs-8,queued,PBS,,,Craftax,
+436,cr,Craftax,9,1000000000,batch_norm,False,default,204122.pbs-8,queued,PBS,,,Craftax,
+437,cr,Craftax,9,1000000000,layer_norm,True,default,204123.pbs-8,queued,PBS,,,Craftax,
+438,cr,Craftax,9,1000000000,layer_norm,False,default,204124.pbs-8,queued,PBS,,,Craftax,
+439,cr,Craftax,9,1000000000,none,True,default,204125.pbs-8,queued,PBS,,,Craftax,
+440,cr,Craftax,9,1000000000,none,False,default,204127.pbs-8,queued,PBS,,,Craftax,
+,PQN Atari-10,Amidar-v5,0,50000000,,,,,finished,b4e0ikia,,,PQN Atari-10 · 50M,b4e0ikia
+,PQN Atari-10,Amidar-v5,1,50000000,,,,,finished,mffaud5s,,,PQN Atari-10 · 50M,mffaud5s
+,PQN Atari-10,Amidar-v5,2,50000000,,,,,finished,rkb9987a,,,PQN Atari-10 · 50M,rkb9987a
+,PQN Atari-10,Bowling-v5,0,50000000,,,,,finished,0akmiwea,,,PQN Atari-10 · 50M,0akmiwea
+,PQN Atari-10,Bowling-v5,1,50000000,,,,,finished,bl6fdgef,,,PQN Atari-10 · 50M,bl6fdgef
+,PQN Atari-10,Bowling-v5,2,50000000,,,,,finished,wb38nr1c,,,PQN Atari-10 · 50M,wb38nr1c
+,PQN Atari-10,Frostbite-v5,0,50000000,,,,,finished,009xxdan,,,PQN Atari-10 · 50M,009xxdan
+,PQN Atari-10,Frostbite-v5,1,50000000,,,,,finished,800m6w8j,,,PQN Atari-10 · 50M,800m6w8j
+,PQN Atari-10,Frostbite-v5,2,50000000,,,,,finished,3o20sm63,,,PQN Atari-10 · 50M,3o20sm63
+,PQN Atari-10,KungFuMaster-v5,0,50000000,,,,,finished,7drqq71j,,,PQN Atari-10 · 50M,7drqq71j
+,PQN Atari-10,KungFuMaster-v5,1,50000000,,,,,finished,sevufq05,,,PQN Atari-10 · 50M,sevufq05
+,PQN Atari-10,KungFuMaster-v5,2,50000000,,,,,finished,yw9qp004,,,PQN Atari-10 · 50M,yw9qp004
+,PQN Atari-10,Riverraid-v5,0,50000000,,,,,finished,t94juipz,,,PQN Atari-10 · 50M,t94juipz
+,PQN Atari-10,Riverraid-v5,1,50000000,,,,,finished,0sro4hwp,,,PQN Atari-10 · 50M,0sro4hwp
+,PQN Atari-10,Riverraid-v5,2,50000000,,,,,finished,6a51pr6h,,,PQN Atari-10 · 50M,6a51pr6h
+,PQN Atari-10,BattleZone-v5,0,50000000,,,,,finished,rj5oc75o,,,PQN Atari-10 · 50M,rj5oc75o
+,PQN Atari-10,BattleZone-v5,1,50000000,,,,,finished,pevv7cjl,,,PQN Atari-10 · 50M,pevv7cjl
+,PQN Atari-10,BattleZone-v5,2,50000000,,,,,finished,lllj4izg,,,PQN Atari-10 · 50M,lllj4izg
+,PQN Atari-10,DoubleDunk-v5,0,50000000,,,,,finished,m9y0emqc,,,PQN Atari-10 · 50M,m9y0emqc
+,PQN Atari-10,DoubleDunk-v5,1,50000000,,,,,finished,aopds92b,,,PQN Atari-10 · 50M,aopds92b
+,PQN Atari-10,DoubleDunk-v5,2,50000000,,,,,finished,qxfl9ukn,,,PQN Atari-10 · 50M,qxfl9ukn
+,PQN Atari-10,NameThisGame-v5,0,50000000,,,,,finished,p7vd1fte,,,PQN Atari-10 · 50M,p7vd1fte
+,PQN Atari-10,NameThisGame-v5,1,50000000,,,,,finished,gq6gfbpd,,,PQN Atari-10 · 50M,gq6gfbpd
+,PQN Atari-10,NameThisGame-v5,2,50000000,,,,,finished,lvsxhkuw,,,PQN Atari-10 · 50M,lvsxhkuw
+,PQN Atari-10,Phoenix-v5,0,50000000,,,,,finished,9x0q2byn,,,PQN Atari-10 · 50M,9x0q2byn
+,PQN Atari-10,Phoenix-v5,1,50000000,,,,,finished,x4d219jw,,,PQN Atari-10 · 50M,x4d219jw
+,PQN Atari-10,Phoenix-v5,2,50000000,,,,,finished,kebj3y3c,,,PQN Atari-10 · 50M,kebj3y3c
+,PQN Atari-10,Qbert-v5,0,50000000,,,,,finished,klfmutnx,,,PQN Atari-10 · 50M,klfmutnx
+,PQN Atari-10,Qbert-v5,1,50000000,,,,,finished,mqiruido,,,PQN Atari-10 · 50M,mqiruido
+,PQN Atari-10,Qbert-v5,2,50000000,,,,,finished,fsk0pjd7,,,PQN Atari-10 · 50M,fsk0pjd7
+,PQN Atari-10,Amidar-v5,0,100000000,,,,,finished,6exm3dfj,,,PQN Atari-10 · 100M,6exm3dfj
+,PQN Atari-10,Amidar-v5,1,100000000,,,,,finished,mekdo8it,,,PQN Atari-10 · 100M,mekdo8it
+,PQN Atari-10,Amidar-v5,2,100000000,,,,,finished,s78dai17,,,PQN Atari-10 · 100M,s78dai17
+,PPO Atari-10,Amidar-v5,0,50000000,,,,203441.pbs-8,finished,PPO audit,,,PPO Atari-10,
+,PPO Atari-10,Amidar-v5,1,50000000,,,,203442.pbs-8,finished,PPO audit,,,PPO Atari-10,
+,PPO Atari-10,Amidar-v5,2,50000000,,,,203443.pbs-8,finished,PPO audit,,,PPO Atari-10,
+,PPO Atari-10,BattleZone-v5,0,50000000,,,,203444.pbs-8,finished,PPO audit,,,PPO Atari-10,
+,PPO Atari-10,BattleZone-v5,1,50000000,,,,203445.pbs-8,finished,PPO audit,,,PPO Atari-10,
+,PPO Atari-10,BattleZone-v5,2,50000000,,,,203446.pbs-8,finished,PPO audit,,,PPO Atari-10,
+,PPO Atari-10,Bowling-v5,0,50000000,,,,203447.pbs-8,finished,PPO audit,,,PPO Atari-10,
+,PPO Atari-10,Bowling-v5,1,50000000,,,,203448.pbs-8,finished,PPO audit,,,PPO Atari-10,
+,PPO Atari-10,Bowling-v5,2,50000000,,,,203449.pbs-8,finished,PPO audit,,,PPO Atari-10,
+,PPO Atari-10,DoubleDunk-v5,0,50000000,,,,203450.pbs-8,finished,PPO audit,,,PPO Atari-10,
+,PPO Atari-10,DoubleDunk-v5,1,50000000,,,,203451.pbs-8,finished,PPO audit,,,PPO Atari-10,
+,PPO Atari-10,DoubleDunk-v5,2,50000000,,,,203452.pbs-8,finished,PPO audit,,,PPO Atari-10,
+,PPO Atari-10,Frostbite-v5,0,50000000,,,,203453.pbs-8,finished,PPO audit,,,PPO Atari-10,
+,PPO Atari-10,Frostbite-v5,1,50000000,,,,203454.pbs-8,finished,PPO audit,,,PPO Atari-10,
+,PPO Atari-10,Frostbite-v5,2,50000000,,,,203455.pbs-8,finished,PPO audit,,,PPO Atari-10,
+,PPO Atari-10,KungFuMaster-v5,0,50000000,,,,203456.pbs-8,finished,PPO audit,,,PPO Atari-10,
+,PPO Atari-10,KungFuMaster-v5,1,50000000,,,,203457.pbs-8,finished,PPO audit,,,PPO Atari-10,
+,PPO Atari-10,KungFuMaster-v5,2,50000000,,,,203458.pbs-8,finished,PPO audit,,,PPO Atari-10,
+,PPO Atari-10,NameThisGame-v5,0,50000000,,,,203459.pbs-8,finished,PPO audit,,,PPO Atari-10,
+,PPO Atari-10,NameThisGame-v5,1,50000000,,,,203460.pbs-8,finished,PPO audit,,,PPO Atari-10,
+,PPO Atari-10,NameThisGame-v5,2,50000000,,,,203461.pbs-8,finished,PPO audit,,,PPO Atari-10,
+,PPO Atari-10,Phoenix-v5,0,50000000,,,,203462.pbs-8,finished,PPO audit,,,PPO Atari-10,
+,PPO Atari-10,Phoenix-v5,1,50000000,,,,203463.pbs-8,finished,PPO audit,,,PPO Atari-10,
+,PPO Atari-10,Phoenix-v5,2,50000000,,,,203464.pbs-8,finished,PPO audit,,,PPO Atari-10,
+,PPO Atari-10,Qbert-v5,0,50000000,,,,203465.pbs-8,finished,PPO audit,,,PPO Atari-10,
+,PPO Atari-10,Qbert-v5,1,50000000,,,,203466.pbs-8,finished,PPO audit,,,PPO Atari-10,
+,PPO Atari-10,Qbert-v5,2,50000000,,,,203467.pbs-8,finished,PPO audit,,,PPO Atari-10,
+,PPO Atari-10,Riverraid-v5,0,50000000,,,,203468.pbs-8,finished,PPO audit,,,PPO Atari-10,
+,PPO Atari-10,Riverraid-v5,1,50000000,,,,203469.pbs-8,finished,PPO audit,,,PPO Atari-10,
+,PPO Atari-10,Riverraid-v5,2,50000000,,,,203470.pbs-8,finished,PPO audit,,,PPO Atari-10,
+,PQN Atari-10,Bowling-v5,0,100000000,,,,,finished,9zootl26,,,PQN Atari-10 · 100M,9zootl26
+,PQN Atari-10,Bowling-v5,1,100000000,,,,184074.pbs-8,queued,PBS GAME and RUN_SEED,,,PQN Atari-10 · 100M,
+,PQN Atari-10,Bowling-v5,2,100000000,,,,184075.pbs-8,queued,PBS GAME and RUN_SEED,,,PQN Atari-10 · 100M,
+,PQN Atari-10,Frostbite-v5,0,100000000,,,,184076.pbs-8,queued,PBS GAME and RUN_SEED,,,PQN Atari-10 · 100M,
+,PQN Atari-10,Frostbite-v5,1,100000000,,,,184077.pbs-8,queued,PBS GAME and RUN_SEED,,,PQN Atari-10 · 100M,
+,PQN Atari-10,Frostbite-v5,2,100000000,,,,184078.pbs-8,queued,PBS GAME and RUN_SEED,,,PQN Atari-10 · 100M,
+,PQN Atari-10,KungFuMaster-v5,0,100000000,,,,184079.pbs-8,queued,PBS GAME and RUN_SEED,,,PQN Atari-10 · 100M,
+,PQN Atari-10,KungFuMaster-v5,1,100000000,,,,184080.pbs-8,queued,PBS GAME and RUN_SEED,,,PQN Atari-10 · 100M,
+,PQN Atari-10,KungFuMaster-v5,2,100000000,,,,184081.pbs-8,queued,PBS GAME and RUN_SEED,,,PQN Atari-10 · 100M,
+,PQN Atari-10,Riverraid-v5,0,100000000,,,,184082.pbs-8,queued,PBS GAME and RUN_SEED,,,PQN Atari-10 · 100M,
+,PQN Atari-10,Riverraid-v5,1,100000000,,,,184083.pbs-8,queued,PBS GAME and RUN_SEED,,,PQN Atari-10 · 100M,
+,PQN Atari-10,Riverraid-v5,2,100000000,,,,184084.pbs-8,queued,PBS GAME and RUN_SEED,,,PQN Atari-10 · 100M,
+,PQN Atari-10,BattleZone-v5,0,100000000,,,,184085.pbs-8,queued,PBS GAME and RUN_SEED,,,PQN Atari-10 · 100M,
+,PQN Atari-10,BattleZone-v5,1,100000000,,,,184086.pbs-8,queued,PBS GAME and RUN_SEED,,,PQN Atari-10 · 100M,
+,PQN Atari-10,BattleZone-v5,2,100000000,,,,184087.pbs-8,queued,PBS GAME and RUN_SEED,,,PQN Atari-10 · 100M,
+,PQN Atari-10,DoubleDunk-v5,0,100000000,,,,184088.pbs-8,queued,PBS GAME and RUN_SEED,,,PQN Atari-10 · 100M,
+,PQN Atari-10,DoubleDunk-v5,1,100000000,,,,184089.pbs-8,queued,PBS GAME and RUN_SEED,,,PQN Atari-10 · 100M,
+,PQN Atari-10,DoubleDunk-v5,2,100000000,,,,184090.pbs-8,queued,PBS GAME and RUN_SEED,,,PQN Atari-10 · 100M,
+,PQN Atari-10,NameThisGame-v5,0,100000000,,,,184091.pbs-8,queued,PBS GAME and RUN_SEED,,,PQN Atari-10 · 100M,
+,PQN Atari-10,NameThisGame-v5,1,100000000,,,,184092.pbs-8,queued,PBS GAME and RUN_SEED,,,PQN Atari-10 · 100M,
+,PQN Atari-10,NameThisGame-v5,2,100000000,,,,184093.pbs-8,queued,PBS GAME and RUN_SEED,,,PQN Atari-10 · 100M,
+,PQN Atari-10,Phoenix-v5,0,100000000,,,,184094.pbs-8,queued,PBS GAME and RUN_SEED,,,PQN Atari-10 · 100M,
+,PQN Atari-10,Phoenix-v5,1,100000000,,,,184095.pbs-8,queued,PBS GAME and RUN_SEED,,,PQN Atari-10 · 100M,
+,PQN Atari-10,Phoenix-v5,2,100000000,,,,184096.pbs-8,queued,PBS GAME and RUN_SEED,,,PQN Atari-10 · 100M,
+,PQN Atari-10,Qbert-v5,0,100000000,,,,184097.pbs-8,queued,PBS GAME and RUN_SEED,,,PQN Atari-10 · 100M,
+,PQN Atari-10,Qbert-v5,1,100000000,,,,184098.pbs-8,queued,PBS GAME and RUN_SEED,,,PQN Atari-10 · 100M,
+,PQN Atari-10,Qbert-v5,2,100000000,,,,184099.pbs-8,queued,PBS GAME and RUN_SEED,,,PQN Atari-10 · 100M,

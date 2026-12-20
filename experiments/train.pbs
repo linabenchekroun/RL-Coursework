@@ -1,0 +1,27 @@
+#!/bin/bash
+#PBS -j oe
+set -eo pipefail
+cd "$PBS_O_WORKDIR"
+read -r idx kind task seed steps norm inp lam < <(sed -n "${ROW}p" plan.tsv)
+test "$idx" = "$ROW"
+out="$PWD/run_$ROW"
+mkdir "$out"
+exec > "$out/train.log" 2>&1
+date -u
+echo "$PBS_JOBID $idx $kind $task $seed $steps $norm $inp $lam"
+module load Miniforge3/24.11.3-0
+eval "$(conda shell.bash hook)"
+case "$kind" in
+  a*) env=pqn_atari; script=pqn_atari; alg=$script; extra=("alg.ENV_NAME=$task" "alg.NORM_TYPE=$norm" "alg.LAMBDA=$lam");;
+  sm) env=pqn_marl; script=pqn_vdn_rnn_jaxmarl; alg=pqn_vdn_rnn_smax; extra=("alg.MAP_NAME=$task");;
+  cr) env=pqn_gpu; script=pqn_rnn_craftax; alg=$script; extra=("alg.NORM_TYPE=$norm" "alg.NORM_INPUT=$inp");;
+  *) exit 2;;
+esac
+conda activate "$env"
+cd "$HOME/RL_coursework/PQN"
+export PYTHONPATH="$PWD:${PYTHONPATH:-}" JAX_PLATFORMS=cuda,cpu WANDB_DIR="$out" WANDB_RUN_GROUP="paper_$kind" OMP_NUM_THREADS=1
+test "$(git rev-parse HEAD)" = 47af6d7b35c89ddfe633aaf7341bdb8964cb7cce
+nvidia-smi --query-gpu=name,driver_version --format=csv
+python -c 'import jax; assert jax.default_backend()=="gpu"; print(jax.devices())'
+time python -u "purejaxql/$script.py" "+alg=$alg" "${extra[@]}" "alg.TOTAL_TIMESTEPS=$steps" "alg.TOTAL_TIMESTEPS_DECAY=$steps" NUM_SEEDS=1 SEED="$seed" WANDB_MODE=online PROJECT="pqn_repro_$kind" SAVE_PATH="$out/models" hydra.run.dir="$out/hydra"
+date -u

@@ -1,0 +1,24 @@
+#!/bin/bash
+#PBS -N PQNcheck15
+#PBS -j oe
+#PBS -l select=1:ncpus=8:mem=32gb:ngpus=1:gpu_type=L40S
+#PBS -l walltime=04:00:00
+# One full-budget diagnostic retry. Does not submit any other work.
+set -eo pipefail
+umask 077
+base="$HOME/RL_coursework/PQN/paper_full_v1"
+cd "$base"
+printf '%s  %s\n' \
+  067cc181c40b0afe4b0cb467a3ec34f39f3c2dec3fe42fbbf4b671859f312529 train.pbs \
+  50b0f3d3090abcba4aa63236a472caa71b458d5b71ee7e5aba3c8b61346f3106 plan.tsv \
+  2d8016ea6e607e1683c4e7e48fd5f20a0aba1483cf173dbedae65a6d384773ce ../purejaxql/pqn_atari.py | sha256sum -c -
+grep -q 'CUDNN_STATUS_INTERNAL_ERROR' run_15/train.log
+test ! -d run_15/models
+test -n "${PBS_JOBID:-}"
+# Never overwrite the original run or another diagnostic attempt.
+retry="$base/diagnostic_l40s_15"
+mkdir "$retry"
+cp plan.tsv train.pbs "$retry/"
+export ROW=15 PBS_O_WORKDIR="$retry"
+echo "Diagnostic job $PBS_JOBID on $(hostname) in $retry"
+source "$retry/train.pbs"
