@@ -2,6 +2,8 @@
 
 [Current main-paper coverage](coverage.md) · [Additional comparisons](extension/README.md) · [Combined tracker](../analysis/tables/all_jobs.csv)
 
+The [exploration study](exploration.md) describes the proposed E0–E3 comparison. The recorded jobs below belong to the paper reproduction. The [Atari package snapshot](atari-requirements.txt) records the CX3 training environment.
+
 The [analysis notebook](../analysis/PQN_Reproduction.ipynb) uses saved histories. The files here document how the results were produced. Running the submission scripts can allocate GPUs and duplicate existing jobs.
 
 | Experiment | Files |

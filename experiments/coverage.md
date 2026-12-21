@@ -2,7 +2,7 @@
 
 [Results notebook](../analysis/PQN_Reproduction.ipynb) · [All job IDs](../analysis/tables/all_jobs.csv) · [Figure gallery](../analysis/figures/README.md) · [Gallici et al., ICLR 2025](https://arxiv.org/pdf/2407.04811)
 
-The main empirical targets are Figures 4–6 and the speed and memory claims in Table 2. Figures 1–3 illustrate the algorithms, geometry and sampling. Table 1 compares designs. They do not specify additional training runs. Appendix work below supplies settings, per-task checks or comparisons relevant to those targets.
+[Figure 4a](../analysis/figures/50M_steps_estimate.pdf) establishes the baseline for the [proposed exploration study](exploration.md). Figure 6e motivates a check on parallelism. The additional panels below document the broader reproduction effort. They do not measure the effects of persistence or coordination. Figures 1–3 and Table 1 describe the method and require no additional training here.
 
 ## What the evidence supports
 

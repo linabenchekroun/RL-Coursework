@@ -2,6 +2,8 @@
 
 [Overview](../README.md) · [Notebook](PQN_Reproduction.ipynb) · [Inputs](data/README.md) · [Figures](figures/README.md) · [Tables](tables/README.md)
 
+The [exploration study](../experiments/exploration.md) uses the Atari-10 reproduction as its baseline. E1–E3 are planned and have no results in this notebook.
+
 The single notebook reads the saved measurements and compares them with the published results. It starts with the run checks, follows the main paper figures and finishes with supporting analyses. The training jobs are separate.
 
 ## Run offline

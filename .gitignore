@@ -12,3 +12,5 @@ wandb/
 analysis/data/records/pbs_latest.csv
 
 .venv-*/
+/pqn-run.*/
+/PQN/*.egg-info/
