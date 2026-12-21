@@ -2,24 +2,37 @@
 
 Imperial College London · Reinforcement Learning for Bioengineers (BIOE70077)
 
-**Research question** — At a matched training budget and exploration rate, does repeating exploratory actions over time, coordinating their selection across parallel environments, or combining both improve how quickly PQN learns on Atari?
+**Research question** — Can temporal persistence and coordination across parallel environments improve PQN’s sample efficiency and final performance on Atari while preserving its computational simplicity?
 
 [Study design](experiments/exploration.md) · [Results notebook](analysis/PQN_Reproduction.ipynb) · [Figure gallery](analysis/figures/README.md) · [Numerical results](analysis/tables/README.md) · [Paper coverage](experiments/coverage.md)
 
-## The proposed contribution
+## Why study exploration in PQN?
 
-The starting point is [Gallici et al., *Simplifying Deep Temporal Difference Learning* (ICLR 2025)](https://arxiv.org/pdf/2407.04811) and the [authors’ implementation at `47af6d7`](https://github.com/mttga/purejaxql/tree/47af6d7b35c89ddfe633aaf7341bdb8964cb7cce). PQN learns online from parallel environments without a replay buffer or target network. Its Atari policy samples exploratory actions independently. This raises two questions. Does frequent switching interrupt useful sequences? When many environments explore at once, how much action diversity is lost through repeated draws?
+In [*Simplifying Deep Temporal Difference Learning*](https://arxiv.org/pdf/2407.04811), Gallici et al. (ICLR 2025) use network normalisation and parallel experience collection to train Q-networks without experience replay or a separate target network. In the [original Atari implementation](PQN/purejaxql/pqn_atari.py), 128 training environments each collect 32 transitions per rollout. PQN computes λ-return targets once, trains on shuffled minibatches and discards the rollout.
 
-The coursework proposes a **2 × 2 comparison**. Temporal persistence adapts [Dabney, Ostrovski and Barreto’s εz-greedy method](https://openreview.net/pdf?id=ONBPHFZ7zG4). Coordination distributes actions as evenly as possible across environments starting exploration on the same step. The study asks whether either change improves learning and whether their effects interact.
+The ε-greedy policy makes a fresh exploration decision at each step in each environment. This can interrupt actions that need several steps to reach a new state. Across environments, independent draws can also concentrate exploration on a few actions at a given step.
 
-| Condition | Temporal persistence | Action selection at exploration starts | Evidence |
+## Proposed exploration study
+
+The study varies the behaviour policy while keeping the network, optimiser and λ-return update fixed.
+
+- **Temporal persistence** adapts [Dabney et al.’s εz-greedy policy](https://openreview.net/pdf?id=ONBPHFZ7zG4). Each environment repeats a sampled action for a random duration. Its counter carries across rollouts and resets at episode boundaries. The proposed pilot uses a truncated power law with μ = 2 over 1–100 agent decisions.
+- **Coordinated sampling** assigns shuffled blocks of actions only to environments starting exploration on the same step. Each environment retains a uniform chance of receiving each action. Environments already repeating an action continue uninterrupted.
+
+The **2 × 2 design** tests each change separately and their interaction.
+
+| Condition | Exploratory action duration | Action selection at exploration starts | Evidence |
 |---|---|---|---|
-| E0 · Original PQN | One step | Independent | 30 baseline runs available |
+| E0 · Original PQN | One decision | Independent | 30 baseline runs available |
 | E1 · Persistent | Random duration | Independent | Proposed |
-| E2 · Coordinated | One step | Balanced across new starts | Proposed |
+| E2 · Coordinated | One decision | Balanced across new starts | Proposed |
 | E3 · Combined | Random duration | Balanced across new starts | Proposed |
 
-**Study status.** The results below establish the baseline and examine the published paper. E1–E3 have no training results yet. The proposed primary outcome is area under the greedy evaluation curve at equal environment steps. Final performance, state coverage and overhead are separate outcomes. Greater action diversity alone would not establish better learning.
+**Fair comparison.** An environment can start exploring with probability ε only when it is free to choose a new action. Repeating actions can therefore increase the fraction of decisions spent exploring (ρ) even when ε stays fixed. The [study protocol](experiments/exploration.md) proposes calibrating start probabilities and measuring ρ throughout training, with the same training budget and greedy evaluation policy across conditions.
+
+**What would count as an improvement?** The primary comparison is E3 against E0 on the area under the human-normalised greedy return curve. Final return and training time are separate outcomes. More diverse action choices alone cannot establish broader state coverage or faster learning.
+
+**Current evidence.** The results below cover the baseline and supporting reproductions. E1–E3 have yet to be implemented and tested.
 
 ## Figure 4 · Atari performance and compute
 
