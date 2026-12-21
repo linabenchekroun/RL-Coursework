@@ -6,8 +6,8 @@ import numpy as np
 import pandas as pd
 from matplotlib import pyplot as plt
 from scipy.stats import trim_mean
-from analysis import tables, refs, suite_score, export, load_ppo
-from histories import test, norm, save
+from .atari import tables, refs, suite_score, export, load_ppo
+from .histories import test, norm, save
 
 win = 'test/returned_won_episode'
 labels = {'sm':'SMAX','al':'Atari · λ','an':'Atari · norm','cr':'Craftax','a57':'Atari · other 47'}
@@ -17,8 +17,8 @@ def paper_scores():
     scores=next(ast.literal_eval(n.value) for n in tree.body if isinstance(n,ast.Assign) and getattr(n.targets[0],'id','')=='ATARI_SCORES')
     return {k.removesuffix('-v5'):v for k,v in scores.items()}
 def inventory():
-    plan=pd.read_csv(tables/'cx3_20261220.csv')
-    receipts=pd.read_csv(tables/'retries.csv').set_index('row')
+    plan=pd.read_csv(Path('data/records/cx3_20261220.csv'))
+    receipts=pd.read_csv(Path('data/records/retries.csv')).set_index('row')
     if not receipts.index.is_unique or not receipts.job.is_unique: raise ValueError('Duplicate submission')
     waiting=plan.row.isin(receipts.index)
     assert set(plan[waiting].row)==set(receipts.index) and not plan[waiting].state.eq('finished').any()
@@ -43,8 +43,8 @@ def inventory():
             if r.state=='finished' or not plan.loc[which,'logged_run'].iat[0]:
                 plan.loc[which,['state','logged_run']]=[r.state,r.run_id]
     plan['row']=plan.row.astype('Int64')
-    source=tables/'pbs_latest.csv'
-    if not source.exists():source=Path('data/cx3_live.csv')
+    source=Path('data/records/pbs_latest.csv')
+    if not source.exists():source=Path('data/records/cx3_live.csv')
     if source.exists():
         latest=pd.read_csv(source).set_index('job')
         pbs=plan.retry_pbs_id.fillna(plan.pbs_id).map(latest.pbs)
@@ -124,7 +124,7 @@ def suites(curves,extra,audit):
         if set(v.seed)=={0,1,2} and len(v)==3:
             label={'none':'No norm','batch_norm':'BatchNorm'}.get(group,'λ '+str(group))
             groups.setdefault(label,{})[g[:-3]]=pd.DataFrame({r.seed:extra[r.row] for r in v.itertuples()})
-    import crossq_results
+    from . import crossq_results
     joint=crossq_results.curves(refs)
     if joint:groups[crossq_results.LABEL]=joint
     return groups
@@ -179,7 +179,7 @@ def smax(extra,audit):
     extra[0]=earlier
     t=pd.concat([t,pd.DataFrame([dict(row=0,task='2s3z',seed=0,value=earlier.iloc[-1])])],ignore_index=True)
     assert not t.duplicated(['task','seed']).any()
-    maps=list(pd.read_csv(tables/'reproduction_jobs.csv').query("family=='sm'").task.unique())
+    maps=list(pd.read_csv(Path('data/records/reproduction_jobs.csv')).query("family=='sm'").task.unique())
     fig,axes=plt.subplots(3,3,figsize=(11,7),layout='constrained')
     all_maps=[]
     for ax,g in zip(axes.flat,maps):

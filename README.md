@@ -1,12 +1,12 @@
-# Reproducing Parallelised Q-Networks (PQN)
+# Reproducing Parallelised Q-Networks
 
-How closely can we reproduce the results of [Gallici et al., *Simplifying Deep Temporal Difference Learning* (ICLR 2025)](https://arxiv.org/pdf/2407.04811)? The main comparison tests PQN against PPO on ten Atari games at the same training budget. Additional experiments examine the full Atari suite, normalisation, the return parameter λ, Craftax and multi-agent learning in SMAX.
+Reinforcement learning coursework on [*Simplifying Deep Temporal Difference Learning*](https://arxiv.org/pdf/2407.04811) (Gallici et al., ICLR 2025).
 
-[Results notebook](analysis/Atari10_Results_Analysis.ipynb) · [Figure gallery](analysis/figures/README.md) · [Run tracker](analysis/tables/all_jobs.csv) · [Experiment settings](experiments/README.md)
+**[Open the results notebook](analysis/PQN_Reproduction.ipynb)** · [Browse figures](analysis/figures/README.md) · [Find numerical results](analysis/tables/README.md) · [Check paper coverage](experiments/coverage.md)
 
-## Main result
+## How closely did we reproduce the Atari result?
 
-**The Atari-10 comparison is complete.** Across three seeds, PQN scored 21.32 points higher than PPO at the last common training frame. Both scores fell below the published values. [Figure 4a](https://arxiv.org/pdf/2407.04811#page=9) and [Table 3](https://arxiv.org/pdf/2407.04811#page=38) show the comparison used as a reference.
+On the ten Atari games used to estimate the full benchmark, PQN scored **174.28** and PPO scored **152.97** at 200 million frames. Both estimates fell below the values in the paper. Each method ran on ten games with three seeds per game.
 
 | Atari-10 at 200M frames | Paper | Reproduction, mean ± sample SD | Difference from paper |
 |---|---:|---:|---:|
@@ -15,67 +15,43 @@ How closely can we reproduce the results of [Gallici et al., *Simplifying Deep T
 
 ![Atari-10 score against training frames for PQN and PPO](analysis/figures/50M_steps_estimate.png)
 
-Each method ran on ten games with three seeds per game. One Atari environment step represents four frames. The 50M-step training budget ends at 199,999,488 frames after rounding down to complete rollouts. The curves show an estimate of the Atari-57 median from ten games. The full benchmark still needs runs on all 57 games. PQN uses a greedy evaluation policy and PPO uses the training policy, so the difference cannot be attributed to the algorithm alone.
+The evaluation policy matters. PQN used greedy evaluation and PPO used training returns. When we used training returns for both, the gap fell from **21.32 to 2.86 points**. The implementations also aggregate episodes differently, so the observed gap alone cannot establish an algorithmic advantage.
 
-[Per-seed scores](analysis/tables/table3_200m.csv) · [Matched training curves](analysis/tables/figure4a.csv) · [Per-game results](analysis/tables/atari_endpoints.csv)
+[Seed scores](analysis/tables/table3_200m.csv) · [Evaluation sensitivity](analysis/tables/atari10_sensitivity.csv) · [Learning curves](analysis/tables/figure4a.csv) · [Paper Table 3](https://arxiv.org/pdf/2407.04811#page=38)
 
-## Main paper progress
+## Scope of the reproduction
 
-[Figures 4–6, panel by panel](experiments/coverage.md) · [Job IDs and dependencies](analysis/tables/all_jobs.csv) · [Original batch](analysis/tables/tracker.csv)
-
-**Imperial CX3 on 21 December 2026 at 10:52 UTC (14:52 Dubai)** — 210 finished, 0 running, 250 queued and 334 waiting for prerequisites. The 794 entries include 530 original configurations and 264 additional jobs, some with multiple seeds. Retries count once. The archived SMAX seed and local CPU results are separate.
-
-| Main comparison | What is available now |
+| Paper section | Evidence in this submission |
 |---|---|
-| 4 · Atari | [Atari-10](analysis/figures/50M_steps_estimate.png) has all 60 runs. [Atari-57](analysis/tables/table9.csv) has 4 of 171 runs. GPU timing comparisons await the DQN controls. |
-| 5a · Stability | [Baird’s counterexample](analysis/figures/figure7a_baird.png) has all 50 local runs. The unnormalised values drifted further. We did not recover the paper’s loss magnitude. |
-| 5b–e · Craftax and multi-agent tasks | [SMAX PQN-VDN](analysis/figures/figure5c_smax.png) covers all 90 map–seed pairs. The final interquartile mean win rate was **88.43%** (95% bootstrap interval 85.40–90.82%). The SMAX comparison methods, Craftax, Overcooked and Hanabi are pending. |
-| 6 · Ablations | [Normalisation](analysis/figures/figure6a_partial.png) has 30 of 60 original alternatives. [λ](analysis/figures/figure6c_partial.png) has 27 of 90. The [CrossQ-style Atari adaptation](experiments/extension/CROSSQ.md), Craftax input normalisation and replay, and MinAtar parallelism have submitted jobs. |
+| [Figure 4a · Atari-10](analysis/figures/50M_steps_estimate.pdf) | All 60 runs at 200M frames. One environment step covers four frames. The final complete rollout ends at 199,999,488 frames. |
+| [Figures 4b–d · Atari-57 and timing](analysis/tables/table9.csv) | Four of 171 runs at 400M frames. The full-suite median and the DQN timing comparison remain open. |
+| [Figure 5a · Baird’s counterexample](analysis/figures/figure7a_baird.pdf) | Five conditions with ten seeds each. Removing normalisation increased value drift. The reconstruction did not recover the reported loss magnitude. |
+| [Figure 5c · SMAX](analysis/figures/figure5c_smax.pdf) | All 90 PQN-VDN map and seed combinations. The final interquartile mean win rate was 88.43% (95% bootstrap interval 85.40–90.82%). The comparison methods are pending. |
+| [Figures 6a and 6c · Atari ablations](analysis/tables/atari_endpoints.csv) | 30 of 60 normalisation runs and 27 of 90 additional λ runs. Only games with three validated seeds per plotted condition appear. |
+| [Remaining panels and Table 2](experiments/coverage.md) | Craftax, Overcooked, Hanabi, replay, parallelism and the speed and memory comparisons remain incomplete. The coverage notes distinguish submitted experiments from missing controls. |
 
-**How much does evaluation matter?** The [independent recalculation](analysis/tables/atari10_sensitivity.csv) matches all 12,207 shared frames per seed. Switching PQN from greedy evaluation to its recorded training returns changes its score from 174.28 to 155.82, compared with 152.97 for PPO. Aggregation differs, and only three seeds are available.
+The [job ledger](analysis/tables/all_jobs.csv) records the Imperial CX3 snapshot on **21 December 2026 at 10:52 UTC**. Of 794 entries, 210 had finished, 250 were queued and 334 were waiting for prerequisites. No jobs were running. Some jobs contain several seeds. Replacements for 93 failed attempts count once. The archived SMAX seed and local CPU experiments are separate.
 
-All 93 failed Atari attempts have [replacement job IDs](analysis/tables/retries.csv). The first retry is queued for an L40S GPU. The other 92 depend on earlier retries succeeding. The fix still needs a successful GPU run. The [coverage notes](experiments/coverage.md) explain timing, hardware, missing comparisons and reconstructed settings.
+## Reproduce the analysis
 
-## Reproduce the figures
-
-The [notebook](analysis/Atari10_Results_Analysis.ipynb) includes the rendered results. To regenerate them, use Python 3.11 and install the [analysis dependencies](requirements.txt) in a dedicated environment from the repository root.
+The notebook includes rendered outputs. To check them from the repository root, use Python 3.11 in a fresh environment.
 
 ```bash
 python -m pip install -r requirements.txt
-```
-
-For an independent check from the repository root, install the notebook client in your analysis environment and run the following.
-
-```bash
-python -m pip install nbclient==0.10.2 nbformat==5.10.4
 python analysis/rebuild.py
 ```
 
-This runs a fresh kernel in a temporary directory containing only inputs. It compares numeric tables and PNG pixels with the stored results and checks that every PDF was created. Renderer differences can change pixels across platforms. The optional `--write` flag publishes a new build in place of the comparison.
+The check runs the notebook in a temporary directory using saved data. No GPU, cluster account or W&B login is required. The [analysis guide](analysis/README.md) explains interactive use, output verification and optional data refresh.
 
-Open the notebook in VS Code or Jupyter, select that environment, restart the kernel and choose **Run All** with `analysis/` as the working directory. This reads included data and creates [PNG and PDF figures](analysis/figures/) and [CSV tables](analysis/tables/). The offline analysis requires no W&B account, GPU or scheduler access. It does not submit training jobs.
+## Repository guide
 
-<details>
-<summary>Refresh from W&B and CX3</summary>
-
-From the root, with the analysis environment active, run the following and then rerun the notebook.
-
-```bash
-python analysis/refresh.py --cx3-user YOUR_IMPERIAL_USERNAME
-python analysis/collect.py YOUR_IMPERIAL_USERNAME
-```
-
-The refresh reads original W&B histories and checks PBS states across both batches. The collector copies only complete result folders for the additional jobs, checks their job IDs and metrics and keeps them under `analysis/data/extension/`. The notebook recognises validated folders in the ledger. The new comparisons still require protocol-specific analysis when those files arrive. Live refresh requires access to the original W&B projects and an authenticated Imperial SSH connection. Omit the username option to check W&B only. The notebook falls back to the saved scheduler snapshot when no newer report is available. PBS history expires, so verify missing jobs against their training logs before considering another submission. The dated table above is a fixed snapshot.
-
-</details>
-
-## Repository and attribution
-
-| Location | Contents |
+| Directory | Contents |
 |---|---|
-| [PQN/](PQN/) | Unmodified [upstream implementation at 47af6d7](https://github.com/mttga/purejaxql/tree/47af6d7b35c89ddfe633aaf7341bdb8964cb7cce), including its [Apache 2.0 licence](PQN/LICENSE). |
-| [experiments/](experiments/) | Cluster scripts, [440 original additional runs](experiments/plan.tsv) and the [264-job extension](experiments/extension/). The other 90 original configurations are the two PQN Atari-10 budgets and the PPO baseline. |
-| [analysis/](analysis/) | Coursework notebook, validation, plotting and status tracking. [Recorded data](analysis/data/) include per-update metrics and the PPO return logs. Original console logs and checkpoints remain on CX3. |
+| [analysis/](analysis/README.md) | Results notebook, [input data](analysis/data/README.md), [analysis code](analysis/pqn_analysis/), generated [tables](analysis/tables/README.md) and [figures](analysis/figures/README.md). |
+| [experiments/](experiments/README.md) | Coursework training scripts, [additional comparisons](experiments/extension/README.md), experiment settings and submission records. |
+| [PQN/](PQN/) | Unchanged [authors’ source at 47af6d7](https://github.com/mttga/purejaxql/tree/47af6d7b35c89ddfe633aaf7341bdb8964cb7cce) under the [Apache 2.0 licence](PQN/LICENSE). |
+
+## Sources and acknowledgements
 
 The Atari-10 estimator follows [Aitchison et al. (2023)](https://proceedings.mlr.press/v202/aitchison23a/aitchison23a.pdf). The PPO comparison uses [CleanRL at fe8d8a0](https://github.com/vwxyzjn/cleanrl/blob/fe8d8a03c41a7ef5b523e2e354bd01c363e786bb/cleanrl/ppo_atari_envpool_xla_jax.py). The published columns in [Table 9](analysis/data/table9_paper.csv) are from [Gallici et al., page 44](https://arxiv.org/pdf/2407.04811#page=44).
 

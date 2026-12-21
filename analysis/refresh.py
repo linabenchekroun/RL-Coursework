@@ -7,9 +7,9 @@ import sys
 from pathlib import Path
 import os
 import pandas as pd
-from histories import save
-from sync import projects, inventory_group, baseline_metadata
-from curves import pull
+from pqn_analysis.histories import save
+from pqn_analysis.sync import projects, inventory_group, baseline_metadata
+from pqn_analysis.curves import pull
 
 def parse_pbs(text):
     seen={}
@@ -34,12 +34,12 @@ def refresh(user):
         if not records:raise ValueError('No matching PBS IDs')
         df=pd.DataFrame(records,columns=['job','pbs'])
         df['utc']=datetime.datetime.now(datetime.timezone.utc).isoformat()
-        save(df,Path('tables/pbs_latest.csv'))
+        save(df,Path('data/records/pbs_latest.csv'))
     for family in projects:
         inventory_group(family)
         if family=='base':baseline_metadata()
         if Path('data/'+family+'_runs.csv').exists():pull(family)
-    from report import inventory,status
+    from pqn_analysis.report import inventory,status
     print(status(inventory()))
     print('Refresh finished. Run All in the notebook to audit and redraw the figures.')
 

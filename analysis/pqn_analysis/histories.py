@@ -8,8 +8,8 @@ project = 'lina-b368-imperial-college-london/pqn_atari10_reproduction'
 host = 'https://api.forge.coreweave.com'
 test = 'test/returned_episode_returns'
 norm = 'test/normalized_returned_episode_returns'
-metadata = Path('tables/metadata.csv')
-metadata.parent.mkdir(exist_ok=True)
+metadata = Path('data/records/metadata.csv')
+metadata.parent.mkdir(parents=True,exist_ok=True)
 
 def connect():
     import wandb
@@ -24,7 +24,7 @@ def save(df,path):
         tmp.unlink(missing_ok=True)
 
 def inventory(refresh=False):
-    base = pd.read_csv('atari10_metadata.csv')
+    base = pd.read_csv('data/records/atari10_metadata.csv')
     if refresh:
         rows = [{**{k:v for k,v in r.config.items() if k in base.columns},
                  'run_id':r.id,'run_name':r.name,'status':r.state}

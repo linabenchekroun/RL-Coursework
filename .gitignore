@@ -9,4 +9,6 @@ wandb/
 *.ckpt
 *.pem
 .netrc
-analysis/tables/pbs_latest.csv
+analysis/data/records/pbs_latest.csv
+
+.venv-*/

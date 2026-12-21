@@ -1,8 +1,21 @@
-# Original PQN reproduction batch
+# Training experiments
 
-[Current main-paper coverage](coverage.md) · [Additional job scripts](extension/) · [Combined tracker](../analysis/tables/all_jobs.csv)
+[Current main-paper coverage](coverage.md) · [Additional comparisons](extension/README.md) · [Combined tracker](../analysis/tables/all_jobs.csv)
 
-The [paper](https://arxiv.org/pdf/2407.04811) defines the tasks. Code is pinned to [47af6d7](https://github.com/mttga/purejaxql/tree/47af6d7b35c89ddfe633aaf7341bdb8964cb7cce). Match row numbers in plan.tsv to PBS receipts in ../analysis/tables/reproduction_jobs.csv. Only a row with a job ID indicates submission. PBS acceptance does not prove a completed run.
+The [analysis notebook](../analysis/PQN_Reproduction.ipynb) uses saved histories. The files here document how the results were produced. Running the submission scripts can allocate GPUs and duplicate existing jobs.
+
+| Experiment | Files |
+|---|---|
+| Original PQN and PPO runs | [PQN settings](plan.tsv), [PQN job](train.pbs), [PPO job](ppo_train.pbs) and [submission records](../analysis/data/records/) |
+| Atari retries | [Diagnostic](amidar15.pbs), [setup](setup_retries.sh), [submission](queue_retries.sh) and [replacement IDs](../analysis/data/records/retries.csv) |
+| Local CPU experiments | [Baird’s counterexample](baird.py) and [classic control](gymnax_runs.py) |
+| Additional comparisons | [Training scripts and job plans](extension/README.md) and [CrossQ adaptation](extension/CROSSQ.md) |
+
+## Original batch
+
+Of the 530 original configurations, 60 are PQN Atari-10 runs at two budgets and 30 are PPO controls. The following five families account for the remaining 440.
+
+The [paper](https://arxiv.org/pdf/2407.04811) defines the tasks. Code is pinned to [47af6d7](https://github.com/mttga/purejaxql/tree/47af6d7b35c89ddfe633aaf7341bdb8964cb7cce). Match row numbers in [the plan](plan.tsv) to [PBS receipts](../analysis/data/records/reproduction_jobs.csv). Only a row with a job ID indicates submission. PBS acceptance does not prove a completed run.
 
 | Code | Paper | Design |
 |---|---|---|
@@ -10,13 +23,13 @@ The [paper](https://arxiv.org/pdf/2407.04811) defines the tasks. Code is pinned 
 | al | Fig. 6c | Atari-10 × 3 seeds × λ in {0, 0.3, 0.9}, 50M steps. Reuse λ=0.65. |
 | an | Fig. 6a | Atari-10 × 3 seeds × {BatchNorm, no hidden normalisation}, 50M steps. Reuse LayerNorm. CrossQ is separate. |
 | cr | Figs. 5b, 6b and Table 4 | Craftax RNN, 1B steps, 10 seeds per combination of three hidden normalisations and two input settings. Table 4 uses batch_norm and input normalisation on. The code implements batch_norm with BatchRenorm. |
-| sm | Figs. 5c, 17 and Table 6 | Nine SMAX maps × 10 seeds, 10M steps each. Exclude 2s3z seed 0, with an existing model and log. Verify that earlier run before aggregating. |
+| sm | Figs. 5c, 17 and Table 6 | Nine SMAX maps × 10 seeds, 10M steps each. The 89 scheduled jobs and one verified archived 2s3z seed cover the full grid. |
 
 Numbered seeds 0–2 and 0–9 follow the paper's counts. Exact original seed numbers are unknown. Training and decay budgets match. The original code rounds down to complete rollouts. No shortened test runs. The batch used RTX6000 for the first ablations and SMAX. Pending Atari and Craftax jobs request L40S. The paper used A40. Execution time is not directly comparable.
 
 Remote outputs go under ~/RL_coursework/PQN/paper_full_v1/run_<row>/ with train.log, Hydra configuration, W&B data and models. The online W&B projects use pqn_repro_ followed by the family code. The source tree and prior experiments remain separate.
 
-## Additional work
+## Cluster records
 
 The [coverage notes](coverage.md) document the local tests, the second round of submissions, and where reconstruction assumptions were necessary. The historical record below concerns the original 530 entries.
 
@@ -24,7 +37,7 @@ The [coverage notes](coverage.md) document the local tests, the second round of 
 
 Do not replay the submission scripts on the existing batch. This directory records the commands and files used on the cluster. They require the original remote PQN checkout at the pinned revision, Imperial PBS and the corresponding training environments. The local PQN directory is an identical source snapshot inside the coursework repository. Its parent Git commit differs from the pinned upstream commit. Do not run the login-node scripts on a local machine.
 
-The [retry ledger](../analysis/tables/retries.csv) matches the cluster receipt file after removing its header. Its SHA-256 digest without the header is b8d6a7f92f71c1097c76ca53faf788c78a11e3c80b3ce497837e8c5488aa3f7a. The original and retry job IDs are distinct. Inspect [the joined tracker](../analysis/tables/tracker.csv).
+The [retry ledger](../analysis/data/records/retries.csv) matches the cluster receipt file after removing its header. Its SHA-256 digest without the header is b8d6a7f92f71c1097c76ca53faf788c78a11e3c80b3ce497837e8c5488aa3f7a. The original and retry job IDs are distinct. Inspect [the joined tracker](../analysis/tables/tracker.csv).
 
 - Row 15 is Amidar, seed 0, λ = 0. The independent diagnostic 264244.pbs-8 requests one L40S and four hours. The original attempt was 203560.pbs-8.
 - After it succeeds, PBS can release the 62 other λ runs and checks 264340 (row 19 without hidden normalisation) and 264341 (row 28 with BatchNorm).
@@ -35,7 +48,7 @@ The [retry ledger](../analysis/tables/retries.csv) matches the cluster receipt f
 
 ## Baseline command pattern
 
-For a new reproduction on an allocated GPU, use a clean output location. Set GAME to a game ID from ../analysis/tables/metadata.csv, SEED to 0, 1 or 2 and STEPS to 50000000 or 100000000. The training and decay budgets must match. Use the upstream Atari environment and run from the pinned PQN source directory. WANDB_MODE=offline allows a local run without uploading to the coursework account. The measured runs used online logging.
+For a new reproduction on an allocated GPU, use a clean output location. Set GAME to a game ID from ../analysis/data/records/metadata.csv, SEED to 0, 1 or 2 and STEPS to 50000000 or 100000000. The training and decay budgets must match. Use the upstream Atari environment and run from the pinned PQN source directory. WANDB_MODE=offline allows a local run without uploading to the coursework account. The measured runs used online logging.
 
 ```bash
 python -u purejaxql/pqn_atari.py +alg=pqn_atari "alg.ENV_NAME=$GAME" \

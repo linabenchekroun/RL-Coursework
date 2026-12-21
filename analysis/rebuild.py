@@ -14,19 +14,14 @@ def main():
     args.add_argument('--kernel-python',default=sys.executable)
     opts=args.parse_args()
     root=Path(__file__).resolve().parent
-    book='Atari10_Results_Analysis.ipynb'
-    inputs=['metadata.csv','ppo_submissions.csv','reproduction_jobs.csv','retries.csv','cx3_20261220.csv','pbs_latest.csv']
+    book='PQN_Reproduction.ipynb'
     with tempfile.TemporaryDirectory() as d:
         tmp=Path(d)
         work=tmp/'analysis'
         (work/'tables').mkdir(parents=True)
-        for name in inputs:
-            src=root/'tables'/name
-            if src.exists(): shutil.copy2(src,work/'tables'/name)
-        for file in [*root.glob('*.py'),root/'atari10_metadata.csv']:
-            shutil.copy2(file,work)
-        for sub in ['analysis/data','experiments/extension','PQN/purejaxql']:
-            shutil.copytree(root.parent/sub,tmp/sub)
+        shutil.copy2(root/'collect.py',work)
+        for sub in ['analysis/pqn_analysis','analysis/data','experiments/extension','PQN/purejaxql']:
+            shutil.copytree(root.parent/sub,tmp/sub,ignore=shutil.ignore_patterns('__pycache__','*.pyc'))
         n=nb.read(root/book,4)
         for cell in n.cells:
             if cell.cell_type=='code':
@@ -41,7 +36,7 @@ def main():
         NotebookClient(n,km=km,timeout=300,record_timing=False).execute(cwd=str(work),cleanup_kc=True)
         nb.validate(n)
         nb.write(n,work/book)
-        files=[p for p in (work/'tables').glob('*.csv') if p.name not in inputs]
+        files=sorted((work/'tables').glob('*.csv'))
         plots=list((work/'figures').glob('*.png'))
         if len(plots)<13 or len(files)<22: raise RuntimeError('Missing outputs')
         for p in plots:
@@ -50,6 +45,11 @@ def main():
             for p in [*files,*plots,*[p.with_suffix('.pdf') for p in plots],work/book]:
                 shutil.copy2(p,root/p.relative_to(work))
         else:
+            for folder,pattern in [('tables','*.csv'),('figures','*.png'),('figures','*.pdf')]:
+                tracked={p.name for p in (root/folder).glob(pattern)}
+                rebuilt={p.name for p in (work/folder).glob(pattern)}
+                if tracked!=rebuilt:
+                    raise RuntimeError(f'{folder} differs from fresh build: {sorted(tracked ^ rebuilt)}')
             check="""import numpy as np,pandas as pd,sys
 from pathlib import Path
 from PIL import Image

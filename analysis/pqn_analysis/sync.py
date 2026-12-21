@@ -4,7 +4,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import requests
 import pandas as pd
-from histories import project, host,save
+from .histories import project, host,save
 entity=project.split('/')[0]
 projects={'base':project.split('/')[1], **{k:'pqn_repro_'+k for k in ['sm','an','al','cr','a57']}}
 def query(q,variables=None):
@@ -51,7 +51,7 @@ if __name__=='__main__':
 
 def baseline_metadata():
     """Read actual W&B configurations for new runs. Keep only relative save paths."""
-    previous=pd.read_csv('tables/metadata.csv')
+    previous=pd.read_csv('data/records/metadata.csv')
     new=pd.read_csv('data/base_runs.csv')
     records=[]
     for r in new.itertuples():
@@ -62,5 +62,5 @@ def baseline_metadata():
         records.append(dict(c,run_id=r.run_id,run_name=node['displayName'],status=r.state))
     if records:previous=pd.concat([previous,pd.DataFrame(records)],ignore_index=True)
     previous['status']=previous.run_id.map(new.set_index('run_id').state).fillna(previous.status)
-    save(previous,Path('tables/metadata.csv'))
+    save(previous,Path('data/records/metadata.csv'))
 if __name__=='__main__':baseline_metadata()

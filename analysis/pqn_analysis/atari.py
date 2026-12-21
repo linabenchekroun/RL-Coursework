@@ -1,4 +1,4 @@
-from histories import raw, test, norm, save, pd, hashlib, Path
+from .histories import raw, test, norm, save, pd, hashlib, Path
 from importlib.metadata import version
 import numpy as np
 import matplotlib.pyplot as plt
@@ -11,6 +11,7 @@ refs = dict(Amidar=(5.8,1719.5,5.77,.0825), Bowling=(23.1,160.7,23.11,.0559),
     DoubleDunk=(-18.6,-16.4,-18.55,.0852), NameThisGame=(2292.3,8049,2292.35,.1287),
     Phoenix=(761.4,7242.6,761.4,.1643), Qbert=(163.9,13455,163.88,.0592))
 tables = Path('tables')
+tables.mkdir(exist_ok=True)
 figures = Path('figures')
 figures.mkdir(exist_ok=True)
 budgets = (50000000,100000000)
@@ -177,7 +178,7 @@ def load_ppo(by_game=False):
     """Validate the original CleanRL return lines and select exact shared frames."""
     import gzip
     import re
-    meta = pd.read_csv(tables/'ppo_submissions.csv')
+    meta = pd.read_csv(Path('data/records/ppo_submissions.csv'))
     expected = {(r.game,r.seed):r.job_id for r in meta.itertuples()}
     keys = {(g+'-v5',s) for g in refs for s in range(3)}
     if set(expected)!=keys or len(meta)!=30 or len(set(expected.values()))!=30:

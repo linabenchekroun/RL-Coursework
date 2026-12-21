@@ -1,7 +1,7 @@
 """Cache logged values. Require a complete update grid before analysing a curve."""
-from sync import query, entity, projects, Path, pd, json, ThreadPoolExecutor, save
+from .sync import query, entity, projects, Path, pd, json, ThreadPoolExecutor, save
 import numpy as np
-from histories import test,norm
+from .histories import test,norm
 import hashlib
 win='test/returned_won_episode'
 def get(family,rid,keys,n):

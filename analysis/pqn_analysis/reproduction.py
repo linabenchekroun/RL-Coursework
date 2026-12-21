@@ -4,9 +4,9 @@ import hashlib, json
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
-from analysis import export, tables, refs, raw, test
-from histories import save
-from report import paper_scores, palette
+from .atari import export, tables, refs, raw, test
+from .histories import save
+from .report import paper_scores, palette
 
 def verify(ok, message):
     if not ok:
@@ -32,8 +32,8 @@ def scheduler(plan):
     detail['depends_on']=detail.gate.map(ids)
     verify((detail.depends_on.isna()==detail.gate.eq('-')).all(),'Unknown dependency')
     verify(all((r.gate=='-' or ids[r.gate]!=r.job) for r in detail.itertuples()),'Self dependency')
-    current=Path('tables/pbs_latest.csv')
-    states=pd.read_csv(current if current.exists() else 'data/cx3_live.csv')
+    current=Path('data/records/pbs_latest.csv')
+    states=pd.read_csv(current if current.exists() else 'data/records/cx3_live.csv')
     verify(states.job.is_unique,'Duplicate PBS state')
     jobs=plan.retry_pbs_id.fillna(plan.pbs_id)
     verify(set(jobs.dropna()).isdisjoint(detail.job),'Duplicate ID between batches')

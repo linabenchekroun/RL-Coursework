@@ -5,7 +5,7 @@ import json
 import numpy as np
 import pandas as pd
 
-EXT=Path(__file__).resolve().parents[1]/'experiments'/'extension'
+EXT=Path(__file__).resolve().parents[2]/'experiments'/'extension'
 LABEL='CrossQ-style'
 
 

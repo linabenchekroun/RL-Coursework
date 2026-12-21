@@ -18,7 +18,7 @@ Run the following from the coursework repository root. Use the PQN environment f
 
 ```bash
 python experiments/extension/test_crossq.py
-python analysis/test_crossq_results.py
+python -m unittest discover -s analysis -p test_crossq_results.py
 ```
 
 The first test uses synthetic frames to check the full training shapes, the terminal mask and stopped target gradient, the renormalisation boundary and a compiled optimiser update. The second test uses temporary records to check seed completeness and reject incompatible methods. No synthetic records are counted in the reported results. Actual GPU completion, memory usage, wall time and scores must be checked separately.

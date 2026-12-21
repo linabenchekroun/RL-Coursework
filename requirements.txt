@@ -7,3 +7,5 @@ ipython==9.19.1
 Pillow==13.0.0
 wandb==0.31.3
 requests==2.34.2
+nbformat==5.10.4
+nbclient==0.10.2

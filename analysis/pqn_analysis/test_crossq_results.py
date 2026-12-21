@@ -6,7 +6,7 @@ import tempfile
 import unittest
 import pandas as pd
 import numpy as np
-from crossq_results import EXT,receipt,curves
+from .crossq_results import EXT,receipt,curves
 
 class HistoryTests(unittest.TestCase):
     def test_completeness_and_provenance(self):

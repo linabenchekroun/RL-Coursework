@@ -50,7 +50,7 @@ def audit(path,row):
             with np.load(f,allow_pickle=False) as d:
                 np.testing.assert_array_equal(np.atleast_2d(d['env_step']),np.tile(steps,(row.seeds,1)))
                 if row.family=='joint':
-                    from crossq_results import validate
+                    from pqn_analysis.crossq_results import validate
                     validate(row,info,d)
                 key='returned_episode_returns' if row.family in ('mlp','replay') else 'test/returned_episode_returns'
                 v=np.atleast_2d(d[key])
