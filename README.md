@@ -23,18 +23,18 @@ Each method ran on ten games with three seeds per game. One Atari environment st
 
 [Figures 4–6, panel by panel](experiments/coverage.md) · [Job IDs and dependencies](analysis/tables/all_jobs.csv) · [Original batch](analysis/tables/tracker.csv)
 
-**Imperial CX3 at 19:24 UTC on 20 December 2026** — 170 finished, 3 running, 287 queued and 334 waiting for successful prerequisites. This includes 530 original entries and 264 additional jobs. Some additional jobs contain several independent seeds. Retries replace a failed attempt in the count. Local CPU results are separate.
+**Imperial CX3 on 21 December 2026 at 10:52 UTC (14:52 Dubai)** — 210 finished, 0 running, 250 queued and 334 waiting for prerequisites. The 794 entries include 530 original configurations and 264 additional jobs, some with multiple seeds. Retries count once. The archived SMAX seed and local CPU results are separate.
 
 | Main comparison | What is available now |
 |---|---|
 | 4 · Atari | [Atari-10](analysis/figures/50M_steps_estimate.png) has all 60 runs. [Atari-57](analysis/tables/table9.csv) has 4 of 171 runs. GPU timing comparisons await the DQN controls. |
 | 5a · Stability | [Baird’s counterexample](analysis/figures/figure7a_baird.png) has all 50 local runs. The unnormalised values drifted further. We did not recover the paper’s loss magnitude. |
-| 5b–e · Craftax and multi-agent tasks | [Preliminary SMAX IQM](analysis/figures/figure5c_smax_partial.png) is 88.92% using five common seeds across nine maps. There are 50 valid PQN map–seed pairs including the archived 2s3z run. Craftax, SMAX comparators, Overcooked and Hanabi have submitted jobs. |
+| 5b–e · Craftax and multi-agent tasks | [SMAX PQN-VDN](analysis/figures/figure5c_smax.png) covers all 90 map–seed pairs. The final interquartile mean win rate was **88.43%** (95% bootstrap interval 85.40–90.82%). The SMAX comparison methods, Craftax, Overcooked and Hanabi are pending. |
 | 6 · Ablations | [Normalisation](analysis/figures/figure6a_partial.png) has 30 of 60 original alternatives. [λ](analysis/figures/figure6c_partial.png) has 27 of 90. The [CrossQ-style Atari adaptation](experiments/extension/CROSSQ.md), Craftax input normalisation and replay, and MinAtar parallelism have submitted jobs. |
 
 **How much does evaluation matter?** The [independent recalculation](analysis/tables/atari10_sensitivity.csv) matches all 12,207 shared frames per seed. Switching PQN from greedy evaluation to its recorded training returns changes its score from 174.28 to 155.82, compared with 152.97 for PPO. Aggregation differs, and only three seeds are available.
 
-The original 93 failed Atari attempts have [replacement job IDs](analysis/tables/retries.csv). The first L40S retry remains queued. PBS acceptance does not demonstrate that the fix works. The [coverage notes](experiments/coverage.md) explain timing, hardware, missing comparisons and reconstructed settings.
+All 93 failed Atari attempts have [replacement job IDs](analysis/tables/retries.csv). The first retry is queued for an L40S GPU. The other 92 depend on earlier retries succeeding. The fix still needs a successful GPU run. The [coverage notes](experiments/coverage.md) explain timing, hardware, missing comparisons and reconstructed settings.
 
 ## Reproduce the figures
 

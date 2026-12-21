@@ -12,9 +12,9 @@ The main paper’s comparisons are the priority. See the [coverage notes](../../
 
 ## Figure 5c · SMAX
 
-**Preliminary.** The same five seed indices on each of nine maps give a balanced PQN-VDN estimate. The band resamples seeds within each map. The other algorithms are still pending. [PDF](figure5c_smax_partial.pdf)
+**PQN-VDN complete.** The win-rate IQM reached 88.43% at the last fresh evaluation. The shaded band shows a pointwise 95% bootstrap interval across ten seeds within each of nine maps. QMIX, VDN and MAPPO are pending. [PDF](figure5c_smax.pdf) · [Values](../tables/smax_iqm.csv)
 
-![SMAX preliminary win rate](figure5c_smax_partial.png)
+![PQN-VDN win-rate IQM over 90 SMAX map and seed combinations](figure5c_smax.png)
 
 ## 1. Atari-10 · PQN and PPO
 
@@ -42,7 +42,7 @@ The main paper’s comparisons are the priority. See the [coverage notes](../../
 
 ## 5. SMAX · win rates
 
-**Partial · Figure 17.** Thin lines are seeds and dark lines are means over the available seeds. The labels show coverage out of ten. Results include the archived 2s3z seed. [PDF](figure17_smax.pdf)
+**Figure 17 · PQN-VDN.** Each dark line averages ten seeds. Thin lines show individual runs. The 2s3z panel includes archived seed 0. [PDF](figure17_smax.pdf) · [Map results](../tables/smax_win_rates.csv)
 
 ![Win rates across nine SMAX maps](figure17_smax.png)
 
