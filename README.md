@@ -35,7 +35,7 @@ All **75 runs** passed validation on Imperial CX3. Each game used five paired se
 
 [Figure PDF](experiments/pilot/robustness/persistence.pdf) · [75 run summaries](experiments/pilot/robustness/runs.csv) · [Sensitivity analysis](experiments/pilot/robustness/sensitivity.csv) · [Methods and data](experiments/pilot/robustness/README.md)
 
-The [duration follow-up](experiments/duration/README.md) compares two additional power laws and a fixed duration on Freeway and Frostbite. These two games were selected after reviewing the five-game results. The [original pilot](experiments/pilot/ATARI.md) included coordinated exploration and a combined policy. Those exploratory conditions are outside the main comparison.
+The [duration follow-up](experiments/duration/README.md) compares two additional power laws and a fixed duration on Freeway and Frostbite. The [30 additional runs](experiments/duration/jobs.csv) were submitted on 29 December 2026. These two games were selected after reviewing the five-game results. The [original pilot](experiments/pilot/ATARI.md) included coordinated exploration and a combined policy. Those exploratory conditions are outside the main comparison.
 
 ## Source paper reproduction
 

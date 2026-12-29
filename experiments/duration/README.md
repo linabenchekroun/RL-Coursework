@@ -2,6 +2,10 @@
 
 **Exploratory follow-up.** The initial five-game results informed the choice of Freeway and Frostbite. Repetition led the redraw control on Freeway and trailed it on Frostbite. These are contrasting case studies. They cannot establish a causal effect of reward sparsity or a universally optimal duration.
 
+## Launch record
+
+[Ten verified PBS submissions](jobs.csv) on 29 December 2026 cover 30 runs from commit 9ad139b. At submission, Frostbite and Freeway seed 3 were queued. Seeds 4–7 depend on successful validation of seed 3 in their respective game. These receipts record submission, not completion. Histories are stored on Imperial CX3 under `~/RL_coursework/exploration_duration_v1/GAME_sSEED/results/LAW/`. The existing 75 runs and their estimates remain unchanged.
+
 ## Comparison
 
 | Condition | Duration law in training decisions | Expected length before interruption |
