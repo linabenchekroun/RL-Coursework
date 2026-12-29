@@ -2,7 +2,7 @@
 
 [Results notebook](../analysis/PQN_Reproduction.ipynb) · [All job IDs](../analysis/tables/all_jobs.csv) · [Figure gallery](../analysis/figures/README.md) · [Gallici et al., ICLR 2025](https://arxiv.org/pdf/2407.04811)
 
-[Figure 4a](../analysis/figures/50M_steps_estimate.pdf) establishes the baseline for the [proposed exploration study](exploration.md). Figure 6e motivates a check on parallelism. The additional panels below document the broader reproduction effort. They do not measure the effects of persistence or coordination. Figures 1–3 and Table 1 describe the method and require no additional training here.
+[Figure 4a](../analysis/figures/50M_steps_estimate.pdf) establishes the baseline for the [five-game exploration study](exploration.md). Figure 6e motivates a check on parallelism. The additional panels below document the broader reproduction effort. They do not measure the effects of persistence or coordination. Figures 1–3 and Table 1 describe the method and require no additional training here.
 
 ## What the evidence supports
 
@@ -10,7 +10,7 @@
 |---|---|
 | 4a · Atari-10 | All 60 runs complete. Three seeds per algorithm and game. PQN 174.28 ± 17.10, PPO 152.97 ± 26.88 at the last shared frame. The [sensitivity check](../analysis/tables/atari10_sensitivity.csv) recalculates the curves from raw records. The gap falls to 2.86 points using training returns on both sides. The two implementations still aggregate episodes differently. |
 | 4b–c · Atari-57 | 4 of 171 PQN histories at 400M frames. Median and score profile require three seeds on every game. [Table 9](../analysis/tables/table9.csv) separates observed scores from published comparisons. |
-| 4d · Speed | PQN runtime is recorded. Separate CleanRL DQN and PQN Pong jobs target 10M steps, or 40M frames. The paper estimates DQN time. Extrapolating Pong throughput to all games would be an estimate with hardware and game dependence. No speedup is claimed. |
+| 4d · Speed | PQN runtime is recorded. All three PQN Pong jobs finished at 9,998,336 steps. The three DQN Pong jobs are outstanding. The paper estimates DQN time. Extrapolating Pong throughput to all games would be an estimate with hardware and game dependence. No speedup is claimed. |
 | 5a · Baird | [Five conditions](../analysis/figures/figure7a_baird.png), ten shared keys each, 5,000 transitions. The unnormalised conditions had larger value drift. The paper's extreme loss magnitude was not recovered. The benchmark is continuing. One transition per plotted step, ReLU, initialisation, RAdam step size 0.05, output-weight penalties 0.001 and 0.01, and the two loss diagnostics are explicit reconstruction choices. See [the cited exercise](https://github.com/vojtamolda/reinforcement-learning-an-introduction/blob/main/chapter11/exercise11-03.ipynb) and [our script](baird.py). |
 | 5b · Craftax | PQN-RNN with Table 4 settings is part of 6b. Ten PPO-RNN controls submitted at 1B steps. Percentage of maximum requires a verified denominator. |
 | 5c · SMAX | The [PQN-VDN curve](../analysis/figures/figure5c_smax.png) includes 89 scheduled runs and the archived 2s3z seed 0, covering nine maps with ten seeds each. At 9,830,400 steps the [win-rate IQM](../analysis/tables/smax_iqm.csv) was 88.43% (pointwise 95% bootstrap interval 85.40–90.82%). QMIX, VDN and MAPPO are pending. MAPPO logs training win rate. PQN-VDN, VDN and QMIX report evaluation win rate. |
@@ -25,7 +25,7 @@
 
 ## Appendix evidence
 
-The notebook includes the shared Baird experiment, CPU learning curves for classic control, checks on Table 3 and Table 9, per-game Atari and SMAX histories and seed plots. Figures 8–11 provide DQN timing and MinAtar controls. Figure 15's high-exploration jobs were already submitted before the scope narrowed. The schedule assumes linear decay from 1.0 to 0.7 over the full budget. Appendix-only DeepSea, Dopamine and extra layout experiments have no submissions. The Figure 13 reconstruction uses the published Table 9 values. It is a calculation check, not independent Rainbow training.
+The notebook includes the shared Baird experiment, CPU learning curves for classic control, checks on Table 3 and Table 9, per-game Atari and SMAX histories and seed plots. [Figure 8](../analysis/figures/figure8_cx3.pdf) also covers two PQN GPU batches and 19 DQN processes. The CartPole retry is pending. The ten-seed batch timer and single-process timers have different scopes. [Figure 11](../analysis/figures/figure11_pong.pdf) shows the three PQN Pong trajectories. All crossed 20, with no greedy crossing within four minutes. The DQN Pong and MinAtar controls remain pending. Figure 15's high-exploration jobs were already submitted before the scope narrowed. The schedule assumes linear decay from 1.0 to 0.7 over the full budget. Appendix-only DeepSea, Dopamine and extra layout experiments have no submissions. The Figure 13 reconstruction uses the published Table 9 values. It is a calculation check, not independent Rainbow training.
 
 ## Reproduction files
 

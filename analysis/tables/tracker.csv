@@ -63,7 +63,7 @@ row,family,task,seed,steps,norm,input_norm,lambda,pbs_id,state,evidence,retry_pb
 62,al,Riverraid-v5,0,50000000,layer_norm,default,0.9,203608.pbs-8,held,CUDNN_STATUS_INTERNAL_ERROR,264370.pbs-8,264244.pbs-8,Atari · λ,
 63,an,Riverraid-v5,0,50000000,batch_norm,default,0.65,203609.pbs-8,finished,checkpoint + W&B family count,,,Atari · norm,alkvbpzq
 64,an,Riverraid-v5,0,50000000,none,default,0.65,203610.pbs-8,held,CUDNN_STATUS_INTERNAL_ERROR,264371.pbs-8,264340.pbs-8,Atari · norm,
-65,a57,Alien-v5,0,100000000,layer_norm,default,0.65,203611.pbs-8,queued,PBS,,,Atari · other 47,
+65,a57,Alien-v5,0,100000000,layer_norm,default,0.65,203611.pbs-8,queued,PBS,282176.pbs-8,,Atari · other 47,
 66,a57,Assault-v5,0,100000000,layer_norm,default,0.65,203612.pbs-8,queued,PBS,,,Atari · other 47,
 67,a57,Asterix-v5,0,100000000,layer_norm,default,0.65,203613.pbs-8,queued,PBS,,,Atari · other 47,
 68,a57,Asteroids-v5,0,100000000,layer_norm,default,0.65,203614.pbs-8,queued,PBS,,,Atari · other 47,

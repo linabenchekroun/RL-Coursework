@@ -1,35 +1,45 @@
-# Temporal and coordinated exploration in Parallelised Q-Networks
+# Temporally extended exploration in Parallelised Q-Networks
 
 Imperial College London · Reinforcement Learning for Bioengineers (BIOE70077)
 
-[Study design](experiments/exploration.md) · [Results notebook](analysis/PQN_Reproduction.ipynb) · [Figure gallery](analysis/figures/README.md) · [Numerical results](analysis/tables/README.md) · [Paper coverage](experiments/coverage.md)
+[Study design](experiments/exploration.md) · [Results notebook](analysis/PQN_Reproduction.ipynb) · [Paired estimates](experiments/pilot/robustness/paired.csv) · [Duration study](experiments/duration/README.md) · [Reproduction audit](experiments/coverage.md)
 
-## Research objective
+## Research question
 
-The study examines how two changes to exploration affect the sample efficiency and final performance of Parallelised Q-Networks (PQN) on Atari. The first extends exploratory actions over time. The second coordinates action selection across parallel environments. We will measure the computational cost of each change using training time and throughput.
+Does repeating an exploratory action improve PQN's learning performance when the policies target the same proportion of exploratory decisions?
 
-**Current status.** All 30 PQN baseline runs on Atari-10 are complete. The three exploration variants have yet to be implemented or evaluated. The results below concern the reproduction of [Gallici et al. (ICLR 2025), *Simplifying Deep Temporal Difference Learning*](https://arxiv.org/pdf/2407.04811).
+[Gallici et al. (2025)](https://arxiv.org/abs/2407.04811) identified exploration as a limitation of PQN on Atari. This study adapts [Dabney et al.'s εz-greedy policy](https://arxiv.org/abs/2006.01782) to the original PQN learner. The design separates the effect of repeating an action from the effect of grouping exploratory decisions in time.
 
-## Method and experimental design
+| Policy | Selection during exploration |
+|---|---|
+| E0 · Standard PQN | Sample a uniform action for one decision. |
+| E1 · Repeat | Retain a uniform action for a sampled duration. |
+| E4 · Redraw | Use the same duration law as E1 and sample a fresh uniform action at every decision. |
 
-The [original Atari implementation](PQN/purejaxql/pqn_atari.py) collects 32 transitions from each of 128 parallel training environments per rollout. PQN uses LayerNorm and learns from the current rollout without experience replay or a separate target network. It computes λ-return targets once per rollout, then updates the network using shuffled minibatches.
+## Five-game results
 
-The baseline ε-greedy policy samples independently across time and environments. Independent decisions can interrupt sustained exploration. Simultaneous random draws can also produce an uneven distribution of actions across environments. The proposed 2 × 2 factorial design tests each mechanism separately and estimates their interaction.
+All **75 runs** passed validation on Imperial CX3. Each game used five paired seeds (3–7), 4,997,120 training decisions per policy and seed, and eight greedy evaluation environments. The table reports time-averaged human-normalised scores. Differences are in percentage points and SD refers to the five paired differences.
 
-| Condition | Duration of an exploratory action | Action selection at initiation |
-|---|---|---|
-| E0 · Original PQN | One decision | Independent uniform draws |
-| E1 · Temporal persistence | Random duration | Independent uniform draws |
-| E2 · Coordination | One decision | Balanced across environments |
-| E3 · Combined | Random duration | Balanced across environments |
+| Game | Standard | Repeat | Redraw | Repeat − standard, mean ± SD |
+|---|---:|---:|---:|---:|
+| Amidar | 8.46 | 9.57 | 8.09 | +1.12 ± 2.43 |
+| Qbert | 14.84 | 15.14 | 16.69 | +0.29 ± 1.78 |
+| Frostbite | 14.31 | 16.69 | 23.40 | +2.38 ± 9.19 |
+| Freeway | 22.16 | 61.35 | 40.79 | +39.20 ± 20.34 |
+| Venture | 0.25 | 0.10 | 0.33 | −0.15 ± 0.24 |
+| Equal-game mean | 12.00 | 20.57 | 17.86 | +8.57 |
 
-**Temporal persistence** adapts [Dabney et al.’s εz-greedy policy](https://openreview.net/pdf?id=ONBPHFZ7zG4). The proposed pilot samples durations from a truncated power law with exponent μ = 2 over 1–100 decisions. Each environment maintains its own counter across rollouts and resets it at episode boundaries.
+![Paired effects of repeating actions and Freeway learning curves](experiments/pilot/robustness/persistence.png)
 
-**Coordination** assigns actions in randomly shuffled blocks to environments initiating exploration at the same step. Each action has equal marginal probability for each participating environment. Ongoing exploratory sequences continue uninterrupted.
+**Freeway drives most of the mean improvement.** E1 exceeded E0 in 14 of 25 pairs and E4 in 13. Excluding Freeway reduces E1's mean advantage over E0 to 0.91 points and reverses its comparison with E4 from +2.71 to −1.75 points. All methods scored close to zero on Venture. The evidence for repetition depends on the game.
 
-**Controls.** Persistence can increase the fraction of decisions spent exploring (ρ) at a fixed initiation probability (ε). The [protocol](experiments/exploration.md) specifies how to calibrate ε and measure ρ. The network, optimiser, λ-return update, training budget and greedy evaluation policy remain fixed across conditions.
+[Figure PDF](experiments/pilot/robustness/persistence.pdf) · [75 run summaries](experiments/pilot/robustness/runs.csv) · [Sensitivity analysis](experiments/pilot/robustness/sensitivity.csv) · [Methods and data](experiments/pilot/robustness/README.md)
 
-**Primary hypothesis.** E3 will achieve a larger area under the human-normalised greedy return curve than E0 over the same number of environment steps. Secondary outcomes include final return, action diversity, observation coverage and computational cost.
+The [duration follow-up](experiments/duration/README.md) compares two additional power laws and a fixed duration on Freeway and Frostbite. These two games were selected after reviewing the five-game results. The [original pilot](experiments/pilot/ATARI.md) included coordinated exploration and a combined policy. Those exploratory conditions are outside the main comparison.
+
+## Source paper reproduction
+
+The following results concern the separate reproduction of *Simplifying Deep Temporal Difference Learning*. The [figure gallery](analysis/figures/README.md) and [coverage audit](experiments/coverage.md) distinguish completed panels from partial results.
 
 ## Figure 4 · Atari performance and computational cost
 
@@ -90,16 +100,26 @@ The [per-game results](analysis/tables/atari_endpoints.csv) cover 30 of 60 addit
 
 The [MinAtar experiment](experiments/extension/extra.tsv) varies the number of parallel environments. Results are pending. The exploration study holds this number at 128 to isolate the effect of action selection.
 
+## Supporting measurements on CX3
+
+### Figure 8 · Classic control
+
+[Learning curves and elapsed times](analysis/figures/figure8_cx3.pdf) cover ten PQN seeds per task, ten DQN seeds for Acrobot and nine for CartPole. On the L40S, PQN trained ten seeds together in 18.45 s for CartPole and 22.90 s for Acrobot. DQN averaged 203.54 s and 251.21 s per single-seed process. The [timing scopes](analysis/tables/figure8_summary.csv) differ in seed batching and process startup, precluding a direct estimate of the paper’s speedup.
+
+### Figure 11 · Atari Pong
+
+All three PQN seeds reached a greedy score of at least 20. [First crossings](analysis/tables/figure11_pong.csv) occurred at 7.61, 4.92 and 10.12 minutes, including compilation. None reached 20 within the paper’s four-minute reference. The final mean was 20.42 ± 0.80 (sample SD). [Pong curves](analysis/figures/figure11_pong.pdf) cover PQN only. DQN Pong is pending.
+
 ## Scope and limitations
 
-The [reproduction audit](experiments/coverage.md) documents incomplete comparisons, including the [CrossQ adaptation](experiments/extension/CROSSQ.md), and deviations from the published methods. The Figure 15 experiments vary the ε schedule independently of the proposed E1–E3 study.
+The [reproduction audit](experiments/coverage.md) documents incomplete comparisons, including the [CrossQ adaptation](experiments/extension/CROSSQ.md), and deviations from the published methods. The Figure 15 experiments vary the ε schedule independently of the five-game persistence study.
 
 The [figure gallery](analysis/figures/README.md) includes individual Atari runs, SMAX maps and [classic control results](analysis/tables/figure8_pqn.csv). [Figure 13](analysis/figures/figure13_reference.pdf) recalculates published scores from Table 9.
 
 <details>
-<summary>Imperial CX3 job records · 21 December 2026, 10:52 UTC</summary>
+<summary>Imperial CX3 job records · 23 December 2026, 10:09 UTC</summary>
 
-The [job ledger](analysis/tables/all_jobs.csv) records 210 completed, 250 queued and 334 held entries. The [93 retries](analysis/data/records/retries.csv) replace failed attempts. Some jobs contain multiple seeds. The ledger excludes local CPU runs and the archived SMAX seed.
+The [job ledger](analysis/tables/all_jobs.csv) records 234 completed, 246 queued and 314 held entries. Each of the [93 original retries](analysis/data/records/retries.csv) and the [CartPole seed 6 replacement](experiments/extension/timing_retries.tsv) counts once under its latest job ID. Some jobs contain multiple seeds. The ledger excludes local CPU runs and the archived SMAX seed.
 
 </details>
 
@@ -111,10 +131,11 @@ From the repository root, run the following commands in a fresh Python 3.11 envi
 
 ```bash
 python -m pip install -r requirements.txt
+python experiments/pilot/robustness/analyse.py
 python analysis/rebuild.py
 ```
 
-The script executes the notebook in a temporary directory and verifies the figures and tables against the saved outputs. It requires no GPU, cluster access or Weights & Biases (W&B) account. The [analysis guide](analysis/README.md) describes interactive use and optional data updates.
+The first command regenerates the study figure and tables. The second executes the notebook in a temporary directory and verifies the figures and tables against the saved outputs. It requires no GPU, cluster access or Weights & Biases (W&B) account. The [analysis guide](analysis/README.md) describes interactive use and optional data updates.
 
 ### Atari baseline training
 
@@ -147,7 +168,7 @@ The example uses offline logging. The original experiments used W&B online.
 
 The Atari-10 estimator follows [Aitchison et al. (2023)](https://proceedings.mlr.press/v202/aitchison23a/aitchison23a.pdf). The PPO comparison uses [CleanRL at fe8d8a0](https://github.com/vwxyzjn/cleanrl/blob/fe8d8a03c41a7ef5b523e2e354bd01c363e786bb/cleanrl/ppo_atari_envpool_xla_jax.py). The published columns in [Table 9](analysis/data/table9_paper.csv) are from [Gallici et al., page 44](https://arxiv.org/pdf/2407.04811#page=44).
 
-The [training notes](experiments/coverage.md) list additional source revisions. The [CrossQ adaptation](experiments/extension/CROSSQ.md) includes the [MIT licence](experiments/extension/CROSSQ_LICENSE). The exploration proposal builds on [Dabney, Ostrovski and Barreto, *Temporally-Extended ε-Greedy Exploration* (ICLR 2021)](https://openreview.net/pdf?id=ONBPHFZ7zG4).
+The [training notes](experiments/coverage.md) list additional source revisions. The [CrossQ adaptation](experiments/extension/CROSSQ.md) includes the [MIT licence](experiments/extension/CROSSQ_LICENSE). The exploration study builds on [Dabney, Ostrovski and Barreto, *Temporally-Extended ε-Greedy Exploration* (ICLR 2021)](https://openreview.net/pdf?id=ONBPHFZ7zG4).
 
 ## Acknowledgements
 

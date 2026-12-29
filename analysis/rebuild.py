@@ -20,7 +20,7 @@ def main():
         work=tmp/'analysis'
         (work/'tables').mkdir(parents=True)
         shutil.copy2(root/'collect.py',work)
-        for sub in ['analysis/pqn_analysis','analysis/data','experiments/extension','PQN/purejaxql']:
+        for sub in ['analysis/pqn_analysis','analysis/data','experiments/pilot/robustness','experiments/extension','PQN/purejaxql']:
             shutil.copytree(root.parent/sub,tmp/sub,ignore=shutil.ignore_patterns('__pycache__','*.pyc'))
         n=nb.read(root/book,4)
         for cell in n.cells:

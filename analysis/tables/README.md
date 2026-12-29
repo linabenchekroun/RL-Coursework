@@ -1,5 +1,7 @@
 # Numerical results
 
+[Five-game paired estimates](../../experiments/pilot/robustness/paired.csv) · [Sensitivity](../../experiments/pilot/robustness/sensitivity.csv)
+
 [Notebook](../PQN_Reproduction.ipynb) · [Figure gallery](../figures/README.md) · [Inputs and job records](../data/README.md)
 
 The notebook generates these CSV files. Missing scores indicate insufficient evidence. SD is the sample standard deviation across seeds. The SMAX aggregate uses a pointwise bootstrap interval.
@@ -14,7 +16,8 @@ The notebook generates these CSV files. Missing scores indicate insufficient evi
 | Figures 5a and 7a | [Baird stability diagnostics](baird.csv) |
 | Figures 5c and 17 | [SMAX interquartile mean and interval](smax_iqm.csv) and [map summaries](smax_win_rates.csv) |
 | Figures 6a, 6c and 14 | [Atari endpoints by condition](atari_endpoints.csv) and [PQN returns by budget](final_returns.csv) |
-| Figure 8 | [Classic control curves](figure8_pqn.csv) |
+| Figure 8 | [CPU evaluation](figure8_pqn.csv) · [L40S results](figure8_summary.csv) · [Timing and greedy endpoints](figure8_seeds.csv) · [Training returns by bin](figure8_bins.csv). A PQN job’s elapsed time repeats on all ten seed rows. Count each job once for timing. |
+| Figure 11 | [Pong first crossings and final scores](figure11_pong.csv) · [Full callback histories](figure11_curves.csv). Seconds start before compilation. |
 | Figure 13 | [Published score ratios](figure13_reference.csv) and [Table 3 recalculation](table3_reference_check.csv). Both use published reference data. |
 
 ## Job status and validation

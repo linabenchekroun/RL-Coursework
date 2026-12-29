@@ -71,6 +71,14 @@ def audit(path,row):
 def collect(user,socket=None):
     if not re.fullmatch('[a-zA-Z0-9_-]+',user):raise ValueError('Invalid user')
     schedule=pd.read_csv(HERE/'tables/all_jobs.csv').dropna(subset=['tag'])
+    # A replacement has its own directory and receipt. Keep its original job in the ledger.
+    retries=pd.read_csv(HERE.parent/'experiments/extension/timing_retries.tsv',sep='\t',
+                        names='tag previous replacement directory submitted_utc reason'.split())
+    for r in retries.itertuples():
+        check(re.fullmatch(r'[a-zA-Z0-9_-]+',r.directory) and re.fullmatch(r'[a-zA-Z0-9_-]+',r.tag),r.tag)
+        selected=schedule.tag.eq(r.tag)
+        check(selected.sum()==1 and schedule.loc[selected,'job'].iat[0] in (r.previous,r.replacement),r.tag)
+        schedule.loc[selected,'job']=r.replacement
     lookup={r.tag:r for r in schedule.itertuples()}
     ssh=['ssh','-o','StrictHostKeyChecking=yes']
     if socket:ssh+=['-S',socket,'-o','BatchMode=yes']
@@ -88,6 +96,16 @@ def collect(user,socket=None):
                         import shutil
                         shutil.copyfileobj(stream.extractfile(member),f)
             check(remote.wait()==0,'SSH')
+        # Only a finished retry can be collected. Keep the failed source log on CX3.
+        for r in retries.itertuples():
+            target=temp/r.tag
+            check(not target.exists(),r.tag)
+            cmd=f'cd "$HOME/RL_coursework/paper_v2/{r.directory}/results" && if test -f "{r.tag}/complete"; then cat "{r.tag}/train.log"; fi'
+            log=subprocess.check_output(ssh[:-1]+[cmd])
+            if log:
+                target.mkdir()
+                (target/'complete').touch()
+                (target/'train.log').write_bytes(log)
         for path in temp.iterdir():
             audit(path,lookup[path.name])
             dest=HERE/'data/extension'/path.name

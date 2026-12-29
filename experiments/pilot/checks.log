@@ -1,0 +1,13 @@
+test_balance (__main__.Checks.test_balance) ... ok
+test_duration (__main__.Checks.test_duration) ... ok
+test_learner (__main__.Checks.test_learner) ... Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+ok
+test_original_and_test_lanes (__main__.Checks.test_original_and_test_lanes) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 35.099s
+
+OK

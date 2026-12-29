@@ -1,0 +1,40 @@
+task,method,tag,job,seed_index,last_observation_step,greedy_step,greedy_return,timing_scope,seconds,episodes
+CartPole-v1,PQN,classic_CartPole-v1_0_32,264758.pbs-8,0,499712,491520.0,500.0,ten seeds in one batch,18.45419093900273,
+CartPole-v1,PQN,classic_CartPole-v1_0_32,264758.pbs-8,1,499712,491520.0,500.0,ten seeds in one batch,18.45419093900273,
+CartPole-v1,PQN,classic_CartPole-v1_0_32,264758.pbs-8,2,499712,491520.0,500.0,ten seeds in one batch,18.45419093900273,
+CartPole-v1,PQN,classic_CartPole-v1_0_32,264758.pbs-8,3,499712,491520.0,500.0,ten seeds in one batch,18.45419093900273,
+CartPole-v1,PQN,classic_CartPole-v1_0_32,264758.pbs-8,4,499712,491520.0,500.0,ten seeds in one batch,18.45419093900273,
+CartPole-v1,PQN,classic_CartPole-v1_0_32,264758.pbs-8,5,499712,491520.0,500.0,ten seeds in one batch,18.45419093900273,
+CartPole-v1,PQN,classic_CartPole-v1_0_32,264758.pbs-8,6,499712,491520.0,500.0,ten seeds in one batch,18.45419093900273,
+CartPole-v1,PQN,classic_CartPole-v1_0_32,264758.pbs-8,7,499712,491520.0,500.0,ten seeds in one batch,18.45419093900273,
+CartPole-v1,PQN,classic_CartPole-v1_0_32,264758.pbs-8,8,499712,491520.0,500.0,ten seeds in one batch,18.45419093900273,
+CartPole-v1,PQN,classic_CartPole-v1_0_32,264758.pbs-8,9,499712,491520.0,500.0,ten seeds in one batch,18.45419093900273,
+CartPole-v1,DQN,dqn_CartPole-v1_0,264850.pbs-8,0,499788,,,one seed per process,206.312,3975.0
+CartPole-v1,DQN,dqn_CartPole-v1_1,264851.pbs-8,1,499952,,,one seed per process,205.299,4087.0
+CartPole-v1,DQN,dqn_CartPole-v1_2,264852.pbs-8,2,499572,,,one seed per process,206.219,4119.0
+CartPole-v1,DQN,dqn_CartPole-v1_3,264853.pbs-8,3,499523,,,one seed per process,204.927,4026.0
+CartPole-v1,DQN,dqn_CartPole-v1_4,264854.pbs-8,4,499770,,,one seed per process,203.856,4145.0
+CartPole-v1,DQN,dqn_CartPole-v1_5,264855.pbs-8,5,499588,,,one seed per process,201.168,4128.0
+CartPole-v1,DQN,dqn_CartPole-v1_7,264857.pbs-8,7,499768,,,one seed per process,206.551,4056.0
+CartPole-v1,DQN,dqn_CartPole-v1_8,264858.pbs-8,8,499564,,,one seed per process,200.563,4028.0
+CartPole-v1,DQN,dqn_CartPole-v1_9,264859.pbs-8,9,499783,,,one seed per process,196.934,4088.0
+Acrobot-v1,PQN,classic_Acrobot-v1_0_32,264759.pbs-8,0,499712,491520.0,-80.89732360839844,ten seeds in one batch,22.904503465000744,
+Acrobot-v1,PQN,classic_Acrobot-v1_0_32,264759.pbs-8,1,499712,491520.0,-89.1466064453125,ten seeds in one batch,22.904503465000744,
+Acrobot-v1,PQN,classic_Acrobot-v1_0_32,264759.pbs-8,2,499712,491520.0,-89.07017517089844,ten seeds in one batch,22.904503465000744,
+Acrobot-v1,PQN,classic_Acrobot-v1_0_32,264759.pbs-8,3,499712,491520.0,-82.21216583251953,ten seeds in one batch,22.904503465000744,
+Acrobot-v1,PQN,classic_Acrobot-v1_0_32,264759.pbs-8,4,499712,491520.0,-84.9600601196289,ten seeds in one batch,22.904503465000744,
+Acrobot-v1,PQN,classic_Acrobot-v1_0_32,264759.pbs-8,5,499712,491520.0,-82.1089096069336,ten seeds in one batch,22.904503465000744,
+Acrobot-v1,PQN,classic_Acrobot-v1_0_32,264759.pbs-8,6,499712,491520.0,-82.141845703125,ten seeds in one batch,22.904503465000744,
+Acrobot-v1,PQN,classic_Acrobot-v1_0_32,264759.pbs-8,7,499712,491520.0,-81.4928970336914,ten seeds in one batch,22.904503465000744,
+Acrobot-v1,PQN,classic_Acrobot-v1_0_32,264759.pbs-8,8,499712,491520.0,-85.09495544433594,ten seeds in one batch,22.904503465000744,
+Acrobot-v1,PQN,classic_Acrobot-v1_0_32,264759.pbs-8,9,499712,491520.0,-97.64837646484375,ten seeds in one batch,22.904503465000744,
+Acrobot-v1,DQN,dqn_Acrobot-v1_0,264860.pbs-8,0,499937,,,one seed per process,248.249,4225.0
+Acrobot-v1,DQN,dqn_Acrobot-v1_1,264861.pbs-8,1,499918,,,one seed per process,251.808,4178.0
+Acrobot-v1,DQN,dqn_Acrobot-v1_2,264862.pbs-8,2,499982,,,one seed per process,249.567,4288.0
+Acrobot-v1,DQN,dqn_Acrobot-v1_3,264863.pbs-8,3,499992,,,one seed per process,246.908,4279.0
+Acrobot-v1,DQN,dqn_Acrobot-v1_4,264864.pbs-8,4,499972,,,one seed per process,248.714,4267.0
+Acrobot-v1,DQN,dqn_Acrobot-v1_5,264865.pbs-8,5,499933,,,one seed per process,237.553,4230.0
+Acrobot-v1,DQN,dqn_Acrobot-v1_6,264866.pbs-8,6,499978,,,one seed per process,245.665,4160.0
+Acrobot-v1,DQN,dqn_Acrobot-v1_7,264867.pbs-8,7,499992,,,one seed per process,249.625,4293.0
+Acrobot-v1,DQN,dqn_Acrobot-v1_8,264868.pbs-8,8,499932,,,one seed per process,300.189,4354.0
+Acrobot-v1,DQN,dqn_Acrobot-v1_9,264869.pbs-8,9,499947,,,one seed per process,233.87,4094.0

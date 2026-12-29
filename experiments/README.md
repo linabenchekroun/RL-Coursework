@@ -2,7 +2,7 @@
 
 [Current main-paper coverage](coverage.md) · [Additional comparisons](extension/README.md) · [Combined tracker](../analysis/tables/all_jobs.csv)
 
-The [exploration study](exploration.md) describes the proposed E0–E3 comparison. The recorded jobs below belong to the paper reproduction. The [Atari package snapshot](atari-requirements.txt) records the CX3 training environment.
+The [exploration study](exploration.md) documents the completed 75-run E0/E1/E4 comparison and [duration study](duration/README.md). The recorded jobs below belong to the paper reproduction. The [Atari package snapshot](atari-requirements.txt) records the CX3 training environment.
 
 The [analysis notebook](../analysis/PQN_Reproduction.ipynb) uses saved histories. The files here document how the results were produced. Running the submission scripts can allocate GPUs and duplicate existing jobs.
 
@@ -35,11 +35,15 @@ Remote outputs go under ~/RL_coursework/PQN/paper_full_v1/run_<row>/ with train.
 
 The [coverage notes](coverage.md) document the local tests, the second round of submissions, and where reconstruction assumptions were necessary. The historical record below concerns the original 530 entries.
 
+## Alien seed 0 retry · 22 December 2026
+
+Atari-57 row 65 was moved from L40S to Quadro RTX 6000 for a hardware pilot. Job `203611.pbs-8` exited with code 1 and `CUDNN_STATUS_INTERNAL_ERROR` before saving a checkpoint. The original log remains under `paper_full_v1/run_65/`. The L40S retry `282176.pbs-8` has no dependency. It requests 8 CPUs, 32 GB host memory, one L40S and six hours. It keeps the original 100M-step training and decay budgets. Results go to `paper_full_v1/retry_l40s_01/run_65/`. The same configuration counts once in the tracker.
+
 ## CX3 submission record · 20 December 2026
 
 Do not replay the submission scripts on the existing batch. This directory records the commands and files used on the cluster. They require the original remote PQN checkout at the pinned revision, Imperial PBS and the corresponding training environments. The local PQN directory is an identical source snapshot inside the coursework repository. Its parent Git commit differs from the pinned upstream commit. Do not run the login-node scripts on a local machine.
 
-The [retry ledger](../analysis/data/records/retries.csv) matches the cluster receipt file after removing its header. Its SHA-256 digest without the header is b8d6a7f92f71c1097c76ca53faf788c78a11e3c80b3ce497837e8c5488aa3f7a. The original and retry job IDs are distinct. Inspect [the joined tracker](../analysis/tables/tracker.csv).
+The [retry ledger](../analysis/data/records/retries.csv) matches the cluster receipt file after removing its header. Its SHA-256 digest without the header is 643a103e9628dd39d288778a5b11639416aa66a68425da6af854c3682468cee8. The original and retry job IDs are distinct. Inspect [the joined tracker](../analysis/tables/tracker.csv).
 
 - Row 15 is Amidar, seed 0, λ = 0. The independent diagnostic 264244.pbs-8 requests one L40S and four hours. The original attempt was 203560.pbs-8.
 - After it succeeds, PBS can release the 62 other λ runs and checks 264340 (row 19 without hidden normalisation) and 264341 (row 28 with BatchNorm).

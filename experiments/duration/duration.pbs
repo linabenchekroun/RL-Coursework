@@ -1,0 +1,39 @@
+#!/bin/bash
+#PBS -N PQDuration
+#PBS -m ae
+#PBS -j oe
+#PBS -l select=1:ncpus=8:mem=32gb:ngpus=1:gpu_type=L40S
+#PBS -l walltime=00:45:00
+set -eo pipefail
+umask 077
+test -n "$PBS_JOBID"
+cd "$PBS_O_WORKDIR"
+mkdir results
+exec > results/duration.log 2>&1
+trap 'echo "Stopped with exit code $? at $(date -u)"' EXIT
+date -u
+echo "$PBS_JOBID" "$(hostname -s)"
+case "${GAME:-}" in
+    Freeway-v5|Frostbite-v5) echo "Game $GAME" ;;
+    *) echo "Missing or invalid GAME" ; exit 2 ;;
+esac
+module load Miniforge3/24.11.3-0
+eval "$(conda shell.bash hook)"
+conda activate pqn_atari
+export PQN_ROOT="$HOME/RL_coursework/PQN"
+export PYTHONPATH="$PQN_ROOT:${PYTHONPATH:-}" JAX_PLATFORMS=cuda,cpu OMP_NUM_THREADS=1 WANDB_MODE=disabled
+git -C "$PQN_ROOT" rev-parse HEAD | tee results/source.txt
+grep -qx '47af6d7b35c89ddfe633aaf7341bdb8964cb7cce' results/source.txt
+sha256sum "$PQN_ROOT/purejaxql/utils/atari_wrapper.py" "$PQN_ROOT/purejaxql/config/alg/pqn_atari.yaml" *.py
+nvidia-smi --query-gpu=name,driver_version,memory.total,memory.free --format=csv
+nvidia-smi --query-gpu=name --format=csv,noheader | grep -E 'L40S'
+export XLA_PYTHON_CLIENT_PREALLOCATE=false
+echo "XLA_PYTHON_CLIENT_PREALLOCATE=$XLA_PYTHON_CLIENT_PREALLOCATE"
+case "${SEED:-}" in 3|4|5|6|7) ;; *) exit 2 ;; esac
+sha256sum -c SHA256SUMS
+laws=(mu15 mu25 fixed3)
+for offset in 0 1 2; do
+    law=${laws[$(((SEED+offset)%3))]}
+    python -u duration.py "$GAME" "$SEED" "$law" results
+done
+echo "Validated three duration laws"

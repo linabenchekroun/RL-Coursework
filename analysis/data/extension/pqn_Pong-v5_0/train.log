@@ -1,0 +1,15 @@
+Tue 22 Dec 23:14:39 UTC 2026
+264873.pbs-8 pqn_Pong-v5_0 0 10000000
+name, driver_version, memory.total [MiB]
+NVIDIA L40S, 580.82.07, 46068 MiB
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+$HOME/.conda/envs/pqn_atari/lib/python3.11/site-packages/envpool/python/xla_template.py:94: DeprecationWarning: jax.interpreters.xla.backend_specific_translations is deprecated. Register custom primitives via jax.interpreters.mlir instead.
+  xla.backend_specific_translations["cpu"][prim] = partial(
+Elapsed including JIT 1031.5234857530013
+
+real	17m43.091s
+user	81m54.463s
+sys	0m22.288s
+Tue 22 Dec 23:32:33 UTC 2026

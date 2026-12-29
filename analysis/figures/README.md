@@ -1,5 +1,7 @@
 # Figure gallery
 
+[Five-game study figure](../../experiments/pilot/robustness/persistence.pdf) · [Interpretation](../../experiments/exploration.md)
+
 [Overview](../../README.md) · [Notebook](../PQN_Reproduction.ipynb) · [Tables](../tables/README.md) · [Panel coverage](../../experiments/coverage.md)
 
 The main panels follow the paper’s numbering. Each preview links to a PDF for print and a CSV with the underlying curve or endpoint statistics. Missing panels are explained in the coverage notes.
@@ -40,9 +42,19 @@ The main panels follow the paper’s numbering. Each preview links to a PDF for 
 
 ### Figure 8 · Classic control
 
-CPU runs measure learning. Separate GPU measurements are required for timing. [PDF](figure8_pqn.pdf) · [Data](../tables/figure8_pqn.csv)
+**CX3.** PQN runs ten seeds per batch and DQN runs one seed per process. The return curves show the available seeds and exclude the initial incomplete episode window. Process timing and seed batching differ. [PDF](figure8_cx3.pdf) · [Summary](../tables/figure8_summary.csv) · [Per-seed bins](../tables/figure8_bins.csv)
+
+![PQN and DQN learning and timing on CartPole and Acrobot](figure8_cx3.png)
+
+**Local CPU measurements.** The following curves show greedy PQN evaluation in a separate experiment. [PDF](figure8_pqn.pdf) · [Data](../tables/figure8_pqn.csv)
 
 ![PQN on CartPole and Acrobot](figure8_pqn.png)
+
+### Figure 11 · Atari Pong
+
+**Partial.** All three PQN seeds reached 20. First greedy crossings ranged from 4.92 to 10.12 minutes. The separate DQN comparison is pending. [PDF](figure11_pong.pdf) · [Thresholds and endpoints](../tables/figure11_pong.csv) · [All recorded updates](../tables/figure11_curves.csv)
+
+![PQN Pong learning curves over time and frames, with first crossings for each seed](figure11_pong.png)
 
 ### Figure 13 · Published Atari data
 

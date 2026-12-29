@@ -28,6 +28,16 @@ def scheduler(plan):
     receipts=pd.concat([read(f,'tag job') for f in ['jobs.tsv','timing_jobs.tsv','main_jobs.tsv','variant_jobs.tsv']])
     verify(set(detail.tag)==set(receipts.tag) and receipts.job.is_unique,'Receipt mismatch')
     detail=detail.merge(receipts,on='tag',validate='one_to_one')
+    retries=read('timing_retries.tsv','tag previous replacement directory submitted_utc reason')
+    verify(retries.tag.is_unique and retries.replacement.is_unique,'Duplicate timing retry')
+    for r in retries.itertuples():
+        mask=(detail.tag==r.tag)&(detail.job==r.previous)&(detail.family=='dqn')
+        verify(mask.sum()==1 and r.replacement not in set(detail.job),'Invalid timing retry')
+        detail.loc[mask,'pbs_id']=r.previous
+        detail.loc[mask,'retry_pbs_id']=r.replacement
+        detail.loc[mask,'job']=r.replacement
+        detail.loc[mask,'gate']='-'
+        detail.loc[mask,'evidence']='Prior attempt failed: '+r.reason
     ids=dict(zip(detail.tag,detail.job))
     detail['depends_on']=detail.gate.map(ids)
     verify((detail.depends_on.isna()==detail.gate.eq('-')).all(),'Unknown dependency')
@@ -58,6 +68,7 @@ def scheduler(plan):
         if path.is_dir():
             audit_extension(path,row)
             all_jobs.loc[idx,'state']='finished'
+            all_jobs.loc[idx,'evidence']='Validated extension history'
     all_jobs['group']=all_jobs.group.fillna(all_jobs.family.replace(names))
     for prefix,label in [('smax_','5c · '),('cook_','5d · '),('hanabi_','5e · ')]:
         mask=all_jobs.family.str.startswith(prefix)

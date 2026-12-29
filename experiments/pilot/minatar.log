@@ -1,0 +1,28 @@
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+Breakout-MinAtar compiled in 4.66
+Breakout-MinAtar_s0_E0 20.03 seconds 262144 steps
+Breakout-MinAtar_s0_E1 19.99 seconds 262144 steps
+Breakout-MinAtar_s0_E2 20.04 seconds 262144 steps
+Breakout-MinAtar_s1_E1 20.01 seconds 262144 steps
+Breakout-MinAtar_s1_E2 20.24 seconds 262144 steps
+Breakout-MinAtar_s1_E0 20.6 seconds 262144 steps
+Breakout-MinAtar_s2_E2 20.59 seconds 262144 steps
+Breakout-MinAtar_s2_E0 23.25 seconds 262144 steps
+Breakout-MinAtar_s2_E1 30.13 seconds 262144 steps
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+Asterix-MinAtar compiled in 8.6
+Asterix-MinAtar_s0_E0 21.78 seconds 262144 steps
+Asterix-MinAtar_s0_E1 21.63 seconds 262144 steps
+Asterix-MinAtar_s0_E2 22.86 seconds 262144 steps
+Asterix-MinAtar_s1_E1 21.81 seconds 262144 steps
+Asterix-MinAtar_s1_E2 21.75 seconds 262144 steps
+Asterix-MinAtar_s1_E0 21.65 seconds 262144 steps
+Asterix-MinAtar_s2_E2 22.34 seconds 262144 steps
+Asterix-MinAtar_s2_E0 22.73 seconds 262144 steps
+Asterix-MinAtar_s2_E1 21.7 seconds 262144 steps

@@ -2,9 +2,9 @@
 
 [Overview](../README.md) · [Notebook](PQN_Reproduction.ipynb) · [Inputs](data/README.md) · [Figures](figures/README.md) · [Tables](tables/README.md)
 
-The [exploration study](../experiments/exploration.md) uses the Atari-10 reproduction as its baseline. E1–E3 are planned and have no results in this notebook.
+The [exploration study](../experiments/exploration.md) compares E0, E1 and E4 on five games and uses standard PQN as the baseline. The [pilot](../experiments/pilot/README.md) is analysed separately.
 
-The single notebook reads the saved measurements and compares them with the published results. It starts with the run checks, follows the main paper figures and finishes with supporting analyses. The training jobs are separate.
+The single notebook reads the saved measurements and compares them with the published results. It starts with the five-game comparison, then presents reproduction checks, follows the main paper figures and finishes with supporting analyses. The training jobs are separate.
 
 ## Run offline
 
@@ -28,6 +28,7 @@ To explore the results in Jupyter or VS Code, open [PQN_Reproduction.ipynb](PQN_
 | [atari.py](pqn_analysis/atari.py) | Check histories and budgets, align PQN and PPO frames, calculate scores and export curves. |
 | [report.py](pqn_analysis/report.py) | Match submissions to runs and aggregate Atari, SMAX and Craftax results. |
 | [reproduction.py](pqn_analysis/reproduction.py) | Combine job records, analyse Baird and classic control, and independently check Atari estimates and published references. |
+| [timing.py](pqn_analysis/timing.py) | Compute classic-control learning curves and elapsed times, and first logged Pong scores of at least 20. |
 | [crossq_results.py](pqn_analysis/crossq_results.py) | Validate the [CrossQ-style adaptation](../experiments/extension/CROSSQ.md) and require complete seed groups. |
 | [histories.py](pqn_analysis/histories.py), [sync.py](pqn_analysis/sync.py), [curves.py](pqn_analysis/curves.py) | Read baseline metadata, retrieve W&B metrics on request and check history completeness. |
 
@@ -44,4 +45,4 @@ python analysis/rebuild.py
 
 [refresh.py](refresh.py) updates the original runs. Omit the username option for W&B only. A local `data/records/pbs_latest.csv` takes precedence over the committed [snapshot](data/records/cx3_live.csv). Check missing jobs against training logs because PBS history expires.
 
-[collect.py](collect.py) copies completed additional runs into `data/extension/<tag>/` and checks job IDs and metrics. The tracker recognises validated results. New comparisons may need their own aggregation and plotting code. Review the ledger, coverage notes and written conclusions before publishing a new snapshot.
+[collect.py](collect.py) copies completed additional runs into `data/extension/<tag>/` and checks job IDs and metrics. The tracker recognises validated results. The collector reads the separate CartPole retry path recorded in [timing_retries.tsv](../experiments/extension/timing_retries.tsv) and verifies its replacement job ID. Rebuild after collection to include the new seed. New comparisons may need their own aggregation and plotting code. Review the ledger, coverage notes and written conclusions before publishing a new snapshot.

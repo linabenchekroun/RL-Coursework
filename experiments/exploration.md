@@ -1,57 +1,41 @@
-# Controlled exploration study
+# Exploring temporal persistence in PQN
 
-[Project overview](../README.md) · [Baseline source](../PQN/purejaxql/pqn_atari.py) · [Atari settings](../PQN/purejaxql/config/alg/pqn_atari.yaml) · [Existing runs](../analysis/data/records/metadata.csv)
+[Overview](../README.md) · [Original PQN learner](../PQN/purejaxql/pqn_atari.py) · [Training defaults](../PQN/purejaxql/config/alg/pqn_atari.yaml) · [Analysis](pilot/robustness/README.md)
 
-**Status** — Proposed protocol. The current repository contains the original Atari policy and reproduction results. The exploration modifications, pilot checks and controlled training remain outstanding. No effect of the proposed changes has been measured.
+## What changed
 
-## Hypotheses and controls
+The original Atari-10 reproduction compared PQN and PPO at approximately 200 million frames. For the contribution, E0 is the standard PQN behaviour policy retrained at the shorter study budget. The learner, network, loss and optimiser are shared. The independent variable is the rule for selecting exploratory actions. Compare E1 against E0 for the overall change, E1 against E4 for the effect of repeating the same action, and E4 against E0 for grouping alone.
 
-The primary prediction is that E3 improves the area under the greedy, human-normalised return curve relative to E0 at the same training budget. The proposed comparison is directional. A zero or negative paired difference would fail to support that prediction. E1 and E2 isolate the two changes. If only action counts change, the method has changed behaviour without demonstrating a learning benefit.
+### Sampling
 
-| Condition | Decisions when free | Action choice | Duration |
-|---|---|---|---|
-| E0 | Original ε-greedy | Independent uniform draws | One decision |
-| E1 | Independent starts | Independent uniform draws | Truncated power law |
-| E2 | Independent starts | Shuffled action blocks | One decision |
-| E3 | Independent starts | Shuffled action blocks | Truncated power law |
+E0 explores independently with probability ε. E1 and E4 sample D from 1 to 100 with probability proportional to D⁻². E1 repeats one uniform draw. E4 draws independently at each step, so successive actions may coincide. A sequence can cross rollout boundaries but resets on a terminal training transition or episode end. A greedy action is chosen when no sequence is active and no new sequence begins.
 
-[Dabney et al. (ICLR 2021)](https://openreview.net/pdf?id=ONBPHFZ7zG4) introduced temporally extended ε-greedy exploration. This project proposes to evaluate it in PQN together with coordination among simultaneous starts. The [Figure 15 variant](extension/run.py) only changes the ε schedule. The [Figure 6e sweep](extension/extra.tsv) changes parallelism. Neither implements this comparison.
+Let m = E[D]. At a free decision an exploratory start occupies m decisions on average and a greedy action occupies one. With a constant start probability p and uninterrupted durations, the long-run exploration fraction is pm/(1 − p + pm). Solving for a target ε gives **p = ε / [m(1 − ε) + ε]**. The time-varying schedule and interruptions make the match approximate. Measured exploratory shares were 5.14% (E0), 5.04% (E1) and 5.04% (E4), including random draws equal to the greedy action.
 
-**Fixed settings.** Use the same Atari wrapper, CNN, LayerNorm, RAdam (learning rate 0.00025), γ = 0.99, λ = 0.65, 128 training environments, 32-step rollouts, two epochs and 32 minibatches. Keep eight greedy evaluation environments separate. Preserve online updates without replay or a target network. Match seeds, tuning effort, hardware and evaluation frequency.
+### Protocol
 
-## Why equal ε can give an unfair comparison
+- Amidar, Qbert and Frostbite have dense rewards. Freeway and Venture have sparse rewards under [Bellemare et al.'s classification, Table 1](https://arxiv.org/pdf/1606.01868#page=15). Two sparse games cannot establish a general effect of reward density.
+- Five seeds per game and arm (3–7). The original pilot seeds 0–2 stay separate. Each run used 1,220 rollouts of 128 environments × 32 decisions (19,988,480 emulator frames at frame skip 4). The shortened budget allows paired comparisons across games. Scores need not reflect eventual performance.
+- ε decays linearly from 1 to 0.001 during the first 10% of training. LayerNorm, RAdam at 0.00025, γ = 0.99, λ = 0.65, gradient norm limit 10, two epochs and 32 minibatches per epoch. No per-condition tuning. One NVIDIA L40S per job on Imperial CX3.
+- Each rollout logs a rolling greedy evaluation from eight separate environments. Normalise returns as 100 × (score − random)/(human − random) using the [wrapper](../PQN/purejaxql/utils/atari_wrapper.py). Retain the original initial placeholders. Integrate by trapezoids over the observed decision grid and divide by its span. Also report the last evaluation and mean over the final 122 updates.
+- Pair within game and seed. Report individual differences, sample SDs and positive counts. Weight games equally. Overlapping evaluations are not independent replicates. [Exposure and sensitivity checks](pilot/robustness/README.md) include each leave-one-game-out estimate.
 
-If exploration lasts several steps, applying the baseline ε whenever a lane is free can put more of its training steps under exploration. Let a free lane start with probability p. A start occupies D decisions including the first, and a greedy choice occupies one. With constant p and no resets, the long-run exploratory share is
+## Study history
 
-```text
-f = p × E[D] / (1 − p + p × E[D])
-p = f / (E[D] × (1 − f) + f)
+The [initial plan](exploration-original.md) and [pilot](pilot/ATARI.md) examined coordination as well as persistence. The [follow-up](pilot/followup/PLAN.md) retained all four original conditions on Amidar and Qbert. After inspecting pilot results and some follow-up runs, the main question narrowed to persistence. A [redraw control](pilot/controls/README.md) and [three more games](pilot/expanded/README.md) were added. This sequence of decisions limits confirmatory claims. The [duration study](duration/README.md) is a separate exploratory analysis.
+
+## Reproducing the study
+
+For offline analysis run the commands in the [root README](../README.md). The compact dataset contains the metrics used by the analysis and original history hashes. For training, install the [Atari dependencies](atari-requirements.txt) and the local PQN package on Linux with CUDA. From the repository root, use a new output directory for each launch group.
+
+```bash
+export PQN_ROOT="$PWD/PQN"
+export PYTHONPATH="$PQN_ROOT:$PYTHONPATH"
+out=$(mktemp -d "$PWD/pqn-run.XXXXXXXX")
+for mode in 0 1 4; do
+  python experiments/pilot/expanded/run.py atari Freeway-v5 --mode "$mode" --seed 3 --rollouts 1220 --output "$out"
+done
+python experiments/pilot/expanded/compare.py "$out" Freeway-v5 3
 ```
 
-For candidate durations 1 through 100 with probabilities proportional to d⁻², the mean is about 3.173 decisions. A 10% target share therefore needs roughly a 3.38% start probability when free. With a 10% start probability the share would instead be about 26%. A decision spans four Atari frames.
-
-Use the original ε schedule as the target share f, annealing from 1 to 0.001 over the first 10% of training. The formula is an initial calibration for E1 and E3. Episode boundaries, life loss and changing ε can alter the realised share. Report planned and actual rates by training phase. Count an exploratory draw even if it selects the greedy action. Show non-greedy action frequency separately. Choose the calibration rule using pilot diagnostics before comparing rewards.
-
-## Implementation and checks before a GPU pilot
-
-1. **Preserve the baseline.** Keep [PQN/](../PQN/) unchanged. Implement configurable sampling in a separate coursework runner. E0 must reproduce the original action stream on identical Q-values and random keys. Keep the learner and evaluation keys isolated from the extra exploration draws.
-2. **Persist across rollouts.** Carry an action and remaining duration per training lane through both JAX scans. Free lanes independently decide whether to explore. A new start executes its chosen action immediately and stores D − 1. Busy lanes repeat and decrement. Clear state on the training wrapper’s done or truncation signal, including its episodic-life boundaries. Test D = 1, D = 100, a reset mid-period and a period spanning two rollouts.
-3. **Balance only new starts.** With k starts and A available actions, assign independent random permutations of all A actions in full blocks and take a prefix of a fresh permutation for the remainder. Use a fixed-size mask and cumulative start ranks under JIT. Every count must be floor(k/A) or ceil(k/A). Check empty, partial and multiple blocks, uniform per-lane marginals over repeated draws and independence of starts and durations. Exclude busy and evaluation lanes.
-4. **Check measurement.** Verify greedy evaluation for all conditions, unchanged loss and targets on fixed batches, finite updates and matching step grids. Compare a CPU reference with the vectorised JAX sampler. Record the start count, actual exploratory occupancy, duration and resets. When k is small, the maximum distinct count is min(k,A). Compare diversity conditional on k to avoid mistaking fewer starts for weaker coordination.
-
-## Pilot and full experiment
-
-**Proposed dry run.** Check all four conditions on one shared game and seed first. A candidate is Amidar, seed 0, 128 rollouts of 4,096 training decisions (524,288 steps per condition). This tests mechanics and timing only. Use the same short decay horizon for all four pilot conditions and exclude pilot scores from the main comparison. Check the late low-ε phase specifically, where simultaneous starts may be too rare to benefit from coordination.
-
-**Full design.** Before examining variant scores, freeze the game list, calibration, duration law, coverage proxy, overhead measurement and compute limit. Use seeds 0, 1 and 2 and 50M nominal steps per game and condition if feasible. Run a fresh instrumented E0 wherever historical runs lack diagnostics. Keep the same reduced scale in every condition if necessary. At the observed 1.57 hours per baseline run, a four-condition, three-seed design costs roughly 19 GPU-hours per game before pilots, retries or extra sampler overhead. Measure actual overhead in the pilot.
-
-**CX3 records.** Use a separate output directory for every game, condition, seed and attempt. Save resolved YAML, Git revision, training budget, package versions, GPU, timing, PBS and W&B IDs, raw metrics, model location and failure notes. Retain failed attempts. Submit only after reviewing pilot checks and resource requirements. The [existing submission scripts](README.md) belong to the reproduction.
-
-## How to analyse the results
-
-- **Learning.** Integrate the greedy human-normalised return over a common step grid with the trapezoidal rule, dividing by the observed step span. Report final return and a final-window sensitivity check. Use a per-game score on subsets. The ten-game estimator requires all ten games.
-- **Paired comparisons.** Pair by seed within game. Report E3 − E0, E1 − E0 and E2 − E0, plus the interaction (E3 − E1) − (E2 − E0). Display individual differences and their mean and sample SD. Weight games equally. With three seeds treat uncertainty as descriptive. Do not treat successive evaluations as independent trials.
-- **Mechanism and coverage.** At matched start counts, compare the number of distinct actions and the variance of per-action counts. For a candidate observation-coverage proxy, count distinct downsampled, quantised frames sampled at a fixed cadence and budget. Fix the preprocessing before the study and check sensitivity to score displays. This proxy cannot identify true state visitation.
-- **Overhead.** Report end-to-end time and steady-state training steps per second on matched hardware, separating compilation and logging where possible. Report negative results and deviations alongside any gains.
-
-The main study needs one learning-curve plot with E0–E3 and uncertainty, one plot of exploration and coverage diagnostics, and a table of paired effects and runtime. These are planned outputs.
+This example uses the unified sampler. Original job records identify the exact code used for the [first two games](pilot/followup/jobs.csv), [their E4 runs](pilot/controls/E4-jobs.csv) and [three additional games](pilot/expanded/jobs.csv). The recorded coordination policies did not enter the 75-run summary. Timing comparisons should account for different diagnostic logging.
