@@ -64,4 +64,4 @@ Before collecting further results, specify the same two games, fresh paired seed
 
 ## Rebuild
 
-From this directory, run `python analyse.py atari` with NumPy and Matplotlib installed. This reads the [24 saved histories and manifests](results/atari/) and writes the figures, [per-run data](results/atari_runs.csv), [phase diagnostics](results/atari_phases.csv), paired contrasts, summaries and sensitivity checks. It launches no training.
+From this directory, run `python analyse.py atari` with NumPy and Matplotlib installed. This reads the [24 saved histories and manifests](results/atari) and writes the figures, [per-run data](results/atari_runs.csv), [phase diagnostics](results/atari_phases.csv), paired contrasts, summaries and sensitivity checks. It launches no training.

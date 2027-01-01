@@ -2,7 +2,7 @@
 
 [Five-game study figure](../../experiments/pilot/robustness/persistence.pdf) · [Interpretation](../../experiments/exploration.md)
 
-[Overview](../../README.md) · [Notebook](../PQN_Reproduction.ipynb) · [Tables](../tables/README.md) · [Panel coverage](../../experiments/coverage.md)
+[Overview](../../README.md) · [Notebook](../PQN_Reproduction.ipynb) · [Tables](../tables/README.md) · [Panel coverage](../../archive/coverage.md)
 
 The main panels follow the paper’s numbering. Each preview links to a PDF for print and a CSV with the underlying curve or endpoint statistics. Missing panels are explained in the coverage notes.
 

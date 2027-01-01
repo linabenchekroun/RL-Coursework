@@ -15,7 +15,7 @@ Calibrated starts use ε / [3.172739… × (1−ε) + ε]. E1, E4 and E5 use dur
 
 ## Validation and staging
 
-The local adapter, runner and sampler are isolated derivatives of the three files pinned in ../followup/hashes.json. The runner requires explicit mode and seed. The adapter resolves PQN from this subdirectory or PQN_ROOT. The sampler adds two controls and counts changes during continuations. Each result records the exact script hashes.
+The local adapter, runner and sampler are isolated derivatives of the three files pinned in [the original script manifest](../../../archive/pilot/followup/hashes.json). The runner requires explicit mode and seed. The adapter resolves PQN from this subdirectory or PQN_ROOT. The sampler adds two controls and counts changes during continuations. Each result records the exact script hashes.
 
 Run from this directory in the PQN environment with the upstream PQN folder on PYTHONPATH.
 

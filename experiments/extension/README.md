@@ -1,6 +1,6 @@
 # Additional experiments
 
-[Training overview](../README.md) · [Paper coverage](../coverage.md) · [Combined job ledger](../../analysis/tables/all_jobs.csv)
+[Historical launch record](../../archive/launch-record.md) · [Paper coverage](../../archive/coverage.md) · [Combined job ledger](../../analysis/tables/all_jobs.csv)
 
 Each plan is a tab-separated list of training configurations. Join the first column (`tag`) to the matching receipt file to find the PBS job ID. The [ledger](../../analysis/tables/all_jobs.csv) resolves dependencies and the most recent recorded state. A receipt confirms submission. A result requires a complete validated history.
 

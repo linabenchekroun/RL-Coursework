@@ -13,4 +13,4 @@ Use Amidar-v5 and Qbert-v5, each with seeds 3–7 and policies E0 (original PQN)
 
 ## Submission record
 
-All ten [jobs](jobs.csv) were queued at 08:14 UTC on 28 December 2026. The state column records that snapshot. On CX3, each directory is under `~/RL_coursework/exploration_fresh_v1/` and contains its submission command and PBS ID. The [batch script](fresh.pbs) uses the four existing [pilot scripts](../) identified by [SHA-256 checksums](hashes.json). Results are written to each job’s own `results/atari/` directory. The original analysis script expects seeds 0–2. Analyse these new runs separately with seeds 3–7.
+All ten [jobs](jobs.csv) were queued at 08:14 UTC on 28 December 2026. The state column records that snapshot. On CX3, each directory is under `~/RL_coursework/exploration_fresh_v1/` and contains its submission command and PBS ID. The [batch script](fresh.pbs) uses the four existing [pilot scripts](../../../experiments/pilot) identified by [SHA-256 checksums](hashes.json). Results are written to each job’s own `results/atari/` directory. The original analysis script expects seeds 0–2. Analyse these new runs separately with seeds 3–7.

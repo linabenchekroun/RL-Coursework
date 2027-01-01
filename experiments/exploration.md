@@ -22,7 +22,7 @@ Let m = E[D]. At a free decision an exploratory start occupies m decisions on av
 
 ## Study history
 
-The [initial plan](exploration-original.md) and [pilot](pilot/ATARI.md) examined coordination as well as persistence. The [follow-up](pilot/followup/PLAN.md) retained all four original conditions on Amidar and Qbert. After inspecting pilot results and some follow-up runs, the main question narrowed to persistence. A [redraw control](pilot/controls/README.md) and [three more games](pilot/expanded/README.md) were added. This sequence of decisions limits confirmatory claims. The [duration study](duration/README.md) is a separate exploratory analysis.
+The [initial plan](../archive/exploration-original.md) and [pilot](../archive/pilot/ATARI.md) examined coordination as well as persistence. The [follow-up](../archive/pilot/followup/PLAN.md) retained all four original conditions on Amidar and Qbert. After inspecting pilot results and some follow-up runs, the main question narrowed to persistence. A [redraw control](pilot/controls/README.md) and [three more games](pilot/expanded/README.md) were added. This sequence of decisions limits confirmatory claims. The [duration study](duration/README.md) is a separate exploratory analysis.
 
 ## Reproducing the study
 
@@ -38,4 +38,4 @@ done
 python experiments/pilot/expanded/compare.py "$out" Freeway-v5 3
 ```
 
-This example uses the unified sampler. Original job records identify the exact code used for the [first two games](pilot/followup/jobs.csv), [their E4 runs](pilot/controls/E4-jobs.csv) and [three additional games](pilot/expanded/jobs.csv). The recorded coordination policies did not enter the 75-run summary. Timing comparisons should account for different diagnostic logging.
+This example uses the unified sampler. Original job records identify the exact code used for the [first two games](../archive/pilot/followup/jobs.csv), [their E4 runs](pilot/controls/E4-jobs.csv) and [three additional games](pilot/expanded/jobs.csv). The recorded coordination policies did not enter the 75-run summary. Timing comparisons should account for different diagnostic logging.

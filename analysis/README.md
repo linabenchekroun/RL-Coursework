@@ -1,8 +1,10 @@
-# Analysis and reproducibility
+# Reproduction notebook and source data
+
+The notebook records earlier investigations of the source paper. For the complete analysis of the 180 runs reported in the coursework, use the [reproduction guide](../submission/README.md). The final analysis reads the original Atari logs from this directory.
 
 [Overview](../README.md) · [Notebook](PQN_Reproduction.ipynb) · [Inputs](data/README.md) · [Figures](figures/README.md) · [Tables](tables/README.md)
 
-The [exploration study](../experiments/exploration.md) compares E0, E1 and E4 on five games and uses standard PQN as the baseline. The [pilot](../experiments/pilot/README.md) is analysed separately.
+The [exploration study](../experiments/exploration.md) compares E0, E1 and E4 on five games and uses standard PQN as the baseline. The [pilot](../archive/pilot/README.md) is analysed separately.
 
 The single notebook reads the saved measurements and compares them with the published results. It starts with the five-game comparison, then presents reproduction checks, follows the main paper figures and finishes with supporting analyses. The training jobs are separate.
 
@@ -19,7 +21,7 @@ python analysis/rebuild.py
 
 [rebuild.py](rebuild.py) starts a fresh kernel, clears saved cell outputs in a temporary copy and rebuilds the results using the recorded inputs. It checks the list of outputs, numeric tables, PNG pixels and PDF signatures. Machine-specific version details and modification times are excluded from numerical comparison. Font or rendering differences across platforms can affect pixels.
 
-To explore the results in Jupyter or VS Code, open [PQN_Reproduction.ipynb](PQN_Reproduction.ipynb), select this environment and choose **Restart Kernel and Run All**. Use the repository root or the analysis folder as your working directory. The cells write to [figures/](figures/) and [tables/](tables/). To save a fresh executed notebook and its outputs from the command line, use `python analysis/rebuild.py --write`.
+To explore the results in Jupyter or VS Code, open [PQN_Reproduction.ipynb](PQN_Reproduction.ipynb), select this environment and choose **Restart Kernel and Run All**. Use the repository root or the analysis folder as your working directory. The cells write to [figures/](figures) and [tables/](tables). To save a fresh executed notebook and its outputs from the command line, use `python analysis/rebuild.py --write`.
 
 ## Where calculations happen
 

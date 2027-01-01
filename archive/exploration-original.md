@@ -1,4 +1,4 @@
-> Historical design retained for transparency. See the [current protocol](exploration.md).
+> Historical design retained for transparency. See the [current protocol](../experiments/exploration.md).
 
 # Controlled exploration study
 
@@ -17,7 +17,7 @@ The primary prediction is that E3 improves the area under the greedy, human-norm
 | E2 | Independent starts | Shuffled action blocks | One decision |
 | E3 | Independent starts | Shuffled action blocks | Truncated power law |
 
-[Dabney et al. (ICLR 2021)](https://openreview.net/pdf?id=ONBPHFZ7zG4) introduced temporally extended ε-greedy exploration. This project proposes to evaluate it in PQN together with coordination among simultaneous starts. The [Figure 15 variant](extension/run.py) only changes the ε schedule. The [Figure 6e sweep](extension/extra.tsv) changes parallelism. Neither implements this comparison.
+[Dabney et al. (ICLR 2021)](https://openreview.net/pdf?id=ONBPHFZ7zG4) introduced temporally extended ε-greedy exploration. This project proposes to evaluate it in PQN together with coordination among simultaneous starts. The [Figure 15 variant](../experiments/extension/run.py) only changes the ε schedule. The [Figure 6e sweep](../experiments/extension/extra.tsv) changes parallelism. Neither implements this comparison.
 
 **Fixed settings.** Use the same Atari wrapper, CNN, LayerNorm, RAdam (learning rate 0.00025), γ = 0.99, λ = 0.65, 128 training environments, 32-step rollouts, two epochs and 32 minibatches. Keep eight greedy evaluation environments separate. Preserve online updates without replay or a target network. Match seeds, tuning effort, hardware and evaluation frequency.
 
@@ -50,7 +50,7 @@ The [Atari schedule](../PQN/purejaxql/config/alg/pqn_atari.yaml) reaches ε = 0.
 
 ## Implementation and checks before a GPU pilot
 
-1. **Preserve the baseline.** Keep [PQN/](../PQN/) unchanged. Implement configurable sampling in a separate coursework runner. E0 must reproduce the original action stream on identical Q-values and random keys. Keep the learner and evaluation keys isolated from the extra exploration draws.
+1. **Preserve the baseline.** Keep [PQN/](../PQN) unchanged. Implement configurable sampling in a separate coursework runner. E0 must reproduce the original action stream on identical Q-values and random keys. Keep the learner and evaluation keys isolated from the extra exploration draws.
 2. **Persist across rollouts.** Carry an action and remaining duration per training lane through both JAX scans. Free lanes independently decide whether to explore. A new start executes its chosen action immediately and stores D − 1. Busy lanes repeat and decrement. Clear state on the training wrapper’s done or truncation signal, including its episodic-life boundaries. Test D = 1, D = 100, a reset mid-period and a period spanning two rollouts.
 3. **Balance only new starts.** With k starts and A available actions, assign independent random permutations of all A actions in full blocks and take a prefix of a fresh permutation for the remainder. Use a fixed-size mask and cumulative start ranks under JIT. Every count must be floor(k/A) or ceil(k/A). Check empty, partial and multiple blocks, uniform per-lane marginals over repeated draws and independence of starts and durations. Exclude busy and evaluation lanes.
 4. **Check measurement.** Verify greedy evaluation for all conditions, unchanged loss and targets on fixed batches, finite updates and matching step grids. Compare a CPU reference with the vectorised JAX sampler. Record the start count, actual exploratory occupancy, duration and resets. When k is small, the maximum distinct count is min(k,A). Compare diversity conditional on k to avoid mistaking fewer starts for weaker coordination.
@@ -61,7 +61,7 @@ The [Atari schedule](../PQN/purejaxql/config/alg/pqn_atari.yaml) reaches ε = 0.
 
 **Full design.** Before examining variant scores, freeze the game list, calibration, duration law, coverage proxy, overhead measurement and compute limit. Use seeds 0, 1 and 2 and 50M nominal steps per game and condition if feasible. Run a fresh instrumented E0 wherever historical runs lack diagnostics. Keep the same reduced scale in every condition if necessary. At the observed 1.57 hours per baseline run, a four-condition, three-seed design costs roughly 19 GPU-hours per game before pilots, retries or extra sampler overhead. Measure actual overhead in the pilot.
 
-**CX3 records.** Use a separate output directory for every game, condition, seed and attempt. Save resolved YAML, Git revision, training budget, package versions, GPU, timing, PBS and W&B IDs, raw metrics, model location and failure notes. Retain failed attempts. Submit only after reviewing pilot checks and resource requirements. The [existing submission scripts](README.md) belong to the reproduction.
+**CX3 records.** Use a separate output directory for every game, condition, seed and attempt. Save resolved YAML, Git revision, training budget, package versions, GPU, timing, PBS and W&B IDs, raw metrics, model location and failure notes. Retain failed attempts. Submit only after reviewing pilot checks and resource requirements. The [existing submission scripts](launch-record.md) belong to the reproduction.
 
 ## How to analyse the results
 
