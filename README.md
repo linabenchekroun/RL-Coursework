@@ -4,6 +4,21 @@ Imperial College London · Reinforcement Learning for Bioengineers (BIOE70077)
 
 [Study design](experiments/exploration.md) · [Results notebook](analysis/PQN_Reproduction.ipynb) · [Paired estimates](experiments/pilot/robustness/paired.csv) · [Duration study](experiments/duration/README.md) · [Reproduction audit](experiments/coverage.md)
 
+## Coursework submission
+
+[Reproduction guide](submission/README.md) · [Report figures](submission/figures/) · [Numerical results](submission/results/) · [Analysis scripts and run exports](submission/)
+
+The coursework reproduces selected Atari results from *Simplifying Deep Temporal Difference Learning* and tests whether temporal persistence improves PQN under approximately matched exploration budgets. The report covers 180 runs on Imperial CX3 (approximately 215 GPU-hours). These comprise 60 Atari-10 runs, 15 PQN runs at 400 million frames, 75 exploration runs and 30 additional duration runs. PPO compute is an estimate from an aggregate timing record.
+
+To regenerate the reported results and check the run histories, run these commands from the repository root in a fresh Python 3.11 environment. The analysis runs offline after package installation.
+
+```bash
+python -m pip install -r requirements.txt
+python submission/rebuild.py
+```
+
+The mean time-averaged human-normalised score increased by 8.57 percentage points with repetition versus standard PQN (paired 95% interval 3.08 to 14.05). The difference versus resampling was 2.71 points (−1.97 to 7.39). These intervals describe variation across five matched seeds for the selected games.
+
 ## Research question
 
 Does repeating an exploratory action improve PQN's learning performance when the policies target the same proportion of exploratory decisions?
@@ -22,7 +37,7 @@ All **75 runs** passed validation on Imperial CX3. Each game used five paired se
 
 | Game | Standard | Repeat | Redraw | Repeat − standard, mean ± SD |
 |---|---:|---:|---:|---:|
-| Amidar | 8.46 | 9.57 | 8.09 | +1.12 ± 2.43 |
+| Amidar | 8.45 | 9.57 | 8.09 | +1.12 ± 2.43 |
 | Qbert | 14.84 | 15.14 | 16.69 | +0.29 ± 1.78 |
 | Frostbite | 14.31 | 16.69 | 23.40 | +2.38 ± 9.19 |
 | Freeway | 22.16 | 61.35 | 40.79 | +39.20 ± 20.34 |
@@ -35,11 +50,11 @@ All **75 runs** passed validation on Imperial CX3. Each game used five paired se
 
 [Figure PDF](experiments/pilot/robustness/persistence.pdf) · [75 run summaries](experiments/pilot/robustness/runs.csv) · [Sensitivity analysis](experiments/pilot/robustness/sensitivity.csv) · [Methods and data](experiments/pilot/robustness/README.md)
 
-The [duration follow-up](experiments/duration/README.md) compares two additional power laws and a fixed duration on Freeway and Frostbite. The [30 additional runs](experiments/duration/jobs.csv) were submitted on 29 December 2026. These two games were selected after reviewing the five-game results. The [original pilot](experiments/pilot/ATARI.md) included coordinated exploration and a combined policy. Those exploratory conditions are outside the main comparison.
+The [duration follow-up](experiments/duration/README.md) compares two additional power laws and a fixed duration on Freeway and Frostbite. All [30 additional runs](submission/results/runs.csv) are complete. Replacing the reference duration distribution with a fixed duration of three decisions reduced the mean time-averaged score from 61.35 to 34.70 on Freeway and from 16.69 to 16.42 on Frostbite. These two games were selected after reviewing the five-game results. The [original pilot](experiments/pilot/ATARI.md) included coordinated exploration and a combined policy. Those exploratory conditions are outside the main comparison.
 
 ## Source paper reproduction
 
-The following results concern the separate reproduction of *Simplifying Deep Temporal Difference Learning*. The [figure gallery](analysis/figures/README.md) and [coverage audit](experiments/coverage.md) distinguish completed panels from partial results.
+The sections below also document exploratory work outside the report. The notebook, gallery and job ledger are earlier snapshots. Use the [submission guide](submission/README.md) for the complete reported sample. The [figure gallery](analysis/figures/README.md) and [coverage audit](experiments/coverage.md) distinguish completed panels from partial results.
 
 ## Figure 4 · Atari performance and computational cost
 
@@ -60,7 +75,7 @@ The difference between mean scores was **21.32 points** when comparing greedy PQ
 
 ### Figures 4b–d · Atari-57 and runtime
 
-At 400 million frames, [four of 171 runs](analysis/tables/table9.csv) are available. Only Amidar has all three seeds, so we omit the full-suite median. At 200 million frames, the 30 PQN runs averaged [1.57 hours per run](analysis/tables/runtime_hours.csv) on a single NVIDIA L40S on Imperial CX3, including logging. The DQN timing comparison remains incomplete.
+At 400 million frames, the [reported subset](submission/results/five-games.csv) contains three verified runs for each of five games. The [earlier four-run table](analysis/tables/table9.csv) predates completion of this subset. There is no full-suite median. At 200 million frames, the 30 PQN runs averaged [1.57 hours per run](analysis/tables/runtime_hours.csv) on a single NVIDIA L40S on Imperial CX3, including logging. The DQN timing comparison remains incomplete.
 
 ## Figure 5 · Stability and multi-agent learning
 
@@ -125,7 +140,7 @@ The [job ledger](analysis/tables/all_jobs.csv) records 234 completed, 246 queued
 
 ## Reproducing the results
 
-### Offline analysis
+### Earlier notebook and pilot analysis
 
 From the repository root, run the following commands in a fresh Python 3.11 environment.
 
@@ -135,7 +150,7 @@ python experiments/pilot/robustness/analyse.py
 python analysis/rebuild.py
 ```
 
-The first command regenerates the study figure and tables. The second executes the notebook in a temporary directory and verifies the figures and tables against the saved outputs. It requires no GPU, cluster access or Weights & Biases (W&B) account. The [analysis guide](analysis/README.md) describes interactive use and optional data updates.
+After installation, the pilot script regenerates the study figure and tables. The analysis script executes the notebook in a temporary directory and verifies the figures and tables against the saved outputs. It requires no GPU, cluster access or Weights & Biases (W&B) account. The [analysis guide](analysis/README.md) describes interactive use and optional data updates.
 
 ### Atari baseline training
 
@@ -173,3 +188,5 @@ The [training notes](experiments/coverage.md) list additional source revisions. 
 ## Acknowledgements
 
 I used [OpenAI Codex](https://openai.com/codex/) in VS Code (interface label GPT-6.3 Astra), including OpenAI’s PDF and computer-use tools, to review the source paper and coursework brief, develop training and analysis scripts, adapt comparison methods, run local experiments, submit and monitor CX3 jobs and retries, check W&B records, generate figures and manage the repository. Codex also assisted with documentation of the experimental design and validation plan. The reported reproduction results derive from recorded runs.
+
+[ChatGPT](https://chatgpt.com/) (OpenAI) assisted with literature searches, theoretical clarification, experimental design, drafting and revision. Codex also assisted with statistical analysis and the preparation and offline verification of the supplementary archive.

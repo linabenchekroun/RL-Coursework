@@ -4,7 +4,7 @@
 
 ## Launch record
 
-[Ten verified PBS submissions](jobs.csv) on 29 December 2026 cover 30 runs from commit 9ad139b. At submission, Frostbite and Freeway seed 3 were queued. Seeds 4–7 depend on successful validation of seed 3 in their respective game. These receipts record submission, not completion. Histories are stored on Imperial CX3 under `~/RL_coursework/exploration_duration_v1/GAME_sSEED/results/LAW/`. The existing 75 runs and their estimates remain unchanged.
+[Ten verified PBS submissions](jobs.csv) on 29 December 2026 cover 30 runs from commit 9ad139b. All 30 runs are complete. The [metric histories](../../submission/raw/duration-curves.npz), [run settings](../../submission/raw/experiments.json) and [per-run results](../../submission/results/runs.csv) are included in the submission. The 75 main runs remain unchanged.
 
 ## Comparison
 

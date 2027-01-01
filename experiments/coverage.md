@@ -1,5 +1,7 @@
 # Main paper reproduction
 
+This historical audit predates the final five-game results. See the [submission guide](../submission/README.md) for the 180 runs used in the report.
+
 [Results notebook](../analysis/PQN_Reproduction.ipynb) · [All job IDs](../analysis/tables/all_jobs.csv) · [Figure gallery](../analysis/figures/README.md) · [Gallici et al., ICLR 2025](https://arxiv.org/pdf/2407.04811)
 
 [Figure 4a](../analysis/figures/50M_steps_estimate.pdf) establishes the baseline for the [five-game exploration study](exploration.md). Figure 6e motivates a check on parallelism. The additional panels below document the broader reproduction effort. They do not measure the effects of persistence or coordination. Figures 1–3 and Table 1 describe the method and require no additional training here.
